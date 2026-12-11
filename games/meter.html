@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>② 拍子あて | 拍がわかる耳トレ</title>
+<meta name="description" content="短い曲を聞いて、4拍子・3拍子・6/8を体の揺れで当てる。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header><div class="wrap"><h1><a class="brand" href="../index.html">拍がわかる耳トレ</a></h1><nav class="tabs"><a href="../book/index.html">教本</a><a href="../games/pulse.html">① ノリ道場</a><a href="../games/meter.html" aria-current="page">② 拍子あて</a><a href="../games/copy.html">③ リズムまねっこ</a><a href="../games/build.html">④ 小節工場</a></nav></div></header>
+<main>
+<p class="wrap crumb" style="padding-top:18px"><a href="../index.html">トップ</a> ／ ゲーム ／ ② 拍子あて</p>
+<section class="tab wrap" id="meter">
+  <div class="lead">
+    <div><h2>② 拍子あて：「歩く」「揺れる」「大きく2つに揺れる」で当てる</h2>
+    <p>毎回ちがう短い曲が流れます。数えずに体を揺らして答えます。答える前は、メロディの音（緑）だけが光り、拍は教えません。答えたあとは、重い拍が光る様子を見ながら聞き直して、体の感覚と拍子の名前を結びつけます（教本の第3章・第7章）。</p></div>
+    <div class="how"><b>コツ</b><ol><li>首を一定に振り、体が「ぐっ」と沈む重い拍を探す</li><li>重い拍が戻るまでの長さを、揺れ方で感じる</li><li>外れたら、答えを見ながら聞き直す。ここが一番効きます</li></ol></div>
+  </div>
+  <div class="quiz2">
+    <div>
+      <div class="row"><span class="small">難しさ</span><div class="seg" id="mlvl"><button data-l="easy" aria-pressed="true">やさしい</button><button data-l="normal" aria-pressed="false">ふつう</button><button data-l="hard" aria-pressed="false">むずかしい</button></div></div>
+      <p class="small" id="mlvld" style="margin-top:8px"></p>
+      <label class="chip" style="margin-top:6px"><input type="checkbox" id="m68">6/8もまぜる</label>
+      <div class="row" style="margin-top:14px"><button class="btn" id="mnew">▶ 新しい問題</button><button class="btn alt" id="mplay" disabled>■ 停止</button></div>
+      <div class="dots" id="mdots"><p class="q">「新しい問題」を押すと曲が流れます</p></div>
+    </div>
+    <div>
+      <div class="ans" id="mans"></div>
+      <div class="card" style="margin-top:16px"><div class="verdict" id="mv">—</div><p id="mvd" style="margin:6px 0 0">聞きながら体を揺らして、答えを選んでください。</p></div>
+      <div class="score"><p>正解 <span class="big" id="mok">0</span> / <span id="mn">0</span></p><p>連続 <span class="big" id="mst">0</span></p><p>最高連続 <span class="big" id="mbest">0</span></p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">拍がわかる耳トレ｜音は端末のスピーカーから鳴ります。iPhoneはマナーモード中、ブラウザの音が鳴らないことがあります。</div></footer>
+<script src="../assets/js/engine.js"></script><script src="../assets/js/meter.js"></script>
+</body>
+</html>

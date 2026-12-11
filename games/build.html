@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>④ 小節工場 | 拍がわかる耳トレ</title>
+<meta name="description" content="音符ブロックで小節を埋めて検品し、鳴らして確かめる。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header><div class="wrap"><h1><a class="brand" href="../index.html">拍がわかる耳トレ</a></h1><nav class="tabs"><a href="../book/index.html">教本</a><a href="../games/pulse.html">① ノリ道場</a><a href="../games/meter.html">② 拍子あて</a><a href="../games/copy.html">③ リズムまねっこ</a><a href="../games/build.html" aria-current="page">④ 小節工場</a></nav></div></header>
+<main>
+<p class="wrap crumb" style="padding-top:18px"><a href="../index.html">トップ</a> ／ ゲーム ／ ④ 小節工場</p>
+<section class="tab wrap" id="build">
+  <div class="lead">
+    <div><h2>④ 小節工場：箱を部品で埋めて、検品して、鳴らす</h2>
+    <p>拍子を選ぶと、その大きさの箱（小節）が用意されます。音符ブロックを入れて埋め、合計がぴったりになるか検品します。小節線をまたぐ音は入れられないので、2つに分けてタイでつなぎます（教本の第4章〜第7章）。</p></div>
+    <div class="how"><b>やり方</b><ol><li>拍子と小節の数を選び、ブロックを押して埋める</li><li>「直前の音を次とタイでつなぐ」で、2つの音を1つの長い音にできる</li><li>再生して、拍（赤）と音（緑）のずれ方を聞く。緑が鳴るところでタップもできる</li></ol></div>
+  </div>
+  <div class="row"><span class="small">拍子</span><div class="seg" id="bmeter"></div></div>
+  <div class="row" style="margin-top:10px"><span class="small">小節の数</span><div class="seg" id="bbars"><button data-b="1" aria-pressed="true">1小節</button><button data-b="2" aria-pressed="false">2小節</button></div></div>
+  <div class="measure" id="bbar"></div>
+  <div class="beats" id="bbeats"></div>
+  <div class="err" id="berr"></div>
+  <div class="stat"><p>残り <span class="big" id="brem">3</span></p><p>音が始まる回数 <span class="big" id="bsn">0</span> 回</p><p>拍の数 <span class="big" id="bbn">3</span>（いつも同じ）</p></div>
+  <div class="qa" id="bqa"></div>
+  <div class="bgrid">
+    <div>
+      <h3 style="font-size:18px">音符ブロック（長さは四分音符＝1として表示）</h3>
+      <div class="pal" id="bpal"></div>
+      <div class="row" style="margin-top:12px"><button class="btn alt" id="btie">直前の音を次とタイでつなぐ</button><button class="btn alt" id="bundo">ひとつ戻す</button><button class="btn alt" id="bclr">全部消す</button></div>
+      <h3 style="font-size:18px;margin-top:20px">お手本</h3>
+      <div class="row" id="bpre" style="margin-top:10px"></div>
+    </div>
+    <div>
+      <div class="row"><button class="btn" id="bplay">▶ 再生</button><label class="chip"><input type="checkbox" id="bclick" checked>拍のクリック</label></div>
+      <label class="tempo" style="margin-top:12px"><span class="small">テンポ</span><input type="range" id="bbpm" min="50" max="130" value="80"><b id="bbpmv">80</b></label>
+      <button class="tap" id="btap" style="margin-top:16px">音が始まるところでタップ</button>
+      <div class="card" style="margin-top:12px"><div class="verdict" id="bv">—</div><p class="small" id="bvd" style="margin:0">再生中に、緑の音に合わせてタップ（スペースキー可）</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">拍がわかる耳トレ｜音は端末のスピーカーから鳴ります。iPhoneはマナーモード中、ブラウザの音が鳴らないことがあります。</div></footer>
+<script src="../assets/js/engine.js"></script><script src="../assets/js/build.js"></script>
+</body>
+</html>

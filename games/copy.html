@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>③ リズムまねっこ | 拍がわかる耳トレ</title>
+<meta name="description" content="お手本のリズムを聞いて、そのまま叩く。全12ステージ。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header><div class="wrap"><h1><a class="brand" href="../index.html">拍がわかる耳トレ</a></h1><nav class="tabs"><a href="../book/index.html">教本</a><a href="../games/pulse.html">① ノリ道場</a><a href="../games/meter.html">② 拍子あて</a><a href="../games/copy.html" aria-current="page">③ リズムまねっこ</a><a href="../games/build.html">④ 小節工場</a></nav></div></header>
+<main>
+<p class="wrap crumb" style="padding-top:18px"><a href="../index.html">トップ</a> ／ ゲーム ／ ③ リズムまねっこ</p>
+<section class="tab wrap" id="copy">
+  <div class="lead">
+    <div><h2>③ リズムまねっこ：聞いて、そのまま叩く</h2>
+    <p>クリックで4拍数えたあと、お手本のリズムが1小節流れます。そのあとの1小節で、同じリズムを叩いてください（クリックは鳴り続けます）。音の始まりの位置で叩きます。星1つ以上で次のステージが開きます（教本の第4章・第6章・第7章）。</p></div>
+    <div class="how"><b>流れ</b><ol><li>準備：クリック4回（数えるだけ）</li><li>聞く：お手本のリズム</li><li>あなたの番：同じリズムでタップ（スペースキー可）</li></ol></div>
+  </div>
+  <div class="stages" id="cstages"></div>
+  <div class="cp">
+    <div>
+      <h3 id="cname" style="font-size:22px"></h3>
+      <p id="chint" style="margin:6px 0 0"></p>
+      <p class="small" id="cnotes" style="margin:6px 0 0"></p>
+      <div class="lnum" id="clnum" style="margin-top:14px"></div>
+      <p class="small" style="margin:4px 0 0">お手本</p>
+      <div class="lane" id="ctarget"></div>
+      <p class="small" style="margin:8px 0 0">あなたのタップ（黄＝合っている、赤＝余分）</p>
+      <div class="lane" id="cmine"></div>
+      <label class="tempo" style="margin-top:14px"><span class="small">テンポ</span><input type="range" id="cbpm" min="50" max="120" value="76"><b id="cbpmv">76</b></label>
+    </div>
+    <div>
+      <button class="btn" id="cgo" style="width:100%">▶ スタート</button>
+      <div class="phase" id="cphase"></div>
+      <button class="tap" id="ctap">タップ</button>
+      <div class="stars" id="cstars"></div>
+      <p id="cres" style="text-align:center;margin:0"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">拍がわかる耳トレ｜音は端末のスピーカーから鳴ります。iPhoneはマナーモード中、ブラウザの音が鳴らないことがあります。</div></footer>
+<script src="../assets/js/engine.js"></script><script src="../assets/js/copy.js"></script>
+</body>
+</html>

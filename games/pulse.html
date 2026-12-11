@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>① ノリ道場 | 拍がわかる耳トレ</title>
+<meta name="description" content="拍に乗ってタップ。コンボと、音が消えていくモード。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header><div class="wrap"><h1><a class="brand" href="../index.html">拍がわかる耳トレ</a></h1><nav class="tabs"><a href="../book/index.html">教本</a><a href="../games/pulse.html" aria-current="page">① ノリ道場</a><a href="../games/meter.html">② 拍子あて</a><a href="../games/copy.html">③ リズムまねっこ</a><a href="../games/build.html">④ 小節工場</a></nav></div></header>
+<main>
+<p class="wrap crumb" style="padding-top:18px"><a href="../index.html">トップ</a> ／ ゲーム ／ ① ノリ道場</p>
+<section class="tab wrap" id="pulse">
+  <div class="lead">
+    <div><h2>① ノリ道場：音の数ではなく、一定の「トン」に乗る</h2>
+    <p>赤い丸が跳ねるタイミングでタップします。ぴったりが続くとコンボがつながります。楽器を減らしても、音が消えても、拍は進み続けます（教本の第2章）。</p></div>
+    <div class="how"><b>モード</b><ol><li><b>練習</b>：楽器を自分で選んで消せる</li><li><b>消える小節</b>：2小節ごとに音も表示も消える</li><li><b>だんだん消える</b>：2小節ごとにパートが1つずつ減り、最後は無音。そのあと全部戻る</li></ol></div>
+  </div>
+  <div class="stage">
+    <div class="nodbox">
+      <div class="nod" id="nod">首</div>
+      <div class="combo" id="pcombo"></div>
+      <button class="tap" id="ptap">ここでノる（タップ）</button>
+      <p class="small">スペースキーでもタップできます</p>
+    </div>
+    <div>
+      <div class="row"><span class="small">モード</span><div class="seg" id="pmode"><button data-m="free" aria-pressed="true">練習</button><button data-m="chal" aria-pressed="false">消える小節</button><button data-m="fade" aria-pressed="false">だんだん消える</button></div></div>
+      <div class="seq" id="seq" style="margin-top:16px"></div>
+      <div class="banner" id="pban"></div>
+      <div class="ctrl">
+        <div class="row"><button class="btn" id="pplay">▶ 再生</button>
+          <label class="tempo" style="flex:1"><span class="small">テンポ</span><input type="range" id="pbpm" min="60" max="150" value="96"><b id="pbpmv">96</b></label></div>
+        <div class="chips" id="pchips"></div>
+      </div>
+    </div>
+  </div>
+  <div class="fb">
+    <div class="card"><h3>いまのタップ</h3><div class="verdict" id="pv">—</div><p class="small" id="pvd">再生してタップしてみてください</p></div>
+    <div class="card"><h3>スコア</h3><p>得点 <span class="big" id="pscore">0</span></p><p>最高コンボ <span class="big" id="pbest">0</span></p></div>
+    <div class="card"><h3>ずれの記録（直近10回）</h3><div class="track" id="ptrack"></div><div class="tl"><span>早い</span><span>ぴったり</span><span>遅い</span></div><p class="small" style="margin-top:6px">白抜きの丸は、音が消えている間のタップ</p></div>
+    <div class="card"><h3>平均のずれ</h3><p>音あり：<span class="big" id="pon">—</span></p><p>無音中：<span class="big" id="poff">—</span></p></div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">拍がわかる耳トレ｜音は端末のスピーカーから鳴ります。iPhoneはマナーモード中、ブラウザの音が鳴らないことがあります。</div></footer>
+<script src="../assets/js/engine.js"></script><script src="../assets/js/pulse.js"></script>
+</body>
+</html>
