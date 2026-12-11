@@ -14,3 +14,5 @@
 - `assets/js/pulse.js` ほか … 各ゲーム
 
 ビルドの仕組みは不要で、HTMLファイルをそのまま GitHub Pages で公開しています。
+
+公開URL: https://richarfor.github.io/haku-mimitore/
