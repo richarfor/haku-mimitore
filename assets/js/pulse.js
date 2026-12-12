@@ -62,7 +62,7 @@ function grid(){
 function rows(kk){keys().forEach(k=>{const on=layerOn(k,kk);$$(`#seq .c[data-r="${k}"]`).forEach(e=>e.classList.toggle('off',!on))})}
 function banner(loop){
   const kk=loop-1;
-  $('#pban').textContent=loop<0?'':loop===0?'カウントイン：数えるだけ。次の小節から黄色い印で叩きます':P.mode==='free'?'黄色い印のところで叩く':P.mode==='chal'?(kk%2?'無音中：拍を感じたまま叩き続ける！':'音あり：ここで拍をつかむ'):FADET[kk%6];
+  $('#pban').textContent=loop<0?'':loop===0?'カウントイン：数えるだけ。次の小節から黄色い丸の印で叩きます':P.mode==='free'?'黄色い丸の印のところで叩く':P.mode==='chal'?(kk%2?'無音中：拍を感じたまま叩き続ける！':'音あり：ここで拍をつかむ'):FADET[kk%6];
 }
 function chips(){
   $('#pchips').innerHTML=P.mode!=='free'?'':pat().rows.map(([k,n])=>`<label class="chip"><input type="checkbox" data-k="${k}" ${P.L[k]!==0?'checked':''}>${n}</label>`).join('')+`<label class="chip"><input type="checkbox" data-k="guide" ${P.L.guide?'checked':''}>拍のクリック音</label>`;

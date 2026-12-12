@@ -74,7 +74,7 @@ function ansBtns(){
   const ms=M.m68?[4,3,6]:[4,3];
   $('#mans').innerHTML=ms.map(m=>`<button data-m="${m}" ${M.has&&!M.done?'':'disabled'}>${ANS[m][0]}<small>${ANS[m][1]}</small></button>`).join('');
 }
-function drawDots(){M.li=-1;$('#mdots').innerHTML=M.done?DOTS[M.song.m].map(c=>`<i class="${c}"></i>`).join('')+`<p class="q" style="flex-basis:100%">${M.song.m===6?'大きい丸と中くらいの丸（1小節に2回）で首を振ります。小さい丸は、その中を3つに割った細かい流れです':'大きい丸が小節の頭（重い拍）。丸が光るたびに首を振ります'}</p>`:'<i class="h note" id="mone"></i><p class="q" style="flex-basis:100%">緑の丸は、メロディの音が始まるたびに光ります（拍ではありません）</p>'}
+function drawDots(){M.li=-1;$('#mdots').innerHTML=M.done?DOTS[M.song.m].map(c=>`<i class="${c}"></i>`).join('')+`<p class="q" style="flex-basis:100%">${M.song.m===6?'大きい丸と中くらいの丸（1小節に2回）で首を振ります。小さい丸は、その中を3つに割った細かい流れです':'大きい丸が小節の頭（重い拍）。丸が光るたびに首を振ります'}</p>`:'<i class="h note" id="mone"></i><p class="q" style="flex-basis:100%">この丸は、メロディの音が始まるたびに光ります（拍ではありません）</p>'}
 const mP=Player({
   bpm:()=>M.bpm,len:()=>M.song.b.length*BL[M.song.m],events:()=>M.ev,
   play(e,t,spb){

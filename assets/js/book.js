@@ -4,19 +4,19 @@ const go=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({beha
 {const a=$('#toc a[aria-current]');if(a)a.scrollIntoView({block:'nearest'})}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b){go(b.dataset.id);const d=b.closest('details');if(d)d.open=false}});
 /* 教本の目次：4つの段階に分けた章カード */
-const W='stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"';
-const HD=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="4.6" ry="3.4" transform="rotate(-20 ${x} ${y})" fill="#fff"/>`;
+const W='stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const HD=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="4.6" ry="3.4" transform="rotate(-20 ${x} ${y})" fill="currentColor"/>`;
 const ICON={
  ch1:`<path d="M3 17 Q6.5 5 10 17 T17 17 T24 17 T31 17" ${W}/>`,
  ch2:`<path d="M3 25 H31 M5 25 V13 M12.3 25 V17 M19.6 25 V13 M27 25 V17" ${W}/>`,
- ch3:`<rect x="3" y="10" width="13" height="14" rx="3" ${W}/><rect x="18" y="10" width="13" height="14" rx="3" ${W}/><circle cx="7.5" cy="17" r="2.2" fill="#fff"/><circle cx="22.5" cy="17" r="2.2" fill="#fff"/>`,
+ ch3:`<rect x="3" y="10" width="13" height="14" rx="3" ${W}/><rect x="18" y="10" width="13" height="14" rx="3" ${W}/><circle cx="7.5" cy="17" r="2.2" fill="currentColor"/><circle cx="22.5" cy="17" r="2.2" fill="currentColor"/>`,
  ch4:`${HD(13,25)}<path d="M17.3 24 V6 C19 11 25 12 23 18" ${W}/>`,
- ch5:`<text x="17" y="15" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">3</text><text x="17" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">4</text>`,
+ ch5:`<text x="17" y="15" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" font-family="sans-serif">3</text><text x="17" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" font-family="sans-serif">4</text>`,
  ch6:`${HD(9,20)}${HD(25,20)}<path d="M8 26 Q17 33 26 26" ${W}/>`,
- ch7:`<path d="M5 12 V8 H29 V12" ${W}/><circle cx="7" cy="22" r="3.2" fill="#fff"/><circle cx="17" cy="22" r="3.2" fill="#fff"/><circle cx="27" cy="22" r="3.2" fill="#fff"/>`,
- ch8:`<path d="M3 11 H31 M3 18 H31 M3 25 H31" stroke="#fff" stroke-width="1.2" opacity=".6"/>${HD(8,25)}${HD(17,18)}${HD(26,11)}`,
- ch9:`<path d="M5 11 H29 M5 18 H29 M5 25 H29" stroke="#fff" stroke-width="1.2" opacity=".6"/>${HD(17,11)}${HD(17,18)}${HD(17,25)}`,
- ch10:`<rect x="3" y="6" width="28" height="5" rx="2.5" fill="#fff"/><rect x="3" y="14.5" width="18" height="5" rx="2.5" fill="#fff" opacity=".85"/><rect x="3" y="23" width="24" height="5" rx="2.5" fill="#fff" opacity=".7"/>`
+ ch7:`<path d="M5 12 V8 H29 V12" ${W}/><circle cx="7" cy="22" r="3.2" fill="currentColor"/><circle cx="17" cy="22" r="3.2" fill="currentColor"/><circle cx="27" cy="22" r="3.2" fill="currentColor"/>`,
+ ch8:`<path d="M3 11 H31 M3 18 H31 M3 25 H31" stroke="currentColor" stroke-width="1.2" opacity=".6"/>${HD(8,25)}${HD(17,18)}${HD(26,11)}`,
+ ch9:`<path d="M5 11 H29 M5 18 H29 M5 25 H29" stroke="currentColor" stroke-width="1.2" opacity=".6"/>${HD(17,11)}${HD(17,18)}${HD(17,25)}`,
+ ch10:`<rect x="3" y="6" width="28" height="5" rx="2.5" fill="currentColor"/><rect x="3" y="14.5" width="18" height="5" rx="2.5" fill="currentColor" opacity=".85"/><rect x="3" y="23" width="24" height="5" rx="2.5" fill="currentColor" opacity=".7"/>`
 };
 const STG=[
  ['時間をはかる','音の長さと、時間の目盛り','#2b2b33',[['ch1','第1章','音には始まりと長さがある','リズムは音の始まりと長さの並び'],['ch2','第2章','拍：時間の目盛り','BPMと、1拍の秒数の計算']]],
@@ -129,7 +129,7 @@ const Q={
  q9:[{q:'ポップスで、和音（コード）が切り替わりやすい位置は？',o:['小節の頭や強い拍','小節の最後の裏拍','切り替わる位置は毎回まったくばらばら'],a:0,e:'切り替わりが強い拍にそろうので、和音の変化から小節の頭を感じ取れます。'}],
  q10:[{q:'4/4拍子・BPM 120 の曲で、8小節は何秒？',o:['8秒','16秒','32秒'],a:1,e:'1拍0.5秒 × 4拍 ＝ 1小節2秒。2秒 × 8小節 ＝ 16秒です。'}]
 };
-$$('.quiz').forEach(el=>Quiz(el,Q[el.dataset.quiz]));
+$$('.quiz[data-quiz]').forEach(el=>Quiz(el,Q[el.dataset.quiz]));
 
 const G=[
  ['音の始まり','音が鳴り始める瞬間。リズムの印象をいちばん強く決める。','第1章'],

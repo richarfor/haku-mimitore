@@ -46,7 +46,7 @@ function flash(el){if(!el)return;el.classList.remove('fl');void el.offsetWidth;e
 
 /* 拍単位で予約して鳴らすプレーヤー */
 const players=[];
-function stopAll(except){players.forEach(p=>p!==except&&p.stop())}
+function stopAll(except){players.forEach(p=>p!==except&&p.stop());if(typeof stopSeq==='function')stopSeq()}
 function Player(o){
   let on=false,timer=0,raf=0,aT=0,aB=0,bpm=0,sched=0;
   const bAt=t=>aB+(t-aT)*bpm/60,tAt=b=>aT+(b-aB)*60/bpm;
@@ -172,4 +172,45 @@ const TAP={};
 document.addEventListener('keydown',e=>{
   if(e.code!=='Space'||e.repeat)return;
   for(const id in TAP){const s=document.getElementById(id);if(s&&!s.hidden){e.preventDefault();TAP[id]();return}}
+});
+
+/* ライト／ダーク表示の切り替え（初期はライト） */
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.theme'))return;
+  const r=document.documentElement,t=r.dataset.theme==='dark'?'light':'dark';
+  r.dataset.theme=t;try{localStorage.setItem('hk_theme',t)}catch(err){}
+});
+
+/* ===== キャラクター「おとまる」（音符の形のオリジナルキャラクター） ===== */
+function buddy(mood='smile'){
+  const eyes={happy:'<path d="M39 70 Q44 63 49 70M58 64 Q63 57 68 64" stroke="#2b2620" stroke-width="3.6" fill="none" stroke-linecap="round"/>',
+    oops:'<circle cx="45" cy="70" r="3.4" fill="#2b2620"/><circle cx="64" cy="64" r="3.4" fill="#2b2620"/>',
+    think:'<circle cx="45" cy="69" r="4.4" fill="#2b2620"/><circle cx="64" cy="63" r="4.4" fill="#2b2620"/><circle cx="46.5" cy="67.5" r="1.4" fill="#fff"/><circle cx="65.5" cy="61.5" r="1.4" fill="#fff"/>',
+    smile:'<circle cx="45" cy="70" r="4.6" fill="#2b2620"/><circle cx="64" cy="64" r="4.6" fill="#2b2620"/><circle cx="46.6" cy="68.4" r="1.5" fill="#fff"/><circle cx="65.6" cy="62.4" r="1.5" fill="#fff"/>'}[mood]||'';
+  const mouth={happy:'<path d="M48 77 Q57 92 66 72 Z" fill="#a8483a" stroke="#2b2620" stroke-width="2.6" stroke-linejoin="round"/>',
+    oops:'<path d="M49 81 q3 -4 6 0 t6 0 t6 -1" stroke="#2b2620" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    think:'<circle cx="57" cy="80" r="3.2" fill="none" stroke="#2b2620" stroke-width="2.6"/>',
+    smile:'<path d="M50 78 Q57 86 64 75" stroke="#2b2620" stroke-width="3.4" fill="none" stroke-linecap="round"/>'}[mood]||'';
+  const extra={oops:'<path d="M98 40 q-7 10 0 14 q7 -4 0 -14z" fill="#86c5e6" stroke="#2b2620" stroke-width="1.6"/>',
+    think:'<text x="100" y="44" font-size="26" font-weight="700" fill="currentColor" font-family="Zen Maru Gothic,sans-serif">?</text>',
+    happy:'<path d="M14 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f2b84b" stroke="#2b2620" stroke-width="1.4"/>'}[mood]||'';
+  return `<svg class="otomaru" viewBox="0 0 120 120" aria-hidden="true">
+<path d="M80.5 70V14" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M80.5 14 C95 22 104 32 97 48" stroke="currentColor" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="44" cy="105" rx="9" ry="5" fill="currentColor"/><ellipse cx="70" cy="101" rx="9" ry="5" fill="currentColor"/>
+<ellipse cx="56" cy="74" rx="34" ry="27" transform="rotate(-18 56 74)" fill="#f6d06a" stroke="currentColor" stroke-width="4"/>
+<ellipse cx="36" cy="80" rx="6" ry="4" fill="#f1a49a" opacity=".85"/><ellipse cx="74" cy="69" rx="6" ry="4" fill="#f1a49a" opacity=".85"/>
+${eyes}${mouth}${extra}</svg>`;
+}
+/* data-buddy="表情" data-say="ひとこと" の要素に描く */
+$$('[data-buddy]').forEach(el=>{el.classList.add('buddy');el.innerHTML=buddy(el.dataset.buddy)+(el.dataset.say?`<p class="bubble">${el.dataset.say}</p>`:'')});
+/* 章のまとめに小さなおとまる */
+$$('.concl>b').forEach(b=>{b.innerHTML=`<span class="mini">${buddy('smile')}</span>おとまるの まとめ`});
+/* ゲームの結果に合わせて表情を変える */
+$$('.card .verdict').forEach(v=>{
+  const card=v.closest('.card');card.classList.add('has-vb');
+  const s=document.createElement('span');s.className='vb';s.innerHTML=buddy('smile');card.prepend(s);
+  const upd=()=>{const t=v.textContent;const m=/正解|パーフェクト|ジャスト|かんぺき|クリア|グッド/.test(t)&&!/ざんねん/.test(t)?'happy':/ざんねん|ミス|ずれ|もう一回|あと少し|おしい|音がない/.test(t)?'oops':/？|\?|数える/.test(t)?'think':'smile';
+    if(s.dataset.m!==m){s.dataset.m=m;s.innerHTML=buddy(m);s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')}};
+  new MutationObserver(upd).observe(v,{childList:true,characterData:true,subtree:true});
 });

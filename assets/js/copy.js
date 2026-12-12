@@ -79,7 +79,7 @@ function judge(){
   $('#cmine').innerHTML=CP.taps.map((t,k)=>`<i class="tick ${used.has(k)?'':'bad'}" style="left:${Math.max(0,Math.min(100,t/4*100))}%"></i>`).join('')+'<i class="rph"></i>';
   $('#cphase').textContent=s===3?'かんぺき！':s===2?'クリア！':s===1?'あと少し':'もう一回';$('#cphase').className='phase';
   $('#cstars').textContent='★'.repeat(s)+'☆'.repeat(3-s);
-  $('#cres').textContent=`合った音 ${h}/${n}・余分なタップ ${x}${h?'・平均のずれ '+avg+'ミリ秒':''}`+(s===0?'。お手本の緑の位置と、黄色の線を見比べてみてください。':'');
+  $('#cres').textContent=`合った音 ${h}/${n}・余分なタップ ${x}${h?'・平均のずれ '+avg+'ミリ秒':''}`+(s===0?'。お手本のブロックの位置と、あなたのタップの線を見比べてみてください。':'');
   stagesUI();
 }
 

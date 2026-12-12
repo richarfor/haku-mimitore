@@ -1,6 +1,6 @@
 
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131316);--ink:light-dark(#17171a,#f1f1f3);--mut:light-dark(#5b5b65,#a7a7b2);--line:light-dark(#e2e2e8,#2c2c33);--card:light-dark(#f3f3f6,#1d1d22);--red:light-dark(#f2452a,#ff6a4f);--teal:light-dark(#0c8578,#2cc6b3);--vio:light-dark(#6a4fd6,#9a85ff);--yel:#ffbf1f;--on-red:#fff;--gb:color-mix(in srgb,var(--ink) 55%,transparent);--gl:color-mix(in srgb,var(--ink) 18%,transparent);--gs:color-mix(in srgb,var(--ink) 7%,transparent)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#f6f4ee,#1c1b19);--paper:light-dark(#fbfaf6,#22211e);--ink:light-dark(#22211e,#e9e7e1);--mut:light-dark(#6c6a63,#a7a49b);--line:light-dark(#d8d4c8,#3b3934);--card:light-dark(#efece3,#2a2925);--red:var(--ink);--err:light-dark(#a3362c,#e08a7f);--teal:light-dark(#2e2d29,#dedbd3);--tl:light-dark(#dcd8cc,#45433d);--vio:light-dark(#77746c,#8f8c84);--yel:light-dark(#d9d3c1,#55514a);--on:light-dark(#f6f4ee,#1c1b19);--on-red:var(--bg);--gb:color-mix(in srgb,var(--ink) 55%,transparent);--gl:color-mix(in srgb,var(--ink) 18%,transparent);--gs:color-mix(in srgb,var(--ink) 7%,transparent)}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:700;line-height:1.2;margin:0}
@@ -22,7 +22,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .card{background:var(--card);border-radius:14px;padding:16px 18px}
 .verdict{font-size:26px;font-family:"Zen Maru Gothic";font-weight:700}
 .big{font-size:28px;font-weight:700;font-family:"Zen Maru Gothic"}
-.tap{width:100%;min-height:68px;border-radius:16px;border:0;background:var(--yel);color:#1a1400;font-weight:700;font-size:18px;cursor:pointer;touch-action:manipulation}
+.tap{width:100%;min-height:68px;border-radius:16px;border:0;background:var(--yel);color:var(--ink);font-weight:700;font-size:18px;cursor:pointer;touch-action:manipulation}
 .tap:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -60,7 +60,7 @@ th{font-weight:700;background:var(--card)}
 .anat svg{width:72px;height:108px}
 .tree{display:grid;gap:4px;max-width:640px;margin:14px 0}
 .tree div{display:grid;gap:3px}
-.tree span{background:var(--teal);color:#fff;border-radius:6px;font-size:12px;text-align:center;padding:4px 0;white-space:nowrap;overflow:hidden}
+.tree span{background:var(--teal);color:var(--on);border-radius:6px;font-size:12px;text-align:center;padding:4px 0;white-space:nowrap;overflow:hidden}
 .tree p{margin:0!important;font-size:13px;color:var(--mut)}
 .roll{background:var(--card);border-radius:16px;padding:16px;margin:20px 0;max-width:900px}
 .rctl,.rctl2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -77,7 +77,7 @@ th{font-weight:700;background:var(--card)}
 .rt{position:relative;height:34px;margin-bottom:4px;border-radius:6px;background-color:var(--bg)}
 .rt.off{opacity:.28}
 .nb{position:absolute;top:4px;bottom:4px;border-radius:6px;font-size:12px;font-weight:500;display:flex;align-items:center;padding-left:5px;overflow:hidden;white-space:nowrap;color:#fff}
-.t-tone{background:var(--teal)}.t-bass{background:var(--vio)}.t-chord{background:var(--yel);color:#2a2000}
+.t-tone{background:var(--teal)}.t-bass{background:var(--vio)}.t-chord{background:var(--yel);color:var(--ink)}
 .t-kick,.t-snare,.t-hat,.t-clap{background:color-mix(in srgb,var(--ink) 50%,var(--bg))}
 .nb.tied{background:color-mix(in srgb,var(--teal) 55%,var(--bg))}
 .nb.dot{position:absolute;padding:0;border-radius:50%;background:var(--red)}
@@ -178,12 +178,12 @@ th{font-weight:700;background:var(--card)}
 .measure .bb{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--ink)}
 .measure .hl{position:absolute;top:0;bottom:0;border-left:1px dashed color-mix(in srgb,var(--ink) 18%,transparent)}
 .blk{position:absolute;top:12px;bottom:12px;border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:13px;line-height:1.2;overflow:hidden;padding:0 2px;text-align:center}
-.blk.n{background:var(--teal);color:#fff}
-.blk.n::before{content:"";position:absolute;left:5px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff}
+.blk.n{background:var(--teal);color:var(--on)}
+.blk.n::before{content:"";position:absolute;left:5px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--on)}
 .blk.n.tied::before{display:none}
 .blk.n.tied{background:color-mix(in srgb,var(--teal) 60%,var(--bg))}
 .blk.r{border:2px dashed var(--mut);color:var(--mut)}
-.blk.tri{background:var(--vio);color:#fff}
+.blk.tri{background:var(--vio);color:var(--on)}
 .blk.fl{animation:fl .25s ease-out}
 .tiemk{position:absolute;bottom:2px;width:44px;height:12px;margin-left:-22px;border:3px solid var(--red);border-top:0;border-radius:0 0 22px 22px}
 .empty{position:absolute;top:12px;bottom:12px;border-radius:10px;background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--ink) 8%,transparent) 6px 12px);display:grid;place-items:center;font-size:13px;color:var(--mut)}
@@ -363,7 +363,7 @@ details.toc-m{display:none}
 .seq{--lw:5.6em}
 .c.hd.st{color:var(--ink);font-weight:700}
 .c.bt.big::after{width:22px;height:22px}
-.c.tg::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--yel);box-shadow:inset 0 0 0 2px #6b4f00}
+.c.tg::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--yel);box-shadow:inset 0 0 0 2px var(--ink)}
 .c.tg.big::after{width:22px;height:22px}
 .nod{cursor:pointer}
 @media(max-width:760px){
@@ -392,4 +392,237 @@ details.toc-m{display:none}
   .ans button small{font-size:12px}
   .dots{min-height:120px;gap:8px}
   .dots i.h{width:60px;height:60px}.dots i.m{width:44px;height:44px}
+}
+
+/* 音程編：階段・鍵盤 */
+.ladder{display:grid;gap:5px;max-width:360px}
+.ladder button{display:flex;justify-content:space-between;align-items:center;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 16px;cursor:pointer;font:inherit;transition:background .15s}
+.ladder button b{font-family:"Zen Maru Gothic",sans-serif;font-size:20px}
+.ladder button b small{font-size:12px;font-weight:400;color:var(--mut);font-family:"Noto Sans JP",sans-serif}
+.ladder button .abs{font-size:13px;color:var(--mut)}
+.ladder button.stb{background:color-mix(in srgb,var(--teal) 12%,var(--bg))}
+.ladder button:disabled{opacity:.3;cursor:default}
+.ladder button.lit{background:var(--yel);color:var(--ink)}
+.ladder button.ok{background:var(--teal);color:#fff}.ladder button.ok .abs,.ladder button.ok small{color:#fff}
+.ladder button.ng{background:var(--red);color:#fff}.ladder button.ng .abs{color:#fff}
+.ladder button.pick{outline:3px solid var(--ink);outline-offset:-3px}
+.keysdemo,.degdemo{background:var(--card);border-radius:16px;padding:16px;margin:20px 0;max-width:900px}
+.keysdemo .seg{flex-wrap:wrap}
+.keysdemo .seg button{min-width:44px;padding:0 10px}
+.kb{position:relative;height:160px;margin-top:14px;user-select:none;touch-action:manipulation}
+.kb button{position:absolute;top:0;border:1px solid var(--g3,#bbb);cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 0 8px;font:inherit}
+.kb .w{height:100%;background:#fbfaf6;color:#222;border-radius:0 0 8px 8px;z-index:1;border-color:#c9c9cf}
+.kb .b{height:58%;background:#26262b;color:#fff;border-radius:0 0 6px 6px;z-index:2;border-color:#26262b}
+.kb button span{font-size:13px;font-weight:700;line-height:1.2}
+.kb button small{font-size:11px;color:#777}
+.kb .w.in{background:#ddd8ca}
+.kb .w.in span{color:#22211e}.kb .b.in span{color:#e9e7e1}
+.kb button.hit{background:#b9b19b!important;color:#22211e}
+.kinfo,.dinfo{margin:12px 0 0;font-size:15px}
+.dwrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;margin-top:12px;align-items:start}
+@media(max-width:700px){.dwrap{grid-template-columns:1fr}.kb{height:130px}.kb button span{font-size:11px}.kb button small{display:none}.ladder button{min-height:46px}}
+.cands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;max-width:820px}
+.cand{background:var(--card);border-radius:18px;padding:16px;display:grid;gap:8px;align-content:start;border:2px solid transparent}
+.cand>b{font-family:"Zen Maru Gothic",sans-serif;font-size:28px}
+.cand.lit{border-color:var(--yel)}
+.cand.right{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--card))}
+.cand.wrong{border-color:var(--red)}
+.cres{margin:0;font-size:14px;line-height:1.55}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"ctl lad" "ext lad";gap:8px 28px;margin-top:16px;align-items:start}
+.pctl{grid-area:ctl}.pext{grid-area:ext}.ladwrap{grid-area:lad}
+.ladwrap{position:sticky;top:calc(var(--hd) + 66px)}
+.degstat{display:grid;gap:6px;margin-top:8px;max-width:420px}
+.degstat div{display:grid;grid-template-columns:3em minmax(0,1fr) 8em;gap:10px;align-items:center;font-size:14px}
+.degstat .bar{height:10px;border-radius:5px;background:var(--card);overflow:hidden}
+.degstat .bar i{display:block;height:100%;background:var(--teal)}
+.degstat small{color:var(--mut)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.slot{min-width:72px;min-height:72px;border-radius:14px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 8px;text-align:center}
+.slot b{font-family:"Zen Maru Gothic",sans-serif;font-size:22px}
+.slot small{font-size:11px;color:var(--mut);line-height:1.35}
+.slot.ok{border-color:var(--teal)}.slot.ng{border-color:var(--red)}
+@media(max-width:760px){
+  .cands{grid-template-columns:1fr}
+  .cand{grid-template-columns:auto 1fr 1fr;align-items:center}
+  .cand .cres{grid-column:1/-1}
+  .pgrid{grid-template-columns:1fr;grid-template-areas:"ctl" "lad" "ext";gap:14px}
+  .ladwrap{position:static}
+  .ladder{max-width:none}
+}
+
+/* ===== 楽譜風デザイン：生成りの紙と墨の線（ここより上の見た目を上書き） ===== */
+body{background:var(--bg);color:var(--ink)}
+h1,h2,h3,h4,.verdict,.big,.combo,.phase{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif}
+header.site{background:var(--bg);color:var(--ink)}
+header.site::after{content:"";display:block;height:13px;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 3px)}
+:root{--hd:69px}
+.hd{height:56px}
+.brand{color:var(--ink);font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif}
+nav.main a{color:var(--ink)}
+nav.main a:hover{background:var(--card)}
+nav.main a[aria-current=page]{background:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.hd .right{display:flex;align-items:center;gap:6px}
+.theme{width:42px;height:42px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.theme svg{width:20px;height:20px}
+.theme .i-sun,:root[data-theme=dark] .theme .i-moon{display:none}
+:root[data-theme=dark] .theme .i-sun{display:block}
+nav.sub{background:var(--bg)}
+nav.sub a{background:transparent;border:1px solid var(--line);border-radius:6px}
+nav.sub a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kicker{color:var(--mut);font-weight:500;letter-spacing:.06em}
+.concl{background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.concl b{display:block;background:none;color:var(--mut);padding:0;border-radius:0;font-size:13px;letter-spacing:.1em;margin-bottom:4px}
+dfn{background:none;border-bottom:1.5px solid var(--ink);border-radius:0;padding:0 1px}
+.mech,.card,.pset,.roll,.keysdemo,.degdemo,details.howto,details.toc-m,.next,.fig .fb,.steps div,.gcards a,.chc a,.chc button,.pager a,.cand,.dots,.quizbox,.gl div,.course.r,.course.p,.anat,.glyphs div,.calc{background:var(--paper);border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.gcards a:hover,.chc a:hover,.chc button:hover,.pager a:hover{background:var(--card)}
+.chc .ic{background:none!important;color:var(--ink);border:1.5px solid var(--ink);border-radius:8px}
+.gcards .no,.stg h3 i{background:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:50%}
+.gcards small,.course .tag{color:var(--mut)}
+.course .links a{background:var(--ink);color:var(--bg);border-radius:8px}
+.btn,.cta a,.tap,.seg,.chip,.edge a,.edge button,.qo button,.ans button,.pal button,.stages button,.ladder button{border-radius:8px}
+.seg button{border-radius:6px}
+.btn.alt,.cta a.alt{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.chip,.seg,.edge a,.edge button{background:transparent}
+.tap{background:var(--ink);color:var(--bg)}
+.nod{background:var(--ink);color:var(--bg)}
+.nod.ghost{background:transparent;border-color:var(--ink);color:var(--ink)}
+.combo,.banner,.stars,.phase.you{color:var(--ink)}
+.c{background:var(--card);border-radius:4px}
+.c.bt::after{background:var(--ink)}
+.c.tg::after{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
+.c.mel,.c.hold{background:var(--tl)}
+.c.mel::after{background:var(--ink)}
+.c.dot::after{background:var(--mut)}
+.c.now{outline-color:var(--err)}
+.rph,.ph{background:var(--err)}
+.track{background:var(--paper)}
+.track::before{background:var(--ink)}
+.dots i.lit,.dots i.note{background:var(--ink)}
+.nb{border-radius:4px;color:var(--on)}
+.nb.dot{background:var(--ink)}
+.t-kick,.t-snare,.t-hat,.t-clap{background:color-mix(in srgb,var(--ink) 45%,var(--bg))}
+.measure{border-radius:8px;border-color:var(--ink);background:var(--paper)}
+.blk{border-radius:5px}
+.tiemk{border-color:var(--ink)}
+.lane{background:var(--paper);border:1px solid var(--line)}
+.lane .tick{background:var(--ink)}.lane .tick.bad{background:var(--err)}
+.err{color:var(--err)}.err.ok{color:var(--ink)}
+.qo button.right,.ans button.right,.cand.right{border-color:var(--ink);background:var(--tl)}
+.qo button.wrong,.ans button.wrong,.cand.wrong{border-color:var(--err);background:transparent}
+.cand.lit{border-color:var(--ink)}
+.slot{background:var(--paper);border-radius:8px}.slot.ok{border-color:var(--ink)}.slot.ng{border-color:var(--err)}
+.ladder button{background:var(--paper)}
+.ladder button.stb{background:var(--card)}
+.ladder button.ok{background:var(--ink);color:var(--bg)}.ladder button.ok .abs,.ladder button.ok small{color:var(--bg)}
+.ladder button.ng{background:var(--err);color:var(--bg)}.ladder button.ng .abs{color:var(--bg)}
+.toc a[aria-current=page],.toc-m a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.pal button{background:var(--paper)}
+.stages button{background:var(--paper)}
+.stages button[aria-pressed=true]{border-color:var(--ink)}
+.dots i{background:var(--card)}
+.degstat .bar i{background:var(--ink)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:760px){nav.tabbar{background:var(--bg)}nav.tabbar a[aria-current=page]{color:var(--ink)}nav.tabbar a[aria-current=page]::before{content:"";position:absolute}}
+.chc b{color:var(--ink)}
+
+/* 差し色：黒塗りの大きなボタンを、やわらかい黄土色に */
+:root{--acc:light-dark(#ecc967,#d4b05a);--acc-h:light-dark(#e4bd52,#dfbd68);--acc-ink:#2a2516}
+.btn,.cta a,.course .links a,.tap{background:var(--acc);color:var(--acc-ink);border:1px solid color-mix(in srgb,var(--acc-ink) 18%,var(--acc))}
+.btn:hover,.cta a:hover,.course .links a:hover,.tap:hover{background:var(--acc-h)}
+.btn.alt,.cta a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.alt:hover,.cta a.alt:hover{background:var(--card)}
+.seg button[aria-pressed=true],nav.sub a[aria-current=page],.toc a[aria-current=page],.toc-m a[aria-current=page]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.toc a[aria-current=page] b,.toc-m a[aria-current=page] b{color:var(--acc-ink)}
+.nod{background:var(--acc);color:var(--acc-ink)}
+.nod.ghost{background:transparent;border-color:var(--acc-h);color:var(--ink)}
+.ladder button.ok{background:var(--acc);color:var(--acc-ink)}.ladder button.ok .abs,.ladder button.ok small{color:var(--acc-ink)}
+.beats div.lit{background:var(--acc);color:var(--acc-ink)}
+
+/* ===== 見やすい色分け（紙と墨の上に、意味ごとの色を少しだけ） ===== */
+:root{
+  --red:light-dark(#c4493b,#e8806f);   /* 拍 */
+  --teal:light-dark(#2f7a6d,#6fc2b1);  /* 音・正解 */
+  --tl:light-dark(#d7e7e1,#2f4a44);
+  --vio:light-dark(#5a5f9e,#9da2da);   /* ベース・三連符 */
+  --yel:light-dark(#ead8a0,#6a5d33);   /* 和音・目印 */
+  --play:light-dark(#cf8a1f,#f0b545);  /* いま鳴っている時刻 */
+  --sel:light-dark(#e7e1cf,#3a372f);   /* 選択中 */
+  --on:light-dark(#fbfaf6,#1c1b19);
+}
+.kicker{color:var(--red)}
+.seg button[aria-pressed=true],nav.sub a[aria-current=page],.toc a[aria-current=page],.toc-m a[aria-current=page]{background:var(--sel);color:var(--ink);border-color:var(--ink)}
+.toc a[aria-current=page] b,.toc-m a[aria-current=page] b{color:var(--mut)}
+.nod{background:var(--red);color:var(--on)}
+.nod.ghost{background:transparent;border-color:var(--red);color:var(--red)}
+.combo{color:var(--red)}
+.c.bt::after{background:var(--red)}
+.c.tg::after{background:var(--acc);box-shadow:inset 0 0 0 2px var(--acc-ink)}
+.c.mel,.c.hold{background:var(--tl)}
+.c.mel::after{background:var(--teal)}
+.c.now{outline:2px solid var(--play)}
+.rph,.ph{background:var(--play)}
+.nb.dot{background:var(--red)}
+.track::before{background:var(--red)}
+.dots i.lit{background:var(--red)}
+.dots i.note{background:var(--teal)}
+.lane .tick{background:var(--play)}
+.tiemk{border-color:var(--red)}
+.beats div.lit{background:var(--red);color:var(--on)}
+.stars{color:var(--play)}
+.err.ok{color:var(--teal)}
+.qo button.right,.ans button.right,.cand.right{border-color:var(--teal);background:var(--tl)}
+.slot.ok{border-color:var(--teal)}
+.ladder button.stb{background:var(--tl)}
+.ladder button.ok{background:var(--teal);color:var(--on)}.ladder button.ok .abs,.ladder button.ok small{color:var(--on)}
+.degstat .bar i{background:var(--teal)}
+.stg h3 i{border-color:var(--red);color:var(--red)}
+.chip input,.tempo input,input[type=range]{accent-color:var(--teal)}
+
+/* ===== 親しみやすさの仕上げ：丸文字・淡いボタン・丸い角・キャラクター ===== */
+body{font-family:"Zen Maru Gothic","Noto Sans JP",system-ui,sans-serif;font-weight:500}
+p,li,td{font-weight:500}
+b,strong,dfn{font-weight:700}
+/* 大きいボタンは淡い色＋縁取りで、圧迫感を出さない */
+:root{--btn:light-dark(#fbeec4,#3f3826);--btn-h:light-dark(#f7e4a6,#4b4330);--btn-b:light-dark(#dcb658,#a88d47)}
+.btn,.cta a,.course .links a,.tap{background:var(--btn);color:var(--ink);border:2px solid var(--btn-b)}
+.btn:hover,.cta a:hover,.course .links a:hover,.tap:hover{background:var(--btn-h)}
+.btn.alt,.cta a.alt{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn,.cta a,.course .links a,.edge a,.edge button,.chip,.seg,.qo button{border-radius:999px}
+.seg button{border-radius:999px}
+.tap,.ans button,.pal button,.stages button,.ladder button,.slot{border-radius:16px}
+.mech,.card,.pset,.roll,.keysdemo,.degdemo,details.howto,details.toc-m,.next,.fig .fb,.steps div,.gcards a,.chc a,.chc button,.pager a,.cand,.dots,.quizbox,.gl div,.course.r,.course.p,.anat,.glyphs div,.calc,.concl,.measure,.lane,.track{border-radius:18px}
+.chc .ic{border-radius:14px}
+.nod{background:light-dark(#fbe1da,#4a2f2a);color:var(--red);border:3px solid var(--red)}
+.nod.ghost{background:transparent;border-style:dashed}
+.ladder button.ok{background:var(--tl);color:var(--ink);border:2px solid var(--teal)}.ladder button.ok .abs,.ladder button.ok small{color:var(--ink)}
+.ladder button.ng{background:light-dark(#f6dcd7,#4a2f2a);color:var(--ink);border:2px solid var(--err)}.ladder button.ng .abs{color:var(--ink)}
+.beats div.lit{background:light-dark(#f7d9d2,#4a2f2a);color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.seg button[aria-pressed=true],nav.sub a[aria-current=page]{background:var(--btn);border-color:var(--btn-b);color:var(--ink)}
+.toc a[aria-current=page],.toc-m a[aria-current=page]{background:var(--btn);color:var(--ink);border-radius:12px}
+nav.sub a{border-radius:999px}
+/* キャラクター */
+.otomaru{display:block;width:100%;height:auto;color:var(--ink)}
+.buddy{display:flex;align-items:flex-end;gap:10px}
+.buddy .otomaru{flex:none}
+.bubble{position:relative;margin:0;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:10px 14px;font-size:15px;line-height:1.6;max-width:24em}
+.bubble::before{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:var(--paper);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.pagehead{position:relative}
+.phb{float:right;flex-direction:row-reverse;margin:0 0 8px 16px;max-width:380px}
+.phb .otomaru{width:92px}
+.phb .bubble::before{left:auto;right:-9px;transform:rotate(-135deg)}
+.herobuddy{margin-bottom:14px}
+.herobuddy .otomaru{width:120px}
+.concl .mini{display:inline-block;width:26px;height:26px;vertical-align:-7px;margin-right:6px}
+.concl>b{color:var(--ink)!important;letter-spacing:.04em!important}
+.card.has-vb{position:relative;padding-right:84px}
+.vb{position:absolute;right:10px;top:8px;width:66px}
+.vb.pop{animation:bumpb .35s ease-out}
+@media(max-width:760px){
+  .phb{float:none;flex-direction:row;margin:0 0 12px;max-width:none}
+  .phb .otomaru{width:64px}
+  .phb .bubble::before{left:-9px;right:auto;transform:rotate(45deg)}
+  .bubble{font-size:14px}
+  .herobuddy .otomaru{width:88px}
+  .card.has-vb{padding-right:66px}
+  .vb{width:50px}
 }
