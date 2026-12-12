@@ -1,25 +1,36 @@
 /* 教本：目次・図・デモ・クイズ・用語集（存在する要素だけ動かす） */
 {
 const go=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};
-{const a=$('#toc a[aria-current]');if(a&&a.parentElement.scrollWidth>a.parentElement.clientWidth)a.parentElement.scrollLeft=a.offsetLeft-16}
-$('#toc')?.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)go(b.dataset.id)});
-const LY=[
-  ['ch10','曲の設計図','パートを同じ目盛りに重ねる','#3a3a44'],
-  ['ch9','ハーモニー','同時に鳴る音と切り替わり','#9a6b00'],
-  ['ch8','メロディ','高さ×長さの並び','#0c8578'],
-  ['ch7','三連符・6/8','拍を3つに割る','#6a4fd6'],
-  ['ch6','拍をまたぐ・タイ','裏拍から始まる音','#6a4fd6'],
-  ['ch5','拍子記号','箱のサイズと検品','#d1361c'],
-  ['ch4','音符','長さの規格部品','#d1361c'],
-  ['ch3','小節と拍子','拍を強弱で束ねた箱','#d1361c'],
-  ['ch2','拍','時間の等間隔の目盛り','#d1361c'],
-  ['ch1','音の始まりと長さ','すべての土台','#17171a']
+{const a=$('#toc a[aria-current]');if(a)a.scrollIntoView({block:'nearest'})}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b){go(b.dataset.id);const d=b.closest('details');if(d)d.open=false}});
+/* 教本の目次：4つの段階に分けた章カード */
+const W='stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const HD=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="4.6" ry="3.4" transform="rotate(-20 ${x} ${y})" fill="#fff"/>`;
+const ICON={
+ ch1:`<path d="M3 17 Q6.5 5 10 17 T17 17 T24 17 T31 17" ${W}/>`,
+ ch2:`<path d="M3 25 H31 M5 25 V13 M12.3 25 V17 M19.6 25 V13 M27 25 V17" ${W}/>`,
+ ch3:`<rect x="3" y="10" width="13" height="14" rx="3" ${W}/><rect x="18" y="10" width="13" height="14" rx="3" ${W}/><circle cx="7.5" cy="17" r="2.2" fill="#fff"/><circle cx="22.5" cy="17" r="2.2" fill="#fff"/>`,
+ ch4:`${HD(13,25)}<path d="M17.3 24 V6 C19 11 25 12 23 18" ${W}/>`,
+ ch5:`<text x="17" y="15" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">3</text><text x="17" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">4</text>`,
+ ch6:`${HD(9,20)}${HD(25,20)}<path d="M8 26 Q17 33 26 26" ${W}/>`,
+ ch7:`<path d="M5 12 V8 H29 V12" ${W}/><circle cx="7" cy="22" r="3.2" fill="#fff"/><circle cx="17" cy="22" r="3.2" fill="#fff"/><circle cx="27" cy="22" r="3.2" fill="#fff"/>`,
+ ch8:`<path d="M3 11 H31 M3 18 H31 M3 25 H31" stroke="#fff" stroke-width="1.2" opacity=".6"/>${HD(8,25)}${HD(17,18)}${HD(26,11)}`,
+ ch9:`<path d="M5 11 H29 M5 18 H29 M5 25 H29" stroke="#fff" stroke-width="1.2" opacity=".6"/>${HD(17,11)}${HD(17,18)}${HD(17,25)}`,
+ ch10:`<rect x="3" y="6" width="28" height="5" rx="2.5" fill="#fff"/><rect x="3" y="14.5" width="18" height="5" rx="2.5" fill="#fff" opacity=".85"/><rect x="3" y="23" width="24" height="5" rx="2.5" fill="#fff" opacity=".7"/>`
+};
+const STG=[
+ ['時間をはかる','音の長さと、時間の目盛り','#2b2b33',[['ch1','第1章','音には始まりと長さがある','リズムは音の始まりと長さの並び'],['ch2','第2章','拍：時間の目盛り','BPMと、1拍の秒数の計算']]],
+ ['箱と部品をそろえる','小節・音符・拍子記号','#e0412a',[['ch3','第3章','小節と拍子','拍を強弱で束ねた箱'],['ch4','第4章','音符：長さの規格部品','形で長さを書く仕組み'],['ch5','第5章','拍子記号を正確に読む','箱のサイズと検品']]],
+ ['リズムを広げる','拍をまたぐ・3つに割る','#6a4fd6',[['ch6','第6章','拍をまたぐ音・タイ','裏拍・タイ・シンコペーション'],['ch7','第7章','三連符と6/8拍子','2つ割と3つ割の違い']]],
+ ['音楽に組み上げる','高さ・重なり・設計図','#0c8578',[['ch8','第8章','メロディ：高さ×長さ','五線は縦が高さ、横が時間'],['ch9','第9章','ハーモニー：同時に鳴る音','和音の切り替わりと拍'],['ch10','第10章','曲の設計図','全パートが同じ目盛りを共有']]]
 ];
 const ly=$('#layers');
 if(ly){
   const CL=window.CH_LINKS;
-  ly.innerHTML=LY.map(([id,a,b,c])=>CL?`<a href="${CL[id]}" style="background:${c}"><b>${a}</b><small>${b}</small></a>`:`<button data-id="${id}" style="background:${c}"><b>${a}</b><small>${b}</small></button>`).join('');
-  ly.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)go(b.dataset.id)});
+  const item=([id,no,t,d],c)=>{const inner=`<span class="ic" style="background:${c}"><svg viewBox="0 0 34 34" aria-hidden="true">${ICON[id]}</svg></span><span><small>${no}</small><b>${t}</b><span>${d}</span></span>`;return CL?`<a href="${CL[id]}">${inner}</a>`:`<button data-id="${id}">${inner}</button>`};
+  ly.className='stoc';
+  ly.innerHTML=STG.map(([t,sub,c,list],i)=>`<div class="stg"><h3><i>${i+1}</i>${t}<small>${sub}</small></h3><div class="chc">${list.map(x=>item(x,c)).join('')}</div></div>`).join('')+
+    (ly.dataset.edge!==undefined?`<div class="edge">${CL?`<a href="${CL.ch0}">序章：この本の地図</a><a href="${CL.ch11}">付録：用語集</a>`:'<button data-id="ch0">序章：この本の地図</button><button data-id="ch11">付録：用語集</button>'}</div>`:'');
 }
 const TR=[['全音符',1,'4拍'],['二分音符',2,'2拍'],['四分音符',4,'1拍'],['八分音符',8,'0.5拍'],['十六分音符',16,'0.25拍']];
 if($('#tree'))$('#tree').innerHTML=TR.map(([n,k,l])=>`<p>${n}（全音符の${k===1?'1つ分':k+'分の1'}）＝${l}</p><div style="grid-template-columns:repeat(${k},1fr)">${Array.from({length:k},()=>`<span>${k<=8?l:''}</span>`).join('')}</div>`).join('');
