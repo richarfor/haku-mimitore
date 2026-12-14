@@ -33,7 +33,7 @@ function renderB(){
   let att=0;B.items.forEach((it,i)=>{const c=kind(it),pr=B.items[i-1];if(c==='tri')att+=3;else if(c==='note'&&!(pr&&pr.tie&&kind(pr)==='note'))att++});
   $('#bsn').textContent=att;$('#bbn').textContent=e?`大きな拍${2*B.bars}（細かく${6*B.bars}）`:C;
   const sums=Array(B.bars).fill(0);B.items.forEach((it,i)=>sums[Math.floor(B.pos[i]/L+EPS)]+=dur(it));
-  $('#bqa').innerHTML=sums.map((s,i)=>`<span class="${Math.abs(s-L)<EPS?'ok':''}">検品 ${i+1}小節目：${fmt(s)} / ${L}${Math.abs(s-L)<EPS?' 合格':''}</span>`).join('');
+  $('#bqa').innerHTML=sums.map((s,i)=>`<span class="${Math.abs(s-L)<EPS?'ok':''}">${i+1}小節目の合計：${fmt(s)} / ${L}${Math.abs(s-L)<EPS?' 合格':''}</span>`).join('');
   const bl=Math.min(C-p,(Math.floor(p/L+EPS)+1)*L-p);
   $$('#bpal button').forEach(b=>b.classList.toggle('no',NT[b.dataset.k][2]>bl+EPS));
   $('#bpre').innerHTML=PRE[B.m].map(([nm,,bs],i)=>`<button class="btn alt" data-p="${i}">${nm}${bs===2?'（2小節）':''}</button>`).join('');
@@ -43,13 +43,13 @@ function msg(m,ok){const e=$('#berr');e.textContent=m;e.className='err'+(ok?' ok
 $('#bpal').addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
   const k=b.dataset.k,d=NT[k][2],p=used(),C=cap(),L=len();
-  if(p+d>C+EPS){msg(C-p<EPS?`箱はもういっぱいです（合計がちょうど${C}）。`:`入りません。残りは${remTxt(C-p)}だけです。`);return}
+  if(p+d>C+EPS){msg(C-p<EPS?`小節はもういっぱいです（合計がちょうど${C}）。`:`入りません。残りは${remTxt(C-p)}だけです。`);return}
   const toBar=(Math.floor(p/L+EPS)+1)*L-p;
   if(d>toBar+EPS){msg(`このままだと小節線をまたぎます。小節線までは残り${remTxt(toBar)}。1つの音符は1つの小節の中にしか書けないので、ここを埋めてから、次の小節の音とタイでつなぎます。`);return}
   const last=B.items[B.items.length-1],nk=NT[k][3];
   let note='';if(last&&last.tie&&nk){last.tie=false;note='（休符や三連符とはタイでつなげないので、タイを外しました）'}
   B.items.push({k});
-  const r=C-used();msg(r<EPS?'ぴったり埋まりました。検品合格！再生してみてください。'+note:note,r<EPS);renderB();
+  const r=C-used();msg(r<EPS?'ぴったりうまりました。長さの合計が合っています！再生してみてください。'+note:note,r<EPS);renderB();
 });
 $('#btie').onclick=()=>{const last=B.items[B.items.length-1];if(!last||kind(last)!=='note')return;last.tie=!last.tie;msg(last.tie?'タイをつけました。次に入れる音符と1つの長い音になります（同じ音を伸ばすだけで、新しく鳴らしません）。':'タイを外しました。',true);renderB()};
 $('#bundo').onclick=()=>{B.items.pop();msg('');renderB()};

@@ -4,6 +4,7 @@ if(!document.getElementById('pdict'))return;
 const SET={2:[0,2,4],3:[0,1,2,3,4],4:[0,1,2,3,4,5,6,7],5:[0,1,2,3,4,5,6,7]};
 const X={n:2,t:60,mel:[],inp:[],wait:false,has:false,tot:0,ok:0,st:0};
 const L=Ladder($('#xlad'));L.allow([0,2,4,7]);
+const FL=Flow($('#xflow'),[['じゅんびの和音（4つ）','毎回同じ形の4つの和音が鳴ります。これで、その問題の「ド」の高さが決まります。'],['メロディ（2〜5音）','和音のあとに、短いメロディが流れます。'],['入力する','聞こえた順に、ドレミのボタンを押します。押した音も鳴ります。'],['答え合わせ','合っていたかを表示して、正しいメロディを光らせながら鳴らします。']]);
 function gen(){
   const set=SET[X.n],m=[rnd([0,2,4])];
   while(m.length<X.n){const p=m[m.length-1];const c=set.filter(d=>d!==p&&Math.abs(d-p)<=(set.length<=3?4:2));m.push(rnd(c.length?c:set.filter(d=>d!==p)))}
@@ -17,19 +18,20 @@ function newQ(){
   X.t=randKey();X.mel=gen();X.inp=[];X.wait=true;X.has=true;
   L.clear();L.names(X.t,false);slots(false);
   $('#xagain').disabled=$('#xclr').disabled=false;
-  $('#xv').textContent='？';$('#xvd').textContent=`${X.n}つの音を、聞こえた順に階段から入力してください。`;
-  playSeq([...cadence(X.t),...melItems(cadLen()+.4)]);
+  $('#xv').textContent='？';$('#xvd').textContent=`${X.n}つの音を、聞こえた順にドレミのボタンで入力してください。`;
+  const c=cadence(X.t);c[0].cb=()=>FL.set(0);const m=melItems(cadLen()+.4);m[0].cb=()=>FL.set(1);
+  playSeq([...c,...m],()=>{if(X.wait)FL.set(2)});
 }
 function pick(d){
   if(!X.wait)return;
   X.inp.push(d);playSeq([{t:0,m:dm(X.t,d),d:.5,v:.26}]);L.flash(d);slots(false);
   if(X.inp.length<X.mel.length)return;
-  X.wait=false;X.tot++;
+  X.wait=false;X.tot++;FL.set(3);
   const all=X.mel.every((d,i)=>X.inp[i]%7===d%7);
   if(all){X.ok++;X.st++}else X.st=0;
   L.names(X.t,true);slots(true);
   $('#xv').textContent=all?'全問正解！':'ざんねん';
-  $('#xvd').textContent=(all?'':'赤い枠が違っていた音です。')+'正しいメロディを、階段を光らせながらもう一度鳴らします。';
+  $('#xvd').textContent=(all?'':'赤い枠が違っていた音です。')+'正しいメロディを、ボタンを光らせながらもう一度鳴らします。';
   $('#xok').textContent=X.ok;$('#xn').textContent=X.tot;$('#xst').textContent=X.st;
   setTimeout(()=>playSeq([{t:0,ms:[X.t-12,X.t,X.t+4,X.t+7],d:.6,v:.1},...melItems(.8,true)]),550);
 }

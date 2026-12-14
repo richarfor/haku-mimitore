@@ -24,24 +24,25 @@
 <main>
 <section class="tab wrap" id="pdict">
   <div class="pagehead"><div class="phb" data-buddy="smile" data-say="あがった？ さがった？ ひとつずつ きいてみよう。"></div><p class="crumb"><a href="../../index.html">ホーム</a> ／ <a href="../index.html">音程編</a> ／ <a href="index.html">ゲーム</a> ／ メロディ書き取り</p><p class="kicker">音程編・ゲーム③</p><h1>メロディ書き取り</h1>
-  <p class="lede">和音で調を聞いたあとに流れる短いメロディを、ドレミで書き取ります。1音目は役割（落ち着き方）で、2音目からは直前の音からの距離も手がかりにします（教本の第5章・第6章）。</p></div>
-  <details class="howto"><summary>遊び方とコツ</summary><ul>
-    <li>「新しい問題」で、和音のあとにメロディが流れます。聞こえた順に、階段を押して入力します。</li>
-    <li>1音目は、ド・ミ・ソのどれかから始まります。</li>
-    <li>上がったか下がったか、1段か2段以上かを意識すると、2音目以降を追いやすくなります。</li>
-    <li>パソコンでは数字キー（1＝ド … 8＝上のド）でも入力できます。</li>
-  </ul></details>
+  <p class="lede">和音のあとに流れる短いメロディを聞いて、聞こえた順にドレミで答えるゲームです。音の数は2つから5つまで選べます。</p></div>
+  <div class="howbox">
+    <h2 class="hb">1問の流れ</h2>
+    <ol id="xflow"></ol>
+    <p class="small" style="margin:8px 0 0">メロディの1つ目の音は、かならずド・ミ・ソのどれかです。2つ目からは「上がったか、下がったか」「となりの音か、はなれた音か」も手がかりにします。</p>
+  </div>
   <div class="pset">
-    <div class="row"><span class="small lbl">長さ</span><div class="seg" id="xlvl"><button data-l="2" aria-pressed="true">2音（ドミソ）</button><button data-l="3" aria-pressed="false">3音（ド〜ソ）</button><button data-l="4" aria-pressed="false">4音（全部）</button><button data-l="5" aria-pressed="false">5音（全部）</button></div></div>
+    <div class="row"><span class="small lbl">音の数</span><div class="seg" id="xlvl"><button data-l="2" aria-pressed="true">2つ（ドミソ）</button><button data-l="3" aria-pressed="false">3つ（ド〜ソ）</button><button data-l="4" aria-pressed="false">4つ（全部）</button><button data-l="5" aria-pressed="false">5つ（全部）</button></div></div>
   </div>
   <div class="pgrid">
     <div class="pctl">
-      <div class="row"><button class="btn" id="xnew">▶ 新しい問題</button><button class="btn alt" id="xagain" disabled>もう一度</button><button class="btn alt" id="xclr" disabled>入力を消す</button></div>
+      <div class="row"><button class="btn" id="xnew">▶ 問題を出す</button><button class="btn alt" id="xagain" disabled>もう一度</button><button class="btn alt" id="xclr" disabled>入力を消す</button></div>
       <div class="slots" id="xslots"></div>
-      <div class="card" style="margin-top:14px"><div class="verdict" id="xv">—</div><p id="xvd" style="margin:6px 0 0">「新しい問題」を押してください。</p></div>
-      </div>
-    <div class="ladwrap"><div id="xlad"></div></div>
-    <div class="pext"><div class="score"><p>全問正解 <span class="big" id="xok">0</span> / <span id="xn">0</span></p><p>連続 <span class="big" id="xst">0</span></p></div>
+      <div class="card" style="margin-top:14px"><div class="verdict" id="xv">—</div><p id="xvd" style="margin:6px 0 0">「問題を出す」を押してください。</p></div>
+    </div>
+    <div class="ladwrap"><p class="ladq">聞こえた順に押してね</p><div id="xlad"></div></div>
+    <div class="pext">
+      <div class="score"><p>全問正解 <span class="big" id="xok">0</span> / <span id="xn">0</span></p><p>連続 <span class="big" id="xst">0</span></p></div>
+      <p class="small">パソコンでは数字キーでも入力できます（1＝ド … 8＝上のド）。</p>
     </div>
   </div>
 </section>

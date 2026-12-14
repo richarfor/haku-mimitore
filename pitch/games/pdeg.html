@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>階名あて | 拍がわかる耳トレ</title>
-<meta name="description" content="和音で調を聞いたあとの1音が、ドレミのどれかを当てる。答えのあと、ドまで歩いて戻る音が鳴る。">
+<meta name="description" content="じゅんびの和音のあとに鳴る1つの音が、ドレミのどれかを当てる。答えのあと、その音からドまで鳴らす。">
 <script>try{var t=localStorage.getItem("hk_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="canonical" href="https://richarfor.github.io/haku-mimitore/pitch/games/pdeg.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="拍がわかる耳トレ">
 <meta property="og:title" content="階名あて | 拍がわかる耳トレ">
-<meta property="og:description" content="和音で調を聞いたあとの1音が、ドレミのどれかを当てる。答えのあと、ドまで歩いて戻る音が鳴る。">
+<meta property="og:description" content="じゅんびの和音のあとに鳴る1つの音が、ドレミのどれかを当てる。答えのあと、その音からドまで鳴らす。">
 <meta property="og:url" content="https://richarfor.github.io/haku-mimitore/pitch/games/pdeg.html">
 <meta property="og:image" content="https://richarfor.github.io/haku-mimitore/assets/og.png">
 <meta property="og:locale" content="ja_JP">
@@ -24,26 +24,27 @@
 <main>
 <section class="tab wrap" id="pdeg">
   <div class="pagehead"><div class="phb" data-buddy="smile" data-say="うたって くらべずに、おちつきかたで こたえてね。"></div><p class="crumb"><a href="../../index.html">ホーム</a> ／ <a href="../index.html">音程編</a> ／ <a href="index.html">ゲーム</a> ／ 階名あて</p><p class="kicker">音程編・ゲーム②</p><h1>階名あて</h1>
-  <p class="lede">和音で調を聞いたあとに鳴る1音が、ドレミのどれかを当てます。頭の中で歌って比べずに、「どれくらい落ち着いているか」「どちらへ戻りたがるか」で答えます。答えのあと、その音からドまで歩いて戻る音が鳴ります（教本の第5章）。</p></div>
-  <details class="howto"><summary>遊び方とコツ</summary><ul>
-    <li>「次の問題」で、4つの和音のあとに1音鳴ります。右の階段（スマホでは下）から答えを押します。</li>
-    <li>パソコンでは数字キーでも答えられます（1＝ド、2＝レ…7＝シ、8＝上のド）。</li>
-    <li>最初は「ドミソ」だけで始め、正解率が8割を超えたら次の段階へ進みます。</li>
-    <li>迷ったら、その音が「止まっていられる音か」「どこかへ行きたがる音か」を先に決めます。止まっていられるならド・ミ・ソのどれかです。</li>
-  </ul></details>
+  <p class="lede">和音のあとに鳴る<b>1つの音</b>が、ドレミのどれかを当てるゲームです。問題ごとに、ドの高さが変わります。高さをおぼえるのではなく、「ドから見てどこの音か」を聞き分けます。</p></div>
+  <div class="howbox">
+    <h2 class="hb">1問の流れ</h2>
+    <ol id="dflow"></ol>
+    <p class="small" style="margin:8px 0 0">はじめての人は、先に「お手本を聞く」を押してください。答えを見ながら、それぞれの音がどう聞こえるかをたしかめられます。</p>
+  </div>
   <div class="pset">
     <div class="row"><span class="small lbl">出す音</span><div class="seg" id="dlvl"><button data-l="1" aria-pressed="true">ドミソ</button><button data-l="2" aria-pressed="false">ド〜ソ</button><button data-l="3" aria-pressed="false">7音すべて</button><button data-l="4" aria-pressed="false">7音・低い音も</button></div></div>
-    <div class="row"><span class="small lbl">設定</span><label class="chip"><input type="checkbox" id="dkey" checked>毎回、調を変える</label><label class="chip"><input type="checkbox" id="dres" checked>答えのあとドまで歩く</label></div>
+    <div class="row"><span class="small lbl">設定</span><label class="chip"><input type="checkbox" id="dkey" checked>毎回、ドの高さを変える</label><label class="chip"><input type="checkbox" id="dres" checked>答えのあとドまで鳴らす</label></div>
   </div>
   <div class="pgrid">
     <div class="pctl">
-      <div class="row"><button class="btn" id="dnext">▶ 次の問題</button><button class="btn alt" id="dagain" disabled>もう一度</button><button class="btn alt" id="donly" disabled>音だけ</button></div>
-      <div class="card" style="margin-top:14px"><div class="verdict" id="dv">—</div><p id="dvd" style="margin:6px 0 0">「次の問題」を押してください。</p></div>
-      </div>
-    <div class="ladwrap"><div id="dlad"></div></div>
-    <div class="pext"><div class="score"><p>正解 <span class="big" id="dok">0</span> / <span id="dn">0</span></p><p>連続 <span class="big" id="dst">0</span></p><p>最高連続 <span class="big" id="dbest">0</span></p></div>
+      <div class="row"><button class="btn" id="dnext">▶ 問題を出す</button><button class="btn alt" id="ddemo">お手本を聞く</button><button class="btn alt" id="dagain" disabled>もう一度</button><button class="btn alt" id="donly" disabled>音だけ</button></div>
+      <div class="card" style="margin-top:14px"><div class="verdict" id="dv">—</div><p id="dvd" style="margin:6px 0 0">「問題を出す」を押してください。</p></div>
+    </div>
+    <div class="ladwrap"><p class="ladq">最後に鳴った1つの音は、どれ？</p><div id="dlad"></div></div>
+    <div class="pext">
+      <div class="score"><p>正解 <span class="big" id="dok">0</span> / <span id="dn">0</span></p><p>連続 <span class="big" id="dst">0</span></p><p>最高連続 <span class="big" id="dbest">0</span></p></div>
       <h3 style="font-size:16px;margin-top:14px">音ごとの正解率（この段階で）</h3>
       <div class="degstat" id="dstat"></div>
+      <p class="small">パソコンでは数字キーでも答えられます（1＝ド、2＝レ … 7＝シ、8＝上のド）。</p>
     </div>
   </div>
 </section>

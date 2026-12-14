@@ -626,3 +626,22 @@ nav.sub a{border-radius:999px}
   .card.has-vb{padding-right:66px}
   .vb{width:50px}
 }
+
+/* スマホ：図は縮めずに、横にスクロールして見る */
+@media(max-width:760px){
+  .fig .fb{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:10px}
+  .fig .fb>svg{min-width:620px}
+  .fig figcaption::before{content:"← 図は横にスクロールして見られます →";display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+}
+ruby rt{font-size:.55em;font-weight:500;color:var(--mut)}
+/* 音程編ゲーム：1問の流れ */
+.howbox{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin:14px 0 18px;max-width:1000px}
+.hb{font-size:17px;margin:0 0 10px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.flow li{display:flex;gap:10px;background:var(--card);border-radius:14px;padding:10px 12px;border:2px solid transparent;font-size:14px;line-height:1.55;transition:background .2s,border-color .2s}
+.flow li>b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:13px}
+.flow strong{display:block;font-size:15px;margin-bottom:2px}
+.flow li.now{border-color:var(--btn-b);background:var(--btn)}
+.ladq{font-weight:700;margin:0 0 8px}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}.flow li{padding:8px 10px}}

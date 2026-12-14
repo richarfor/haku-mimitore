@@ -85,7 +85,7 @@ function Keys(el,cfg={}){
 function DegDemo(el){
   el.classList.add('degdemo');
   let t=60;
-  el.innerHTML=`<div class="row"><button class="btn alt dk">調をランダムに変える</button><span class="small dkey"></span></div><div class="dwrap"><div class="dl"></div><p class="dinfo">階段の音を押すと、4つの和音（ドミソ→ファラド→ソシレ→ドミソ）で調を聞かせたあと、その音を鳴らし、ドまで歩いて戻ります。</p></div>`;
+  el.innerHTML=`<div class="row"><button class="btn alt dk">調をランダムに変える</button><span class="small dkey"></span></div><div class="dwrap"><div class="dl"></div><p class="dinfo">ドレミのボタンを押すと、はじめに4つの和音（ドミソ→ファラド→ソシレ→ドミソ）が鳴って、ドの高さが決まります。次に押した音が鳴り、最後にその音からドまで1つずつ鳴ります。</p></div>`;
   const L=Ladder(el.querySelector('.dl'));
   const show=()=>{el.querySelector('.dkey').textContent=`いまのドの高さ：${KEYN[t%12]}`;L.names(t,true)};
   el.querySelector('.dk').onclick=()=>{t=randKey();show()};
@@ -93,13 +93,20 @@ function DegDemo(el){
     const at=cadLen()+.4,path=RES[d],items=cadence(t);
     path.forEach((x,i)=>items.push({t:at+i*.5+(i?.25:0),m:dm(t,x),d:i?.45:.8,v:.3,cb:()=>L.flash(x)}));
     playSeq(items);
-    el.querySelector('.dinfo').innerHTML=`<b>${DEG[d]}</b>：${{0:'ドは「家」。ここで止まると、落ち着いて終わった感じがします。',1:'レはドのすぐ上。下のドへ下りたがる、少し宙に浮いた感じです。',2:'ミはドの和音の一員。明るく落ち着いていますが、ドほどは終わった感じがしません。',3:'ファはミへ下りたがります。少し重く、引っかかる感じです。',4:'ソもドの和音の一員。安定していて、上のドへも下のドへも行けます。',5:'ラはソへ下りるか、シを通って上のドへ上がりたがります。少し切ない感じです。',6:'シは上のドへ強く引っぱられます。「早くドへ行きたい」いちばん落ち着かない音です。',7:'上のド。下のドと同じ名前で、同じ「家」の感じがします。'}[d]}`;
+    el.querySelector('.dinfo').innerHTML=`<b>${DEG[d]}</b>：${{0:'ドは、この曲の中心の音です。ここで止まると、落ち着いて「終わった」と感じます。',1:'レは、ドのすぐ上の音です。このまま止まると落ち着かず、次にドが鳴ると落ち着きます。',2:'ミはドの和音の一員。明るく落ち着いていますが、ドほどは終わった感じがしません。',3:'ファは、このまま止まると落ち着きません。すぐ下のミが鳴ると落ち着きます。',4:'ソも、ドミソの和音に入っている音です。落ち着いて聞こえますが、まだ続きそうな感じもします。',5:'ラは、このまま止まると落ち着きません。下のソか、シを通って上のドが鳴ると落ち着きます。',6:'シは、いちばん落ち着かない音です。すぐ上のドが鳴ると、とても落ち着きます。',7:'上のドです。下のドと同じ名前で、同じように落ち着いて聞こえます。'}[d]}`;
   });
   show();
 }
 
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-const ROLE={0:'ドは「家」。止まると落ち着いて「終わった」と感じる音です。',1:'レは、下のドへ下りたがる、少し宙に浮いた音です。',2:'ミは、ドの和音の一員。明るく落ち着いていますが、ドほど「終わった」感じはしません。',3:'ファは、半音下のミへ下りたがる、重く引っかかる音です。',4:'ソは、ドの和音の一員。安定していて、まだ上へも行けそうな音です。',5:'ラは、ソへ下りるか、シを通って上のドへ行きたがる、少し切ない音です。',6:'シは、半音上のドへ強く引っぱられる、いちばん落ち着かない音です。',7:'上のド。下のドと同じ「家」の音です。'};
+const ROLE={0:'ドは、この曲の中心の音です。ここで止まると、落ち着いて「終わった」と感じます。',1:'レは、ドのすぐ上の音です。このまま止まると落ち着かず、次にドが鳴ると落ち着きます。',2:'ミは、ドミソの和音に入っている音です。明るく落ち着いて聞こえますが、ドほど「終わった」感じはしません。',3:'ファは、このまま止まると落ち着きません。すぐ下のミが鳴ると落ち着きます。',4:'ソも、ドミソの和音に入っている音です。落ち着いて聞こえますが、まだ続きそうな感じもします。',5:'ラは、このまま止まると落ち着きません。下のソか、シを通って上のドが鳴ると落ち着きます。',6:'シは、いちばん落ち着かない音です。すぐ上のドが鳴ると、とても落ち着きます。',7:'上のドです。下のドと同じ名前で、同じように落ち着いて聞こえます。'};
 /* 数字キー（1＝ド … 8＝上のド）で答える */
 const DIGIT={};
 document.addEventListener('keydown',e=>{const n=+e.key;if(!(n>=1&&n<=8)||e.target.matches('input'))return;for(const id in DIGIT){const s=document.getElementById(id);if(s&&!s.hidden){e.preventDefault();DIGIT[id](n-1);return}}});
+
+/* 問題の流れ（手順）を表示し、いまの手順を光らせる */
+function Flow(el,steps){
+  el.classList.add('flow');
+  el.innerHTML=steps.map(([t,d],i)=>`<li data-i="${i}"><b>${i+1}</b><span><strong>${t}</strong>${d}</span></li>`).join('');
+  return{set(i){el.querySelectorAll('li').forEach(li=>li.classList.toggle('now',+li.dataset.i===i))}};
+}
