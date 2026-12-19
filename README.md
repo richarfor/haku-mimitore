@@ -16,7 +16,7 @@
 - `assets/js/engine.js` … 音を鳴らす仕組みと共通部品
 - `assets/js/figures.js` … 教本の図解（SVG）
 - `assets/js/songs.js` … このサイトのオリジナル曲10曲と、曲の一部を鳴らすプレーヤー
-- `assets/js/book.js` … 教本の目次・デモ・クイズ・用語集
+- `assets/js/book.js` … 教本の目次・デモ・用語集
 - `assets/js/fall.js` … 楽器モード共通（落ちてくる音符と判定）
 - `assets/js/piano.js`・`drums.js` … ピアノとドラム
 - `assets/js/pulse.js` ほか … 各ゲーム

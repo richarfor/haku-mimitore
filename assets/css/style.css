@@ -1359,3 +1359,94 @@ article.ch .lh{margin-bottom:4px}
   #dplay:not(.full),#pplay:not(.full){display:none}
 }
 .fsnav[hidden]{display:none!important}
+/* ---- テイストの統一：一辺だけの強調をやめ、ベージュの地・丸み・暖かい黄色で強調 ---- */
+header.site{border-top:0}
+nav.sub{border-bottom:1px solid var(--line)}
+body[data-course=start]{--cc:#c98316}
+body[data-course=mix]{--cc:#a0674b}
+:root[data-theme=dark] body[data-course=start]{--cc:#e4a84a}
+:root[data-theme=dark] body[data-course=mix]{--cc:#d39a7d}
+.startlink{color:var(--ink)!important;background:var(--btn);border:1px solid var(--btn-b);border-radius:999px;padding:4px 12px!important}
+nav.sub .lab[data-c=mix]{background:#a0674b;margin-left:8px}
+.course.s,.course.m{background:var(--paper);border:1px solid var(--line);border-top:1px solid var(--line)}
+.course.s{gap:12px}
+.course.s .kdeco{width:100%;max-width:420px;height:auto;display:block}
+.kdeco .kw{fill:var(--paper);stroke:var(--line)}.kdeco .kb{fill:var(--ink);opacity:.85}
+.cs-head{display:flex;align-items:center;gap:12px}
+.cs-bud .otomaru{width:72px;height:auto}.cs-bud .bubble{display:none}
+.course.s .tag{display:inline-block;background:var(--btn);border:1px solid var(--btn-b);border-radius:999px;padding:1px 10px;color:var(--ink);opacity:1}
+.course.s .links a{background:var(--btn);border-color:var(--btn-b)}
+
+/* はじめの一歩 */
+.stcard{background:var(--paper);border:1px solid var(--line)}
+.stmap button[aria-current=true]{border:1px solid var(--btn-b);background:var(--btn)}
+.stmap button.done b{background:var(--btn-b);color:var(--ink)}
+.st-goal{display:flex;align-items:center;gap:12px;background:var(--btn);border:1px solid var(--btn-b);color:var(--ink)}
+.st-goal .otomaru{width:58px;height:auto;flex:none}
+.st-goal small{color:var(--mut)}
+.st-ok{color:#9a6b12}
+.tx-c.bar{box-shadow:none;margin-left:6px}.tx-c:first-child{margin-left:0}
+.tx-c em{background:var(--btn-b)}
+.tx-c.now{background:var(--btn-h)}
+.tx-pad{border:1px solid var(--btn-b);background:var(--btn);box-shadow:0 3px 0 var(--btn-b)}
+.tx-pad.dn{background:var(--btn-h);transform:translateY(2px);box-shadow:0 1px 0 var(--btn-b)}
+.tx-st b{color:var(--ink)}
+.tb-dot{background:var(--btn-b)}
+.tx-v.pass{color:#9a6b12}
+.pq-o button.right{background:var(--btn);border-color:var(--btn-b)}
+.cdov{border:1px solid var(--btn-b);background:color-mix(in srgb,var(--btn) 92%,transparent)}.cdov b{color:var(--ink)}
+.dore-c{background:var(--btn);border:1px solid var(--btn-b)}
+.gh-pad{border:1px solid var(--btn-b);background:var(--btn)}
+/* ---- 見出し：変な所で改行しない・画面に合わせて大きさを変える ---- */
+h1,h2,h3,h4,.cfh b,.st-goal{text-wrap:balance;word-break:auto-phrase;line-break:strict}
+.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.3}
+.pagehead h1{font-size:clamp(26px,3.6vw,40px);line-height:1.3}
+article.ch h2{font-size:clamp(22px,3vw,30px);line-height:1.4}
+article.ch h3{font-size:clamp(18px,2.2vw,21px)}
+/* ---- 教本：すべてのブロックを同じ幅の列にそろえる ---- */
+:root{--col:780px}
+article.ch>*,article.ch .dore>*{max-width:var(--col)}
+article.ch :is(.concl,.mech,.calc,.fig,.roll,.mixdemo,.samenote,.ghost,.keysdemo,.degdemo,.advnote,.cheat,.dore-c,.scroll,.glyphs,.cfig){width:100%;max-width:var(--col);box-sizing:border-box;margin-left:0;margin-right:0}
+article.ch .fig .fb{width:100%}
+/* ---- ゲーム・楽器のページ：ブロックの幅をそろえる ---- */
+section.tab :is(.howbox,.pset,details.howto,details.dread){max-width:none}
+section.tab .lede{max-width:var(--col)}
+/* ---- 表：丸い角・やわらかい線 ---- */
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);width:100%;max-width:var(--col)}
+th,td{border:0;border-bottom:1px solid var(--line);padding:10px 14px;line-height:1.6}
+tr:last-child>th,tr:last-child>td{border-bottom:0}
+th+th,th+td,td+td,td+th{border-left:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+thead th,tr:first-child>th{background:var(--btn)}
+th{background:var(--card)}
+.scroll{border-radius:14px}
+.scroll table{margin:0}
+.dore-t{display:table;width:auto;max-width:100%}
+.dore-t th,.dore-t td,.cktab th,.cktab td{border:0;border-bottom:1px solid var(--line)}
+.dore-t th+td,.dore-t td+td,.cktab td+td,.cktab th+th{border-left:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.dore-wrap,.dore-t{border-radius:14px}
+/* ---- トップ：楽器のイラストボタン ---- */
+.ibtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+.ibtns a{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:20px;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .15s,background .15s}
+.ibtns a:hover{background:var(--btn);border-color:var(--btn-b);transform:translateY(-2px)}
+.ibtns .ill{width:110px;height:auto;flex:none}
+.ibtns span{display:flex;flex-direction:column}.ibtns b{font:700 22px "Zen Maru Gothic",sans-serif}.ibtns small{color:var(--mut);font-size:13px}
+@media(max-width:560px){.ibtns{grid-template-columns:1fr}.ibtns .ill{width:96px}}
+/* ---- トップ：進め方の流れ図 ---- */
+.flowfig svg{display:block;width:100%;height:auto}
+.flow-v{display:none!important;max-width:360px;margin:0 auto}
+@media(max-width:760px){.flow-h{display:none!important}.flow-v{display:block!important}}
+.fl-box{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+.fl-n:hover .fl-box{fill:var(--btn);stroke:var(--btn-b)}
+.fl-n{cursor:pointer}
+.fl-no{font:700 15px "Zen Maru Gothic",sans-serif}
+.fl-t{font:700 17px "Zen Maru Gothic",sans-serif;fill:#fff}
+.fl-l{font:500 14px "Noto Sans JP",sans-serif;fill:var(--ink)}
+.fl-ar{stroke:#dcb658;stroke-width:3;fill:none;stroke-linecap:round}
+.fl-al{font:700 12px "Zen Maru Gothic",sans-serif;fill:var(--mut)}
+/* 総合編の章アイコン：白い数字を濃い色の上に */
+.mchc .ic b{color:var(--ink)!important;font-size:24px}
+.courses .course.i{grid-column:auto}
+.ibtns{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.dore-t{display:block;width:max-content;max-width:100%;overflow-x:auto}
+.cfig{grid-template-columns:minmax(0,1fr)}.cfp{min-width:0}.mx-sc,.cfw{max-width:100%}
+article.ch>*,article.ch .dore>*{max-width:min(var(--col),100%)}article.ch :is(.concl,.mech,.calc,.fig,.roll,.mixdemo,.samenote,.ghost,.keysdemo,.degdemo,.advnote,.cheat,.dore-c,.scroll,.glyphs,.cfig){max-width:min(var(--col),100%)}

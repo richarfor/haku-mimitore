@@ -150,12 +150,12 @@ function show(n){
   stopRun();cur=Math.max(1,Math.min(STEPS.length,n));ls('hk_stepcur',cur);map();
   const s=STEPS[cur-1];
   $('#stcard').innerHTML=`<p class="st-no">ステップ ${cur} / ${STEPS.length}${DONE[cur]?'　<span class="st-ok">✓ 合格ずみ</span>':''}</p><h2>${s.t}</h2>
-   <div class="st-goal"><small>できるようになること</small>${s.goal}</div>
+   <div class="st-goal"><span class="st-bud">${buddy(DONE[cur]?'happy':'smile')}</span><div><small>できるようになること</small>${s.goal}</div></div>
    <div class="st-why"><h3>しくみ</h3><p>${s.why}</p></div>
    <div class="st-how"><h3>やり方</h3><ol>${s.how.map(h=>`<li>${h}</li>`).join('')}</ol></div>
    <div class="st-prac"></div>
    <div class="st-nav"><button class="btn alt st-prev" ${cur===1?'disabled':''}>◀ 前へ</button><button class="btn st-next ${DONE[cur]?'':'alt'}">${cur===STEPS.length?'おわりに ▶':'次のステップへ ▶'}</button></div>`;
-  const pr=$('#stcard .st-prac'),passed=()=>{DONE[cur]=1;save();map();const nb=$('#stcard .st-next');nb.classList.remove('alt');nb.classList.add('pulse');$('#stcard .st-no').innerHTML=`ステップ ${cur} / ${STEPS.length}　<span class="st-ok">✓ 合格ずみ</span>`};
+  const pr=$('#stcard .st-prac'),passed=()=>{DONE[cur]=1;$('#stcard .st-bud').innerHTML=buddy('happy');save();map();const nb=$('#stcard .st-next');nb.classList.remove('alt');nb.classList.add('pulse');$('#stcard .st-no').innerHTML=`ステップ ${cur} / ${STEPS.length}　<span class="st-ok">✓ 合格ずみ</span>`};
   if(s.tap){const box=document.createElement('div');box.className='tx';pr.appendChild(box);TapEx(box,{...s.tap,notation:s.notation?s.notation():null},passed)}
   else if(s.multi){let ok=JSON.parse(ls('hk_step8')||'{}');
     pr.innerHTML=`<div class="seg st-m">${s.multi.map((m,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${m.n}${ok[m.n]?' ✓':''}</button>`).join('')}</div><div class="tx"></div>`;
