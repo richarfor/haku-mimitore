@@ -2,6 +2,7 @@
 (()=>{
 const root=document.getElementById('start');if(!root)return;
 let DONE={};try{DONE=JSON.parse(ls('hk_step')||'{}')}catch(e){DONE={}}
+if(!ls('hk_stepv2')){const o=DONE;DONE={};for(const k in o){const n=+k;DONE[n<=8?n:n+3]=1}ls('hk_step',JSON.stringify(DONE));ls('hk_stepv2','1');const c=+(ls('hk_stepcur')||1);if(c>8)ls('hk_stepcur',c+3)}
 const save=()=>ls('hk_step',JSON.stringify(DONE));
 let cur=+(ls('hk_stepcur')||1);
 
@@ -32,14 +33,17 @@ function TapEx(box,cfg,onPass){
   function start(){
     au();stopAll();stopRun();try{box.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
     const t0=ac.currentTime+.2;S={on:true,t0,taps:[],down:null};
+    if(cfg.song){const v=songVariant(cfg.song.id,{from:cfg.song.from,to:cfg.song.to,parts:cfg.song.parts});
+      for(let off=0;off<ci+len;off+=v.len)v.lanes.forEach(l=>l.notes.forEach(n=>{if(n[5])return;const at=off+n[0];if(at>=ci+len)return;sound(l.type,t0+at*spb,n[1]*spb,n[2],n[3])}))}
+    else{
     for(let i=0;i<ci;i++)sound('click',t0+i*spb,0,null,i%bl===0?.95:.5);
-    for(let b=0;b<len;b++){if(!cfg.audible||cfg.audible(b))sound('click',t0+(ci+b)*spb,0,null,(cfg.accent?cfg.accent(b):b%bl===0)?.95:(cfg.accent?.38:.5))}
+    for(let b=0;b<len;b++){if(!cfg.audible||cfg.audible(b))sound('click',t0+(ci+b)*spb,0,null,(cfg.accent?cfg.accent(b):b%bl===0)?.95:(cfg.accent?.38:.5))}}
     cells.forEach(c=>{c.classList.remove('now');c.querySelector('i').innerHTML='';c.classList.remove('r-ok','r-gd','r-ng')});
     box.querySelector('.tx-res').innerHTML='';box.querySelector('.tx-go').textContent='■ やめる';
     RUN={stop(){S.on=false;cancelAnimationFrame(S.raf);box.querySelector('.tx-go').textContent='▶ もう一回';cells.forEach(c=>c.classList.remove('now'));if(dot)dot.style.bottom='0%'}};
     const loop=()=>{if(!S.on)return;const p=(nowA()-t0)/spb;
       if(p<0)st.innerHTML='よく聞いて…';
-      else if(p<ci)st.innerHTML=`<small>カウント（聞くだけ）</small><b>${Math.floor(p)%bl+1}</b>`;
+      else if(p<ci)st.innerHTML=`<small>${cfg.song?'聞くだけ':'カウント（聞くだけ）'}</small><b>${Math.floor(p)%bl+1}</b>`;
       else if(p<ci+len){const b=p-ci,sil=cfg.audible&&!cfg.audible(Math.floor(b));st.innerHTML=`<small>${sil?'音なし：数え続けて叩く':'あなたの番'}</small><b>${Math.floor(b)%bl+1}</b>`;
         const k=Math.floor(b*sub+1e-6);cells.forEach((c,i)=>c.classList.toggle('now',i===k&&!(sil&&cfg.hideSilent)))}
       else if(p>ci+len+.35){finish();return}
@@ -90,7 +94,7 @@ function PQuiz(box,gen,onPass,n=5,need=4){
 const NT=(du,bl=4,m='4/4')=>{let b=0;const notes=[],rests=[];du.forEach(d=>{if(d<0)rests.push({b,d:-d});else notes.push({b,d,m:71});b+=Math.abs(d)});return pianoScore(notes,rests,{len:b,bl,m,counts:du.includes(.5)?true:'beat',clef:false}).svg};
 const rep=(arr,n,per)=>Array.from({length:n},(_,k)=>arr.map(e=>({...e,b:e.b+k*per}))).flat();
 
-/* ---------- 11のステップ ---------- */
+/* ---------- 14のステップ ---------- */
 const R=Math.random,pick=a=>a[Math.floor(R()*a.length)];
 const STEPS=[
  {t:'拍に合わせて叩く',goal:'「カッ」という音と同時に、ボタンを叩けるようになる。',
@@ -125,6 +129,18 @@ const STEPS=[
   why:'楽譜は、ここまで体でやってきた「いつ叩くか」「どのくらいのばすか」「どこで休むか」を、記号で書いたものです。黒い玉に棒（四分音符）＝1拍に1回叩く、白い玉に棒（二分音符）＝押して2拍のばす、2つの玉を横線でつないだもの（八分音符）＝1拍に2回（玉の往復）、いなずまの形（四分休符）＝1拍休む、です。',
   how:['下の4つの楽譜を、1つずつ練習します。','楽譜の下の数字を見て、どの数字で叩くかを先に確かめます。','カウントのあとに叩きます。4つとも合格したら、このステップは合格です。'],
   multi:[{n:'A',du:[1,1,1,1]},{n:'B',du:[2,1,1]},{n:'C',du:[.5,.5,.5,.5,1,1]},{n:'D',du:[1,1,1,-1]}]},
+ {t:'曲の拍に乗る',grp:'曲でノる',goal:'「カッ」がなくても、曲の中から拍を見つけて、首を振るタイミングを合わせられる。',
+  why:'ふだん聞く曲には「カッ」はありません。代わりに、ドラムのバスドラム（ドン）とスネア（パン）が拍の上で鳴り、ベースも拍に合わせて動いています。曲を聞いて首や肩が自然に動くのは、体がこの拍を予想しているからです。歌（メロディ）は拍の上で鳴るとは限らないので、手がかりにするのはドラムとベースです。',
+  how:['最初の1小節は聞くだけ。「ドン・パン」の間隔をつかみます。','2小節目から、首を縦に振るつもりで、拍ごとにボタンを叩きます（12回）。','メロディにつられないように、ドン・パンだけを聞きます。'],
+  tap:{song:{id:'lofi',from:1,to:4},bpm:80,ci:4,len:12,ev:Array.from({length:12},(_,b)=>({b})),need:.75}},
+ {t:'大きくノる場所（1拍目）',grp:'曲でノる',goal:'曲の中で、肩を大きく揺らしたくなる「1拍目」が分かる。',
+  why:'拍は、強い拍と弱い拍の繰り返しです。何拍ごとに強い拍が来るかを決めるのが拍子（4/4なら4拍ごと、3/4なら3拍ごと）です。曲では、1拍目でバスドラムが鳴ったり、伴奏の響き（和音）が変わったりするので、そこが大きく感じられます。ノるときに体を大きく動かすのは、この1拍目です。',
+  how:['A（4拍子の曲）とB（3拍子の曲）の2つを練習します。','最初の1小節は聞くだけ。','そのあと、1拍目だけを叩きます（4回）。2つとも合格したら、このステップは合格です。'],
+  songs:[{n:'A 4拍子',id:'step',bl:4,bpm:104},{n:'B 3拍子',id:'waltz',bl:3,bpm:132}]},
+ {t:'口ずさむタイミング',grp:'曲でノる',goal:'歌（メロディ）の出だしに、早すぎず遅すぎず合わせられる。',
+  why:'歌は、拍の上だけでなく、拍と拍の間（裏拍）から始まることもよくあります。口ずさむと出だしがずれるのは、拍を数えずに「なんとなく」入っているからです。拍の目盛りのどこで歌が始まるかが分かると、出だしがそろいます。',
+  how:['最初の2小節は聞くだけ。メロディ（歌の代わりの楽器）がどこで鳴り始めるかを聞きます。','もう一度同じ2小節が流れます。メロディの音が鳴り始めるところで叩きます。「と」の所で始まる音もあります。','「ラララ」と小さく口ずさみながら叩くと、そのまま口ずさみの練習になります。'],
+  mel:{id:'step',from:1,to:2,bpm:96}},
  {t:'高い音・低い音',goal:'2つの音のどちらが高いか分かる。',
   why:'音の高さは、音を出しているものが1秒間に何回震えるかで決まります。回数が多いほど高い音です。ピアノの鍵盤では、右へ行くほど高い音になります。',
   how:['2つの音が順番に鳴ります。','「1つ目が高い」か「2つ目が高い」を選びます。','5問中4問で合格。後の問題ほど、2つの音の差が小さくなります。'],
@@ -144,7 +160,7 @@ STEPS[10].quiz=()=>{const end=R()<.5,M=[[2,1,0],[4,2,0],[1,2,0],[4,1,0],[2,4,0]]
 
 /* ---------- 画面 ---------- */
 function map(){
-  $('#stmap').innerHTML=STEPS.map((s,i)=>`${i===8?'<span class="stsep">音の高さ</span>':''}${i===0?'<span class="stsep">リズム</span>':''}<button data-i="${i+1}" aria-current="${i+1===cur}" class="${DONE[i+1]?'done':''}"><b>${DONE[i+1]?'✓':i+1}</b><span>${s.t}</span></button>`).join('');
+  $('#stmap').innerHTML=STEPS.map((s,i)=>`${i===8?'<span class="stsep">曲でノる</span>':''}${i===11?'<span class="stsep">音の高さ</span>':''}${i===0?'<span class="stsep">リズム</span>':''}<button data-i="${i+1}" aria-current="${i+1===cur}" class="${DONE[i+1]?'done':''}"><b>${DONE[i+1]?'✓':i+1}</b><span>${s.t}</span></button>`).join('');
 }
 function show(n){
   stopRun();cur=Math.max(1,Math.min(STEPS.length,n));ls('hk_stepcur',cur);map();
@@ -162,6 +178,13 @@ function show(n){
     const run=i=>{const m=s.multi[i];let b=0;const ev=[];m.du.forEach(d=>{if(d>0)ev.push(d>=2?{b,hold:d}:{b});b+=Math.abs(d)});
       TapEx(pr.querySelector('.tx'),{bpm:m.du.includes(.5)?66:76,len:8,ev:rep(ev,2,4),notation:NT(m.du),need:.75,maxEx:1},()=>{ok[m.n]=1;ls('hk_step8',JSON.stringify(ok));pr.querySelector(`.st-m button[data-i="${i}"]`).textContent=m.n+' ✓';if(s.multi.every(x=>ok[x.n]))passed()})};
     pr.querySelector('.st-m').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stopRun();pr.querySelectorAll('.st-m button').forEach(x=>x.setAttribute('aria-pressed',x===b));run(+b.dataset.i)});run(0)}
+  else if(s.songs){let ok=JSON.parse(ls('hk_step10')||'{}');
+    pr.innerHTML=`<div class="seg st-m">${s.songs.map((m,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${m.n}${ok[m.n]?' ✓':''}</button>`).join('')}</div><div class="tx"></div>`;
+    const run=i=>{const m=s.songs[i],len=m.bl*4;TapEx(pr.querySelector('.tx'),{song:{id:m.id,from:1,to:5},bl:m.bl,bpm:m.bpm,ci:m.bl,len,ev:[0,1,2,3].map(k=>({b:k*m.bl})),need:.75,maxEx:1},()=>{ok[m.n]=1;ls('hk_step10',JSON.stringify(ok));pr.querySelector(`.st-m button[data-i="${i}"]`).textContent=m.n+' ✓';if(s.songs.every(x=>ok[x.n]))passed()})};
+    pr.querySelector('.st-m').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stopRun();pr.querySelectorAll('.st-m button').forEach(x=>x.setAttribute('aria-pressed',x===b));run(+b.dataset.i)});run(0)}
+  else if(s.mel){const v=songVariant(s.mel.id,{from:s.mel.from,to:s.mel.to,parts:['mel']}),ev=v.lanes[0].notes.filter(n=>!n[5]).map(n=>({b:n[0]}));
+    const box=document.createElement('div');box.className='tx';pr.appendChild(box);
+    TapEx(box,{song:{id:s.mel.id,from:s.mel.from,to:s.mel.to},bpm:s.mel.bpm,ci:v.len,len:v.len,sub:2,ev,need:.75,maxEx:2},passed)}
   else if(s.quiz){const box=document.createElement('div');box.className='pq';pr.appendChild(box);PQuiz(box,s.quiz,passed)}
   $('#stcard .st-prev').onclick=()=>{show(cur-1);scrollTo(0,root.offsetTop)};
   $('#stcard .st-next').onclick=()=>{if(cur===STEPS.length){done();return}show(cur+1);scrollTo(0,root.offsetTop)};

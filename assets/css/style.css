@@ -1450,3 +1450,15 @@ th{background:var(--card)}
 .dore-t{display:block;width:max-content;max-width:100%;overflow-x:auto}
 .cfig{grid-template-columns:minmax(0,1fr)}.cfp{min-width:0}.mx-sc,.cfw{max-width:100%}
 article.ch>*,article.ch .dore>*{max-width:min(var(--col),100%)}article.ch :is(.concl,.mech,.calc,.fig,.roll,.mixdemo,.samenote,.ghost,.keysdemo,.degdemo,.advnote,.cheat,.dore-c,.scroll,.glyphs,.cfig){max-width:min(var(--col),100%)}
+/* 全体図 */
+.ov-row{fill:color-mix(in srgb,var(--line) 22%,transparent)}.ov-row.b{fill:color-mix(in srgb,var(--line) 45%,transparent)}
+.ov-beat{stroke:var(--line);stroke-width:1}.ov-bar{stroke:var(--ink);stroke-width:1.6;opacity:.6}
+.ov-dot{fill:#c4493b;opacity:.55}.ov-dot.s{opacity:1}
+.ov-n{fill:#3d6fa6;stroke:#2b2620;stroke-width:1.2}
+.ov-n.lit{animation:ovlit .5s}@keyframes ovlit{0%{fill:#efc24d}100%{}}
+.ov-vt{writing-mode:vertical-rl;font-size:12px}
+.ov-k{font-size:11px}
+.stov{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:6px 16px;margin:4px 0 14px;max-width:860px}
+.stov>summary{cursor:pointer;font:700 16px "Zen Maru Gothic",sans-serif;padding:8px 0}
+.stov .cfp{border:0;padding:0;background:none}
+.stov .cfh b{display:none}

@@ -73,8 +73,37 @@ function pullFig(){
   return `<svg viewBox="0 0 ${W} ${y0+8*h+6}" class="cfsvg" role="img" aria-label="落ち着く音と戻りたくなる音">${g}</svg>`;
 }
 
+
+/* 全体図：音楽は「時間（リズム）」と「高さ（音程）」の2つの軸 */
+const OVM=[[0,1,0],[1,1,0],[2,1,7],[3,1,7],[4,1,9],[5,1,9],[6,2,7]];
+function overviewFig(){
+  const x0=150,y0=40,cw=68,rh=15,len=8,W=x0+len*cw+70,gy=y0+13*rh,H=gy+92;
+  const X=b=>x0+b*cw+Math.floor(b/4)*8,Y=st=>y0+(12-st)*rh;
+  let g=DEFS;
+  /* 縦軸：1オクターブの鍵盤（下のドから上のドまで13段） */
+  for(let st=0;st<=12;st++){const blk=[1,3,6,8,10].includes(st%12),y=Y(st);
+    g+=`<rect x="${x0-44}" y="${y}" width="${blk?26:40}" height="${rh-1}" rx="3" class="${blk?'cf-bk':'cf-wk'}" data-m="${60+st}"/>`;
+    g+=`<rect x="${x0}" y="${y}" width="${X(len)-x0}" height="${rh-1}" class="ov-row ${blk?'b':''}"/>`;
+    if(!blk)g+=T(x0-52,y+11,['ド','','レ','','ミ','ファ','','ソ','','ラ','','シ','ド'][st],'cf-s ov-k','end')}
+  g+=`<path d="M${x0-88} ${Y(12)} v${13*rh-1}" class="cf-br"/>`+T(x0-96,Y(6)+4,'1オクターブ＝12段','cf-b ov-vt','middle');
+  /* 横軸：拍の目盛りと小節 */
+  for(let b=0;b<=len;b++){g+=`<line x1="${X(b)}" x2="${X(b)}" y1="${y0}" y2="${gy+6}" class="${b%4===0?'ov-bar':'ov-beat'}"/>`;
+    if(b<len){const strong=b%4===0;g+=`<circle cx="${X(b)}" cy="${gy+16}" r="${strong?7:4.5}" class="ov-dot ${strong?'s':''}"/>`+T(X(b),gy+38,String(b%4+1),strong?'cf-b':'cf-s')}}
+  [0,1].forEach(k=>{const a=X(k*4)+2,b=X(k*4+4)-6;g+=`<path d="M${a} ${gy+48} v8 H${b} v-8" class="cf-br"/>`+T((a+b)/2,gy+74,`${k+1}小節目（強・弱・弱・弱）`,'cf-s')});
+  g+=T(x0-10,gy+20,'拍','cf-h','end')+T(x0-10,gy+60,'小節','cf-h','end');
+  /* 音符：横＝始まりと長さ、縦＝高さ */
+  OVM.forEach(([b,d,st],j)=>{g+=`<rect x="${X(b)+2}" y="${Y(st)-2}" width="${d*cw+(b<4&&b+d>4?8:0)-6}" height="${rh+3}" rx="7" class="ov-n" data-j="${j}"/>`});
+  /* 書き込み */
+  const n=OVM[6],nx=X(n[0])+2,ny=Y(n[2])-2,nw=n[1]*cw-6;
+  g+=`<path d="M${nx} ${ny-10} H${nx+nw}" class="cf-br"/>`+T(nx+nw/2,ny-16,'② どのくらい続くか','cf-b');
+  const m=OVM[2];g+=AR(X(m[0])-30,Y(m[2])-34,X(m[0])+1,Y(m[2])-4)+T(X(m[0])-34,Y(m[2])-38,'① いつ始まるか','cf-b','middle');
+  const q=OVM[4];g+=AR(X(q[0])+40,Y(q[2])-30,X(q[0])+20,Y(q[2])-4)+T(X(q[0])+44,Y(q[2])-34,'③ どの高さか','cf-b','start');
+  g+=T(X(len)+4,gy+20,'時間→','cf-h','start')+T(x0-44,y0-14,'高さ↑','cf-h','start');
+  return `<svg viewBox="0 0 ${W} ${H}" class="cfsvg ov" role="img" aria-label="音楽の2つの軸">${g}</svg>`;
+}
 /* ---- 早見表の中身（パネル） ---- */
 const PANELS={
+ o1:()=>({h:'まずここ：音楽は「時間」と「高さ」の2つの軸',svg:overviewFig(),ov:true,cap:'<b>リズム（横の軸）</b>＝拍の目盛りの上に、音が<b>①いつ始まり、②どのくらい続き</b>、どのくらい強いかを並べたもの。<b>拍</b>は等間隔に進む時間の目盛り、<b>小節</b>は拍を「強・弱…」のまとまりで区切ったもの。何拍で1まとまりにするか（強い拍が何拍ごとに来るか）を決めるのが<b>拍子</b>（4/4の上の4）。<br><b>音程（縦の軸）</b>＝<b>③どの高さか</b>。高さは1オクターブ（震える回数が2倍になるまで）を12段に分けたもので、上にも下にも同じ並びが繰り返す。ふつうの曲は、そのうち7段（ドレミファソラシ）を主に使う。<br><b>音符1つ</b>＝横の位置と長さ（リズム）＋縦の位置（音程）。'}),
  r1:()=>{const f=rhythmFig({m:'4/4',bl:4,bars:2,alt:'4/4拍子の楽譜の読み方',
    notes:[[0,1,'1拍'],[1,1,'1拍'],[2,1,'1拍'],[3,1,'1拍'],[4,.5,'½'],[4.5,.5,'½'],[5,1,'1拍'],[6,2,'2拍']],counts:true,
    barLab:['1小節＝4拍','1小節＝4拍（½＋½＋1＋2）'],row2:['表と裏',[[4,'表'],[4.5,'裏','cf-blue']]]});
@@ -88,7 +117,7 @@ const PANELS={
  p2:()=>{const f=scaleFig(67,{});return {h:'② ドを動かす（移動ド）：ドをGにすると',svg:f.svg,pitch:f,cap:'間隔の並び（全・全・半・全・全・全・半）を守るために、シの段は白鍵のFではなく黒鍵のF♯になります。名前（ドレミ）を決めるのは鍵盤の場所ではなく、ドから何段目かです。①でミだったEは、ここではラです。'}},
  p3:()=>({h:'③ 落ち着く音・戻りたくなる音',svg:pullFig(),tap:true,cap:'段を押すと、その音のあとに、引っぱられる先の音が鳴ります。ドミソで止まると落ち着き、シやレで止まるとドへ動きたくなります。'})
 };
-const SETS={rhythm:['r1','r2','r3'],pitch:['p1','p2','p3']};
+const SETS={overview:['o1'],rhythm:['o1','r1','r2','r3'],pitch:['o1','p1','p2','p3']};
 function playRhythm(box,f){
   const sv=box.querySelector('svg'),ph=sv.querySelector('.cf-ph'),ls=[...sv.querySelectorAll('.cf-len:not(.rest)')],ns=[...sv.querySelectorAll('.nh')];
   const P=Player({bpm:()=>80,len:()=>f.len,once:true,
@@ -101,10 +130,14 @@ function playRhythm(box,f){
 }
 function render(el){
   const set=SETS[el.dataset.cf];if(!set||el.dataset.done)return;el.dataset.done=1;
-  el.innerHTML=set.map(k=>{const p=PANELS[k]();return `<figure class="cfp" data-k="${k}"><figcaption class="cfh"><b>${p.h}</b>${p.play||p.pitch?'<button class="btn alt cf-play" type="button">▶ 鳴らす</button>':''}</figcaption><div class="cfw">${p.svg}</div><p class="cfc">${p.cap}</p></figure>`}).join('');
+  el.innerHTML=set.map(k=>{const p=PANELS[k]();return `<figure class="cfp" data-k="${k}"><figcaption class="cfh"><b>${p.h}</b>${p.play||p.pitch||p.ov?'<button class="btn alt cf-play" type="button">▶ 鳴らす</button>':''}</figcaption><div class="cfw">${p.svg}</div><p class="cfc">${p.cap}</p></figure>`}).join('');
   set.forEach(k=>{const box=el.querySelector(`.cfp[data-k="${k}"]`),p=PANELS[k]();
     if(p.play){const src={r1:[[0,1],[1,1],[2,1],[3,1],[4,.5],[4.5,.5],[5,1],[6,2]],r2:[[0,1],[1,1],[2,1],[3,3]]}[k];box._n=src;
       let P=null;box.querySelector('.cf-play').onclick=()=>{P=P||playRhythm(box,p.play);P.on?P.stop():P.start()}}
+    if(p.ov){const sv=box.querySelector('svg');let on=false;
+      box.querySelector('.cf-play').onclick=()=>{au();stopAll();const t0=ac.currentTime+.1,spb=60/84;for(let b=0;b<8;b++)sound('click',t0+b*spb,0,null,b%4===0?.9:.45);
+        OVM.forEach(([b,d,st],j)=>{sound('pno',t0+b*spb,d*spb*.95,nn(60+st),.3);vis(t0+b*spb,()=>{const r=sv.querySelector(`.ov-n[data-j="${j}"]`),k=sv.querySelector(`[data-m="${60+st}"]`);[r,k].forEach(x=>{if(!x)return;x.classList.remove('lit');void x.getBoundingClientRect();x.classList.add('lit')})})})};
+      sv.addEventListener('pointerdown',e=>{const r=e.target.closest('[data-m]');if(!r)return;au();sound('pno',ac.currentTime+.03,.6,nn(+r.dataset.m),.3)})}
     if(p.pitch){const sv=box.querySelector('svg'),ns=[...sv.querySelectorAll('.nh')];
       box.querySelector('.cf-play').onclick=()=>{au();const t0=ac.currentTime+.08;p.pitch.ms.forEach((m,i)=>{sound('pno',t0+i*.42,.4,nn(m),.3);vis(t0+i*.42,()=>{const n=ns[i],k2=sv.querySelector(`[data-m="${m}"]`);[n,k2].forEach(x=>{if(!x)return;x.classList.remove('lit');void x.getBoundingClientRect();x.classList.add('lit')})})})};
       sv.addEventListener('pointerdown',e=>{const r=e.target.closest('[data-m]');if(!r)return;au();const m=+r.dataset.m;sound('pno',ac.currentTime+.03,.6,nn(m),.3);r.classList.remove('lit');void r.getBoundingClientRect();r.classList.add('lit')})}
