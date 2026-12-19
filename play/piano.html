@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ピアノ｜楽器モード | 拍が分かる耳トレ</title>
-<meta name="description" content="上から落ちてくる音符に合わせて鍵盤を押し、オリジナル曲や童謡のメロディを弾く。自由に弾くモードでは、押した音がドから見て何の音かを表示。">
+<meta name="description" content="音符の長さ（鍵盤を押している長さ）・休符（音を止めること）・音程を指で覚える9つのレッスン。見て弾く→数えて弾く→聞いて弾く→曲と弾くの4段階。押す瞬間だけでなく離す瞬間も判定。自由に弾くモードもあり。">
 <script>try{var t=localStorage.getItem("hk_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="canonical" href="https://richarfor.github.io/haku-mimitore/play/piano.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="拍が分かる耳トレ">
 <meta property="og:title" content="ピアノ｜楽器モード | 拍が分かる耳トレ">
-<meta property="og:description" content="上から落ちてくる音符に合わせて鍵盤を押し、オリジナル曲や童謡のメロディを弾く。自由に弾くモードでは、押した音がドから見て何の音かを表示。">
+<meta property="og:description" content="音符の長さ（鍵盤を押している長さ）・休符（音を止めること）・音程を指で覚える9つのレッスン。見て弾く→数えて弾く→聞いて弾く→曲と弾くの4段階。押す瞬間だけでなく離す瞬間も判定。自由に弾くモードもあり。">
 <meta property="og:url" content="https://richarfor.github.io/haku-mimitore/play/piano.html">
 <meta property="og:image" content="https://richarfor.github.io/haku-mimitore/assets/og.png">
 <meta property="og:locale" content="ja_JP">
@@ -23,16 +23,17 @@
 <header class="site"><div class="wrap hd"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 20H60M4 29H60M4 38H60M4 47H60M4 56H60" stroke="currentColor" stroke-width="1.6" opacity=".45"/><ellipse cx="26" cy="47" rx="9" ry="6.5" transform="rotate(-20 26 47)" fill="currentColor"/><path d="M34.4 46V8c3 8 13 9 11 19" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>拍が分かる耳トレ</a><div class="right"><nav class="main" aria-label="コース"><a href="../index.html">ホーム</a><a href="../book/index.html">リズム編</a><a href="../pitch/index.html">音程編</a><a href="../play/index.html" aria-current="page">楽器</a></nav><button class="theme" type="button" aria-label="明るい表示と暗い表示を切り替える"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></div></div></header><nav class="sub" aria-label="楽器モード"><div class="wrap"><span class="lab">楽器</span><a href="../play/index.html">楽器トップ</a><a href="../play/piano.html" aria-current="page">ピアノ</a><a href="../play/drums.html">ドラム</a></div></nav>
 <main>
 <section class="tab wrap" id="piano">
-  <div class="pagehead"><div class="phb" data-buddy="smile" data-say="落ちてくる音符が鍵盤に届いたら、ポンと押してね。"></div><p class="crumb"><a href="../index.html">ホーム</a> ／ <a href="index.html">楽器モード</a> ／ ピアノ</p><p class="kicker">楽器モード</p><h1>ピアノ</h1>
-  <p class="lede">上から落ちてくる音符が、下の鍵盤に届いた瞬間にその鍵盤を押すと、曲が弾けます。オリジナル曲と、著作権の切れた童謡・クラシックのメロディを弾けます。「自由に弾く」では、教本で学んだドレミや音程を自分の指で確かめられます。</p></div>
-  <div class="seg bmode" id="pmode"><button data-m="song" aria-pressed="true">曲を弾く</button><button data-m="free" aria-pressed="false">自由に弾く</button></div>
+  <div class="pagehead"><div class="phb" data-buddy="smile" data-say="押す瞬間と、離す瞬間。音符の長さは指で覚えよう！"></div><p class="crumb"><a href="../index.html">ホーム</a> ／ <a href="index.html">楽器モード</a> ／ ピアノ</p><p class="kicker">楽器モード</p><h1>ピアノ</h1>
+  <p class="lede">ピアノを弾きながら、音符の長さ（押している長さ）・休符（音を止めること）・音程（ドから見た場所）を体で覚えるレッスンです。ドラムと同じく1つのレッスンは4段階で、だんだん目印が消えていきます。鍵盤を押す瞬間だけでなく、<b>離す瞬間</b>も判定します。</p></div>
+  <div class="seg bmode" id="pmode"><button data-m="les" aria-pressed="true">レッスン</button><button data-m="free" aria-pressed="false">自由に弾く</button></div>
   <div class="iwork">
-    <div id="psong">
-      <h2 class="hb">曲を選ぶ</h2>
-      <div class="isongs" id="plist"></div>
-      <div class="row" style="margin-top:12px"><span class="small lbl">弾き方</span><div class="seg" id="pway"><button data-w="wait" aria-pressed="true">待ってくれる（練習）</button><button data-w="beat" aria-pressed="false">リズムに合わせる</button></div></div>
-      <div class="row" style="margin-top:8px"><span class="small lbl">テンポ</span><div class="seg" id="pspd"><button data-s=".6" aria-pressed="false">ゆっくり</button><button data-s=".8" aria-pressed="true">少しゆっくり</button><button data-s="1" aria-pressed="false">曲のテンポ</button></div></div>
-      <div class="row" style="margin-top:8px"><span class="small lbl">表示</span><div class="seg" id="plab"><button data-l="do" aria-pressed="true">ドレミ（移動ド）</button><button data-l="name" aria-pressed="false">C・D・E（音名）</button></div><label class="chip"><input type="checkbox" id="pacc" checked>伴奏（リズムに合わせるとき）</label></div>
+    <div id="ples">
+      <h2 class="hb">レッスンを選ぶ <span class="small">（上から順番がおすすめ）</span></h2>
+      <div class="isongs dlist" id="plist"></div>
+      <div class="dlesson" id="plesson"></div>
+      <h2 class="hb" style="margin-top:14px">段階を選ぶ</h2>
+      <div class="dstgs" id="pstg"></div>
+      <div class="row" style="margin-top:10px"><label class="tempo"><span class="small">テンポ</span><input type="range" id="pbpm" min="50" max="140" value="76"><b id="pbpmv">76</b></label></div>
     </div>
     <div id="pfree" hidden>
       <div class="row"><span class="small lbl">伴奏</span><select id="pback" class="sel"></select><span class="small lbl">表示</span><div class="seg" id="plab2"><button data-l="do" aria-pressed="true">ドレミ</button><button data-l="name" aria-pressed="false">C・D・E</button></div></div>
@@ -41,14 +42,15 @@
     <div class="iplay" id="pplay">
       <div class="ibar">
         <div class="mbud" id="pbud"><span class="mbic"></span><p class="bubble" id="psay"></p></div>
-        <div class="mphase" id="pphase"></div>
-        <div class="row ibtn"><button class="btn" id="pgo">▶ スタート</button><button class="btn alt" id="pstop" hidden>■ やめる</button><button class="btn alt ifull" id="pfull">⤢ 全画面</button></div>
+        <div class="dcount" id="pphase"></div>
+        <div class="row ibtn"><button class="btn" id="pgo">▶ スタート</button><button class="btn alt" id="pdemo">お手本</button><button class="btn alt ifull" id="pfull">⤢ 全画面</button></div>
       </div>
       <div class="rothint">スマホを<b>横向き</b>にすると、鍵盤が大きくなって弾きやすいよ</div>
+      <div class="dscore" id="pscore"></div>
       <div class="pnow" id="pnow" hidden></div>
-      <div class="iscroll"><div class="istage" id="pstage"><canvas class="fallcv" id="pcv"></canvas><div class="kb2" id="pkb"></div></div></div>
-      <p class="small ihint">パソコンでは、キーボードの <b>A W S E D F T G Y H U J K O L P ;</b> がピアノの白鍵・黒鍵になります。スマホでは「全画面」にして横向きで使うのがおすすめです。</p>
-      <div class="card fres" id="pres" hidden><div class="verdict"></div><div class="fstat mstat"></div><p class="small fnote" style="margin:6px 0 0"></p><div class="row fbtn"><button class="btn fagain">▶ もう一回</button><button class="btn alt fclose">閉じる</button></div></div>
+      <div class="iscroll"><div class="istage" id="pstage"><div class="kb2" id="pkb"></div></div></div>
+      <p class="small ihint">パソコンでは、キーボードの <b>A W S E D F T G Y H U J K O L P ;</b> がピアノの白鍵・黒鍵になります。キーを押している間、音が鳴り続けます。</p>
+      <div class="card fres dres" id="pres" hidden><div class="verdict"></div><div class="dana" id="pana"></div><ul class="dtips" id="ptips"></ul><div class="row fbtn"><button class="btn fagain">▶ もう一回</button><button class="btn fnext">次の段階へ ▶</button><button class="btn alt fclose">閉じる</button></div></div>
     </div>
   </div>
 </section>

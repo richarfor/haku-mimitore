@@ -899,3 +899,102 @@ body.noscroll{overflow:hidden}
 .iplay.full .kit{flex:1 1 0;min-height:0;height:auto}
 .iplay.full .dstage .fallcv.over{flex:none}
 .iplay.full .fallcv.over{height:100%}
+/* ドラム・レッスン */
+.dlist{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.dlist small{color:var(--teal)!important;letter-spacing:2px}
+.dlesson{margin-top:12px;padding:12px 16px;border-radius:14px;background:var(--card)}
+.dlesson h3{margin:0 0 6px;font-size:18px}.dlesson h3 .small{margin-left:6px}
+.dlesson p{margin:4px 0;font-size:14px;line-height:1.75}.dlesson p b{margin-right:6px}
+.dstgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dstgs button{min-height:60px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;text-align:left;padding:8px 12px}
+.dstgs button b{display:block;font-size:14px}.dstgs button small{color:var(--play);letter-spacing:1px}
+.dstgs button[aria-pressed=true]{border:2px solid var(--ink);background:var(--btn)}
+.dstgs button.lock{opacity:.4}
+.dstgx{grid-column:1/-1;margin:2px 0 0}
+@media(max-width:600px){.dstgs{grid-template-columns:1fr 1fr}}
+.dcount{display:flex;align-items:baseline;gap:8px;min-width:5.5em;font-family:"Zen Maru Gothic",sans-serif}
+.dcount small{font-size:13px;color:var(--mut);padding:2px 10px;border-radius:999px;background:var(--card)}
+.dcount b{font-size:40px;line-height:1;color:var(--red)}
+/* 楽譜（1小節） */
+.dscore{margin-top:10px}
+.schid{margin:0 0 4px;font-size:13px;color:var(--mut)}
+.sc{--lw:7.5em;position:relative;display:grid;grid-template-columns:var(--lw) 1fr;row-gap:4px;padding:8px 10px;border-radius:14px;background:var(--paper);border:2px solid var(--ink)}
+.sc .scl{font-size:13px;font-weight:700;display:flex;align-items:center;color:var(--ink)}
+.sc .scg{display:grid;grid-template-columns:repeat(var(--n),1fr);border-left:3px solid var(--ink)}
+.sc .scg span{position:relative;display:grid;place-items:center;min-height:34px;border-left:1px dashed var(--line)}
+.sc .scg span.beat{border-left:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+.sc .scg span:first-child{border-left:0}
+.sc .sch span{min-height:20px;font-size:13px;font-weight:700;color:var(--mut);border:0}
+.sc .sch span.bt{color:var(--red);font-size:15px}
+.sc .n{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink)}
+.sc .n.p-hh{background:#ebc462}.sc .n.p-sn{background:#c9ccd3}.sc .n.p-bd{background:#b6aee0}
+.sc .q{font-size:15px;color:var(--mut)}
+.sc .scph{position:absolute;top:6px;bottom:6px;width:3px;margin-left:-1px;background:var(--play);border-radius:2px;display:none}
+@keyframes cflash{0%{transform:scale(1.5)}100%{transform:none}}
+.sc .c.ok{background:color-mix(in srgb,var(--play) 30%,transparent)}
+.sc .c.good{background:color-mix(in srgb,var(--teal) 22%,transparent)}
+.sc .c.miss{background:color-mix(in srgb,var(--err) 25%,transparent)}
+.sc .c.x{background:color-mix(in srgb,var(--err) 15%,transparent)}
+.sc .c.ok .n,.sc .c.good .n,.sc .c.miss .n{animation:cflash .25s ease-out}
+.sc.res .c{font-weight:700;font-size:18px;min-height:38px}
+.sc.res .c i{font-style:normal;font-size:10px;position:absolute;bottom:1px;color:var(--err)}
+.sc.res .c em{font-style:normal;font-size:10px;color:var(--err)}
+.sc.res .r-ok{color:var(--teal)}.sc.res .r-good{color:var(--play)}.sc.res .r-miss{color:var(--err)}
+.dres{margin-top:14px}
+.dtips{margin:10px 0 0;padding-left:1.2em;line-height:1.8;font-size:14px}
+.dana{margin-top:8px}
+@media(max-width:600px){.sc{--lw:5.5em;padding:6px}.sc .scl{font-size:11px}.sc .n{width:16px;height:16px}.dcount b{font-size:30px}}
+/* 全画面：楽譜を上、ドラムを下 */
+.iplay.full .dscore{margin:0;flex:none}
+.iplay.full .sc{padding:4px 8px}
+.iplay.full .sc .scg span{min-height:24px}
+.iplay.full .sc .sch span{min-height:14px;font-size:11px}
+.iplay.full .schid{display:none}
+.iplay.full .dcount b{font-size:28px}
+.iplay.full .dres{max-height:88vh;overflow:auto;width:min(720px,94vw)}
+.sc.res .c{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.sc.res .c i{position:static;font-size:11px}
+/* ===== 操作しやすさ（長押しで文字が選択されない・ボタンが動かない） ===== */
+button,.seg,.chip,.tap,.kb2,.kit,.pads,.bpal,.isongs,.stages,.dstgs,.ibar,.bmeas,.mstage,#mcv,.sc,.pscw{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+.ibar .bubble,.mtop .bubble,.btop .bubble{min-height:4.9em;max-height:4.9em;overflow:auto}
+.ibar .ibtn .btn:first-child,#mgo{min-width:8.5em}
+.dcount{min-height:46px}
+.ibar{flex-wrap:wrap}
+@media(max-width:760px){.ibar .mbud{flex:1 1 100%;max-width:none}.ibar .ibtn{flex:1;justify-content:flex-end}}
+.btn:disabled{opacity:.45;cursor:default}
+/* 結果をスマホでは画面下に重ねて出す */
+.card.sheet{position:fixed;left:8px;right:8px;bottom:calc(64px + env(safe-area-inset-bottom) + 8px);max-height:72vh;overflow:auto;z-index:250;box-shadow:0 -8px 40px rgba(0,0,0,.28);margin:0!important}
+/* ピアノのレッスン：楽譜（ブロックの長さ＝音の長さ） */
+.pscw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.psc{border:2px solid var(--ink);border-radius:14px;background:var(--paper);padding:6px 10px 8px}
+.psh{position:relative;height:20px}
+.psh span{position:absolute;top:0;text-align:center;font-size:12px;font-weight:700;color:var(--mut)}
+.psh span.bt{color:var(--red);font-size:14px}
+.psb{position:relative;height:58px;background:var(--card);border-radius:8px}
+.psb .pbl{position:absolute;top:0;bottom:0;border-left:3px solid var(--ink)}
+.psb .pbt{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.psb .pn,.psb .pr{position:absolute;top:6px;bottom:6px;margin-left:2px;border-radius:8px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 7px;overflow:hidden;line-height:1.15;white-space:nowrap}
+.psb .pn{background:var(--teal);color:var(--on)}
+.psb .pn span{font-weight:700;font-size:15px}.psb .pn small{font-size:10px;opacity:.85}
+.psb .pr{border:2px dashed var(--mut);color:var(--mut)}
+.psb .pr span{font-size:12px;font-weight:700}.psb .pr small{font-size:9px}
+.psb .pn em{position:absolute;right:4px;top:2px;font-style:normal;font-size:11px;font-weight:700;background:var(--paper);color:var(--err);border-radius:6px;padding:0 4px}
+.psb .pn.r-ok{background:#d9a53a;color:#22211e}.psb .pn.r-good{background:#5f9c8c}.psb .pn.r-miss{background:var(--err);color:#fff}
+@keyframes pflash{0%{filter:brightness(1.4);transform:scale(1.05)}100%{filter:none;transform:none}}
+.psb .pn.f-ok,.psb .pn.f-good,.psb .pn.f-miss{animation:pflash .3s ease-out}
+.psb .pn.f-ok{box-shadow:0 0 0 3px var(--play)}.psb .pn.f-miss{box-shadow:0 0 0 3px var(--err)}
+.psb .scph{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--play);display:none;z-index:3}
+.kb2 .k.demo{background:color-mix(in srgb,var(--teal) 45%,#fbfaf6)}
+.kb2 .bk.demo{background:color-mix(in srgb,var(--teal) 60%,#2a2925)}
+#pstage .kb2{height:190px}
+.iplay.full #pstage .kb2{flex:1 1 0;height:auto;min-height:0}
+.iplay.full .psb{height:40px}.iplay.full .psh{height:16px}.iplay.full .psb .pn span{font-size:13px}
+/* 教本のおとまる：スマホでも大きく */
+.concl .mini{width:40px;height:40px;vertical-align:-12px}
+.otalk .otomaru{width:80px}
+.qbud{width:56px}
+.rbud{width:52px;height:52px}
+@media(max-width:600px){.otalk .otomaru{width:68px}.phb .otomaru{width:76px}.rbud{width:46px;height:46px}.qbud{width:50px}.concl .mini{width:36px;height:36px}}
+.t-pno{background:var(--teal)}
+.iplay.full .fres{top:auto;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);max-height:64vh;overflow:auto}

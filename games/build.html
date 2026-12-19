@@ -34,6 +34,7 @@
       <li data-i="2"><b>3</b><span><strong>確かめる</strong>「▶ 自分のを聞く」で、お題と同じに聞こえるか比べます。</span></li>
       <li data-i="3"><b>4</b><span><strong>答え合わせ</strong>小節がぴったり埋まったら押します。</span></li>
     </ol>
+    <p class="small" style="margin:8px 0 0">音の長さを聞き分けやすいように、鳴らしている間ずっと同じ大きさで鳴り、長さが終わるとぴたっと止まる音色（オルガンのような音）を使っています。ブロックを押すと、その音符の長さだけ音が鳴ります。二分音符と「四分音符＋四分休符」の違いは、音が止まる瞬間で聞き分けます。</p>
   </div>
   <div class="bwork">
     <div class="btop">
@@ -50,10 +51,10 @@
     <div class="row" style="margin-top:14px"><button class="btn" id="blisten">▶ お題を聞く</button><button class="btn alt" id="bplay">▶ 自分のを聞く</button><button class="btn alt" id="bcheck">答え合わせ</button></div>
     <div class="bmeas" id="bmeas"></div>
     <p class="bsum" id="bsum"></p>
+    <div class="card" id="bres" hidden style="margin-top:10px"><div class="verdict" id="bv"></div><p id="bvd" style="margin:6px 0 0"></p><div class="row" id="bextra" style="margin-top:8px"></div></div>
     <h3 class="hb" style="margin-top:14px">音符ブロック <span class="small">（押すと、小節の空いている所の左端に入ります）</span></h3>
     <div class="bpal" id="bpal"></div>
     <div class="row" style="margin-top:10px"><button class="btn alt" id="bundo">1つ戻す</button><button class="btn alt" id="bclr">全部消す</button><label class="chip"><input type="checkbox" id="bclick" checked>拍のクリック</label><label class="tempo"><span class="small">テンポ</span><input type="range" id="bbpm" min="50" max="130" value="84"><b id="bbpmv">84</b></label></div>
-    <div class="card" id="bres" hidden style="margin-top:14px"><div class="verdict" id="bv"></div><p id="bvd" style="margin:6px 0 0"></p><div class="row" id="bextra" style="margin-top:8px"></div></div>
   </div>
 </section>
 

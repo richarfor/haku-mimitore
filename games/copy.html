@@ -33,6 +33,7 @@
       <li data-i="2"><b>3</b><span><strong>あなたの番</strong>四角の<b>左端</b>が線に来た瞬間にタップ。長い四角も押しっぱなしにせず、1回押すだけです。</span></li>
       <li data-i="3"><b>4</b><span><strong>結果</strong>ぴったり・おしい・ミスの数と、早め・遅めの傾向が出ます。</span></li>
     </ol>
+    <p class="small" style="margin:8px 0 0">お手本のメロディは、音符の長さのあいだずっと同じ大きさで鳴り、長さが終わるとぴたっと止まる音色で鳴らしています。長い音と、短い音＋休みの違いを聞き比べてください。</p>
   </div>
   <h2 class="hb" style="margin-top:6px">フレーズを選ぶ</h2>
   <div class="stages mstages" id="mstages"></div>
@@ -44,10 +45,10 @@
     <div class="mphase" id="mphase"></div>
     <div class="mstage"><canvas id="mcv" height="190"></canvas></div>
     <div class="tapdock"><button class="tap" id="mtap">タップ（スペースキーでも可）</button></div>
-    <div class="row" style="margin-top:14px"><button class="btn" id="mgo">▶ お手本を見てからやる</button><button class="btn alt" id="mquick">すぐ自分でやる</button><button class="btn alt" id="mstop" hidden>■ やめる</button></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="mgo">▶ お手本を見てからやる</button><button class="btn alt" id="mquick">すぐ自分でやる</button></div>
     <div class="row" style="margin-top:12px"><span class="small lbl">テンポ</span><div class="seg" id="mspd"><button data-s=".7" aria-pressed="false">ゆっくり</button><button data-s=".85" aria-pressed="true">少しゆっくり</button><button data-s="1" aria-pressed="false">曲のテンポ</button></div></div>
     <div class="row" style="margin-top:8px"><span class="small lbl">音</span><label class="chip"><input type="checkbox" id="mguide" checked>ガイドのメロディ（小さく鳴らす）</label><label class="chip"><input type="checkbox" id="macc" checked>伴奏</label><label class="chip"><input type="checkbox" id="mclick" checked>拍のクリック</label></div>
-    <div class="card mres" id="mres" hidden><div class="verdict" id="mv"></div><div class="mstat" id="mstat"></div><p class="small" id="mvd" style="margin:6px 0 0"></p></div>
+    <div class="card mres" id="mres" hidden><div class="verdict" id="mv"></div><div class="mstat" id="mstat"></div><p class="small" id="mvd" style="margin:6px 0 0"></p><div class="row fbtn"><button class="btn alt fclose">閉じる</button></div></div>
   </div>
 </section>
 

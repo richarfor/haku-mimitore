@@ -80,15 +80,15 @@ function start(withDemo){
   const x=ST[G.i],s=SONGS[x.s];
   G.plan=build(withDemo);G.ev=G.plan.ev;G.notes=G.plan.notes;G.k=0;
   G.spb=60/(s.bpm*G.spd);G.t0=ac.currentTime+.25;G.run=true;G.extra=0;G.taps=[];
-  $('#mres').hidden=true;$('#mgo').hidden=true;$('#mquick').hidden=true;$('#mstop').hidden=false;
+  $('#mres').hidden=true;$('#mgo').textContent='■ やめる';$('#mgo').classList.add('alt');$('#mquick').disabled=true;
   say(withDemo?'まず、おとまるが叩いてみせるね。見ててね！':'カウントのあとに、あなたの番だよ。','smile');
   G.timer=setInterval(tick,25);tick();G.raf=requestAnimationFrame(frame);
 }
-function stop(){if(!G.run)return;G.run=false;clearInterval(G.timer);cancelAnimationFrame(G.raf);$('#mgo').hidden=false;$('#mquick').hidden=false;$('#mstop').hidden=true;$('#mphase').textContent='';flow(-1)}
+function stop(){if(!G.run)return;G.run=false;clearInterval(G.timer);cancelAnimationFrame(G.raf);$('#mgo').textContent='▶ お手本を見てからやる';$('#mgo').classList.remove('alt');$('#mquick').disabled=false;$('#mphase').textContent='';flow(-1)}
 function tick(){
   const hz=ac.currentTime+.2;
   while(G.k<G.ev.length){const e=G.ev[G.k],t=G.t0+e.at*G.spb;if(t>hz)break;G.k++;
-    if(e.f==='click')click(t,e.v);else if(e.f==='mel')sound('lead',t,e.d*G.spb,e.p,e.v);else sound(e.type,t,e.d*G.spb,e.p,e.v)}
+    if(e.f==='click')click(t,e.v);else if(e.f==='mel')sound('organ',t,e.d*G.spb*.95,e.p,e.v*1.6);else sound(e.type,t,e.d*G.spb,e.p,e.v)}
 }
 const bNow=()=>(nowA()-G.t0)/G.spb;
 function frame(){
@@ -159,7 +159,7 @@ function finish(){
   const hits=ys.filter(n=>n.dt!=null&&n.st!=='miss'),avg=hits.length?hits.reduce((s,n)=>s+n.dt,0)/hits.length*1000:0;
   const x=ST[G.i];if(st>(BEST[x.id]||0)){BEST[x.id]=st;ls('hk_copy2',JSON.stringify(BEST))}
   stagesUI();flow(3);
-  $('#mres').hidden=false;
+  showResult($('#mres'));
   $('#mv').textContent=st===3?'パーフェクト！ ★★★':st===2?'グッド！ ★★☆':st===1?'クリア ★☆☆':'もう一回やってみよう ☆☆☆';
   $('#mstat').innerHTML=`<span><b>${p}</b>ぴったり</span><span><b>${g}</b>おしい</span><span><b>${m}</b>ミス</span><span><b>${G.extra}</b>よぶん</span>`;
   const tend=hits.length<3?'':Math.abs(avg)<25?'タイミングの傾向：ほぼ真ん中。とても安定しています。':avg<0?`タイミングの傾向：平均 ${Math.round(-avg)}ミリ秒 早め。音の頭を「待つ」意識で。`:`タイミングの傾向：平均 ${Math.round(avg)}ミリ秒 遅め。1つ前の拍から次を数えておくと間に合います。`;
@@ -167,7 +167,7 @@ function finish(){
   say(st===3?'すごい！ 曲のリズムが体に入ってるね！ 次のフレーズに進もう。':st>=1?'できたね！ テンポを上げたり、ガイドのメロディを消したりして挑戦してみて。':'大丈夫、最初はみんなこう。「ゆっくり」にして、お手本をもう一度見てみよう。',st>=2?'happy':st===1?'smile':'oops');
   draw(G.lastB);
 }
-$('#mgo').onclick=()=>start(true);$('#mquick').onclick=()=>start(false);$('#mstop').onclick=()=>{stop();say('また遊んでね。','smile')};
+$('#mgo').onclick=()=>{if(G.run){stop();say('また遊んでね。','smile');return}start(true)};$('#mquick').onclick=()=>start(false);$('#mres .fclose').onclick=()=>{$('#mres').hidden=true};
 $('#mtap').addEventListener('pointerdown',e=>{e.preventDefault();tap()});cv.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
 TAP.copy=tap;
 document.addEventListener('click',e=>{if(e.target.closest('.theme'))setTimeout(()=>{colors();if(!G.run)draw(G.lastB??-99)},30)});

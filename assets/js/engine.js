@@ -4,8 +4,8 @@ let ac,master,noise;
 function au(){
   if(!ac){
     ac=new (window.AudioContext||window.webkitAudioContext)();
-    master=ac.createGain();master.gain.value=.8;master.connect(ac.destination);
-    noise=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);
+    master=ac.createGain();master.gain.value=.8;const comp=ac.createDynamicsCompressor();comp.threshold.value=-12;comp.knee.value=10;comp.ratio.value=4;comp.attack.value=.003;comp.release.value=.15;master.connect(comp);comp.connect(ac.destination);
+    noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);
     const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   }
   if(ac.state==='suspended')ac.resume();
@@ -21,11 +21,29 @@ function tone(t,f,dur,v=.3,type='triangle'){
   g.gain.setValueAtTime(v,Math.max(t+.02,t+dur-.05));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.03);
 }
-function kick(t,v=.9){const o=ac.createOscillator();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);o.connect(env(t,v,.3));o.start(t);o.stop(t+.32)}
-function nz(t,v,dec,type,f){const s=ac.createBufferSource();s.buffer=noise;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;s.connect(fl);fl.connect(env(t,v,dec));s.start(t);s.stop(t+dec+.02)}
-function snare(t,v=.5){nz(t,v,.18,'highpass',1200);tone(t,190,.08,v*.4)}
-function hat(t,v=.16){nz(t,v,.05,'highpass',7000)}
-function clap(t,v=.5){nz(t,v,.12,'bandpass',1500)}
+/* ピアノの音：押している間は鳴り続け（ゆっくり小さくなる）、離すとダンパー（音を止めるフェルト）で止まる */
+function pno(t,f,dur,v=.2){const g=ac.createGain(),fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.setValueAtTime(Math.min(9000,f*9),t);fl.frequency.exponentialRampToValueAtTime(Math.max(700,f*2.5),t+1.5);
+  g.gain.value=0;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(v*.5,t+.25);g.gain.exponentialRampToValueAtTime(v*.18,t+3);
+  const e=t+Math.max(.08,dur);g.gain.cancelScheduledValues(e);g.gain.setTargetAtTime(.0001,e,.025);
+  fl.connect(g);g.connect(master);[[1,'triangle',1],[2,'sine',.35],[3,'sine',.08]].forEach(([m,ty,a])=>{const o=ac.createOscillator(),gg=ac.createGain();o.type=ty;o.frequency.value=f*m;gg.gain.value=a;o.connect(gg);gg.connect(fl);o.start(t);o.stop(e+.3)})}
+/* ドラムの音（本物のドラムに近づけた合成） */
+function vca(t,v,att,dec){const g=ac.createGain();g.gain.value=0;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dec);g.connect(master);return g}
+function noiseSrc(t,dur){const s=ac.createBufferSource();s.buffer=noise;s.loop=true;s.start(t);s.stop(t+dur+.05);return s}
+function filt(type,f,q=.7){const x=ac.createBiquadFilter();x.type=type;x.frequency.value=f;x.Q.value=q;return x}
+function osc(t,type,f0,f1,glide,g,dur){const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+glide);o.connect(g);o.start(t);o.stop(t+dur+.05);return o}
+function metal(t,dur,v,hp,bp){const out=vca(t,v,.002,dur),h=filt('highpass',hp),b=filt('bandpass',bp,.6);b.connect(h);h.connect(out);
+  [205.3,304.4,369.6,522.7,540,800].forEach(f=>osc(t,'square',f,0,0,b,dur))}
+function kick(t,v=.9){osc(t,'sine',165,48,.07,vca(t,v*.85,.003,.48),.5);osc(t+.06,'sine',48,40,.3,vca(t+.06,v*.35,.01,.42),.4);osc(t,'triangle',2200,180,.02,vca(t,v*.3,.001,.025),.04)}
+function snare(t,v=.5){const n=noiseSrc(t,.25),h=filt('highpass',1800),bp=filt('bandpass',5000,.5);n.connect(h);h.connect(vca(t,v*.9,.001,.2));n.connect(bp);bp.connect(vca(t,v*.45,.001,.12));
+  osc(t,'triangle',240,185,.03,vca(t,v*.6,.001,.11),.13);osc(t,'triangle',420,330,.02,vca(t,v*.3,.001,.07),.09)}
+function hat(t,v=.16){metal(t,.07,v*2.6,7500,10500);const n=noiseSrc(t,.06),h=filt('highpass',9000);n.connect(h);h.connect(vca(t,v*1.1,.001,.045))}
+function ohat(t,v=.12){metal(t,.42,v*2.4,7000,10000);const n=noiseSrc(t,.45),h=filt('highpass',8000);n.connect(h);h.connect(vca(t,v*1,.002,.38))}
+function clap(t,v=.5){v*=2.4;const b=filt('bandpass',1200,1.1),n=noiseSrc(t,.25),g=ac.createGain();n.connect(b);b.connect(g);g.connect(master);g.gain.setValueAtTime(.0001,t);
+  [0,.011,.022].forEach(d=>{g.gain.setValueAtTime(v,t+d);g.gain.exponentialRampToValueAtTime(v*.12,t+d+.009)});g.gain.setValueAtTime(v*.8,t+.033);g.gain.exponentialRampToValueAtTime(.0001,t+.22)}
+function rimshot(t,v=.3){v*=1.3;osc(t,'triangle',1750,0,0,vca(t,v,.001,.035),.05);osc(t,'square',820,0,0,vca(t,v*.25,.001,.02),.03);const n=noiseSrc(t,.03),b=filt('bandpass',3200,2);n.connect(b);b.connect(vca(t,v*.6,.001,.025))}
+function crash(t,v=.22){metal(t,1.7,v*1.1,5000,8000);const n=noiseSrc(t,1.7),h=filt('highpass',4000);n.connect(h);h.connect(vca(t,v*.9,.002,1.6))}
+function ride(t,v=.12){metal(t,.9,v*1.7,6000,9000);osc(t,'sine',3150,0,0,vca(t,v*.4,.001,.5),.55);osc(t,'sine',4720,0,0,vca(t,v*.25,.001,.3),.35)}
+function tomS(t,f,v=.7){osc(t,'sine',f*1.6,f,.08,vca(t,v,.002,.6),.65);osc(t,'triangle',f*2.4,f*1.5,.05,vca(t,v*.22,.001,.15),.2);const n=noiseSrc(t,.05),l=filt('lowpass',2600);n.connect(l);l.connect(vca(t,v*.25,.001,.04))}
 function click(t,lv=.5){tone(t,lv>=.9?1568:lv>=.55?1318:1046,.05,.06+.26*lv,'sine')}
 const NI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 function hz(n){const m=/^([A-G])(#|b)?(\d)$/.exec(n);const i=NI[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*2**((12*(+m[3]+1)+i-69)/12)}
@@ -53,12 +71,14 @@ function sound(type,t,dur,p,v){
     case 'gtr':p.forEach(n=>synth(t,F(n),dur*.85,{v:v??.045,cut:1700,q:2}));break;
     case 'sub':synth(t,F(p),dur*.92,{v:v??.16,cut:520,q:3});tone(t,F(p),dur*.92,(v??.16)*1.2,'sine');break;
     case 'pluck':pluck(t,F(p),dur,v??.18);break;
-    case 'ohat':nz(t,v??.1,.22,'highpass',6500);break;
-    case 'rim':nz(t,v??.28,.04,'bandpass',2600);break;
-    case 'crash':nz(t,v??.22,1.4,'highpass',4200);nz(t,(v??.22)*.6,.5,'bandpass',7000);break;
-    case 'ride':nz(t,v??.1,.7,'bandpass',8000);tone(t,3150,.4,(v??.1)*.5,'sine');tone(t,4720,.25,(v??.1)*.3,'sine');break;
-    case 'tom1':case 'tom2':case 'ftom':{const f={tom1:210,tom2:160,ftom:105}[type],o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f*1.6,t);o.frequency.exponentialRampToValueAtTime(f,t+.06);
-      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v??.7,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g);g.connect(master);o.start(t);o.stop(t+.5);nz(t,(v??.7)*.15,.06,'lowpass',1800);break}
+    case 'pno':pno(t,F(p),dur,v??.2);break;
+    case 'organ':{/* 鳴らしている間ずっと同じ大きさ。止める瞬間がはっきり聞こえる音色 */const g=ac.createGain(),vv=v??.12,e=t+Math.max(.06,dur);g.gain.value=0;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vv,t+.012);g.gain.setValueAtTime(vv,e-.02);g.gain.exponentialRampToValueAtTime(.0001,e+.02);g.connect(master);
+      [[1,'sine',1],[2,'sine',.45],[3,'triangle',.18],[4,'sine',.1]].forEach(([m,ty,a])=>{const o=ac.createOscillator(),gg=ac.createGain();o.type=ty;o.frequency.value=F(p)*m;gg.gain.value=a;o.connect(gg);gg.connect(g);o.start(t);o.stop(e+.05)});break}
+    case 'ohat':ohat(t,v??.12);break;
+    case 'rim':rimshot(t,v??.3);break;
+    case 'crash':crash(t,v??.22);break;
+    case 'ride':ride(t,v??.12);break;
+    case 'tom1':tomS(t,175,v??.7);break;case 'tom2':tomS(t,135,v??.7);break;case 'ftom':tomS(t,92,v??.75);break;
     case 'tone':tone(t,hz(p||'C5'),dur*.92,v??.22);break;
     case 'bass':tone(t,hz(p),dur*.95,v??.34,'sine');break;
     case 'chord':p.forEach(n=>tone(t,hz(n),dur*.95,v??.06));break;
@@ -123,7 +143,7 @@ function Roll(el,cfg){
     desc.innerHTML=v.desc||'';
     const g=`background-image:linear-gradient(to right,var(--gb) 2px,transparent 2px),linear-gradient(to right,var(--gl) 1px,transparent 1px),linear-gradient(to right,var(--gs) 1px,transparent 1px);background-size:${100*bar/len}% 100%,${100/len}% 100%,${100/len/sub}% 100%`;
     const nums=(v.nums||Array.from({length:len},(_,i)=>[i,v.flat?i+1:(i%bar)+1])).map(([a,t])=>`<span style="left:${a/len*100}%">${t}</span>`).join('');
-    body.style.minWidth=len>8?`calc(5.4em + ${len*26}px)`:'';
+    body.style.minWidth=len>=6?`calc(5.4em + ${len*34}px)`:'';
     const marks=(v.marks||[]).map(m=>`<i class="rmark" style="left:${m.from/len*100}%;width:${(m.to-m.from)/len*100}%">${m.label?`<span>${m.label}</span>`:''}</i>`).join('');
     const ls=lanes();
     body.innerHTML=`<div class="rlabels"><div class="rl n"></div>${ls.map(l=>`<div class="rl">${l.label}</div>`).join('')}</div>
@@ -246,3 +266,11 @@ $$('.card .verdict').forEach(v=>{
     if(s.dataset.m!==m){s.dataset.m=m;s.innerHTML=buddy(m);s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')}};
   new MutationObserver(upd).observe(v,{childList:true,characterData:true,subtree:true});
 });
+
+/* 結果を、スクロールしなくても見える位置に出す */
+function showResult(el){
+  el.hidden=false;el.classList.remove('sheet');
+  if(el.closest('.iplay.full'))return;
+  if(matchMedia('(max-width:760px)').matches){el.classList.add('sheet');return}
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),30);
+}

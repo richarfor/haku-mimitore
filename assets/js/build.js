@@ -63,7 +63,7 @@ function palUI(){
 }
 $('#bpal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PAL[+b.dataset.i];
   if(p.d>rem()+1e-9){say(rem()<1e-9?'小節はもういっぱいだよ。「答え合わせ」か「▶ 自分のを聞く」を押してね。':`${p.n}（${bn(p.d)}）は入りきらないよ。空いているのは あと${bn(rem())}だよ。`,'oops');return}
-  au();if(!p.r)sound('lead',ac.currentTime+.01,.12,'C5',.06);
+  au();if(!p.r){const spb=60/(B.m==='6/8'?B.bpm*.75:B.bpm);if(p.tri)[0,1,2].forEach(j=>sound('organ',ac.currentTime+.01+j*spb/3,spb/3*.9,'C5',.15));else sound('organ',ac.currentTime+.01,p.d*spb*.95,'C5',.15)}
   B.items.push({...p});$('#bres').hidden=true;drawMeas()});
 $('#bmeas').addEventListener('click',e=>{const b=e.target.closest('.bblk');if(!b)return;B.items.splice(+b.dataset.j,1);$('#bres').hidden=true;drawMeas();say('ブロックを消したよ。後ろのブロックは左に詰めたよ。','smile')});
 $('#bundo').onclick=()=>{B.items.pop();$('#bres').hidden=true;drawMeas()};
@@ -95,7 +95,7 @@ function play(items,label,reps){
   const spd=B.m==='6/8'?B.bpm*.75:B.bpm;
   B.busy=true;
   PL=Player({bpm:()=>spd,len:()=>len,once:true,events:()=>ev,
-    play(e,t,spb){if(e.c){if(e.cnt||$('#bclick').checked)click(t,e.v)}else sound('lead',t,Math.min(e.d*spb*.9,.6),'C5',.07)},
+    play(e,t,spb){if(e.c){if(e.cnt||$('#bclick').checked)click(t,e.v)}else sound('organ',t,e.d*spb*.95,'C5',.17)},
     frame(pos){const ph=$('#bmeas .bph');if(!ph)return;
       if(pos<ci){ph.style.display='none';const n=Math.floor(pos/mt.step)+1;$('#bsay').innerHTML=`${label}<br><b class="bcount">${pos<0?'':n}</b>`;return}
       ph.style.display='block';ph.style.left=((pos-ci)%L)/L*100+'%';$('#bsay').innerHTML=`${label}<br><b class="bcount">♪</b>`},
@@ -114,7 +114,7 @@ $('#bcheck').onclick=()=>{
   if(B.mode==='f'){say('自由モードには答えがないよ。いろいろ並べて鳴らしてみてね！','smile');return}
   if(r>1e-9){say(`まだ小節が埋まっていないよ。あと${bn(r)}。音がない所は休符で埋めてね。`,'oops');return}
   const ans=parse(q.a),ok=norm(ans).join()===norm(B.items).join();
-  $('#bres').hidden=false;$('#bextra').innerHTML='';
+  $('#bres').hidden=false;$('#bextra').innerHTML='';setTimeout(()=>$('#bres').scrollIntoView({behavior:'smooth',block:'nearest'}),30);
   if(ok){
     $('#bv').textContent='正解！';SV[B.qi]=1;ls('hk_build2',JSON.stringify(SV));qUI(true);
     const s=q.s?SONGS[q.s[0]]:null;

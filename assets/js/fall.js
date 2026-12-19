@@ -1,13 +1,10 @@
 /* 楽器モード共通：上から落ちてくる音符と、判定・結果 */
 const PIANO_V=[];
-function pianoOn(f,v=.22){au();const t=ac.currentTime+.005,g=ac.createGain(),o1=ac.createOscillator(),o2=ac.createOscillator(),o3=ac.createOscillator(),fl=ac.createBiquadFilter();
-  o1.type='triangle';o2.type='sine';o3.type='sine';o1.frequency.value=f;o2.frequency.value=f*2;o3.frequency.value=f*3;
-  const g2=ac.createGain(),g3=ac.createGain();g2.gain.value=.35;g3.gain.value=.08;
-  fl.type='lowpass';fl.frequency.setValueAtTime(Math.min(9000,f*8),t);fl.frequency.exponentialRampToValueAtTime(Math.max(600,f*2),t+1.2);
-  o1.connect(fl);o2.connect(g2);g2.connect(fl);o3.connect(g3);g3.connect(fl);fl.connect(g);g.connect(master);
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(v*.35,t+.35);g.gain.exponentialRampToValueAtTime(v*.08,t+2.5);
-  [o1,o2,o3].forEach(o=>{o.start(t);o.stop(t+4)});
-  return{off(){const n=ac.currentTime;try{g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(Math.max(.0001,g.gain.value),n);g.gain.exponentialRampToValueAtTime(.0001,n+.25);[o1,o2,o3].forEach(o=>o.stop(n+.3))}catch(e){}}};
+function pianoOn(f,v=.22){au();const t=ac.currentTime+.005,g=ac.createGain(),fl=ac.createBiquadFilter();
+  fl.type='lowpass';fl.frequency.setValueAtTime(Math.min(9000,f*9),t);fl.frequency.exponentialRampToValueAtTime(Math.max(700,f*2.5),t+1.5);
+  g.gain.value=0;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(v*.5,t+.25);g.gain.exponentialRampToValueAtTime(v*.18,t+3);g.gain.exponentialRampToValueAtTime(v*.04,t+9);
+  fl.connect(g);g.connect(master);const os=[[1,'triangle',1],[2,'sine',.35],[3,'sine',.08]].map(([m,ty,a])=>{const o=ac.createOscillator(),gg=ac.createGain();o.type=ty;o.frequency.value=f*m;gg.gain.value=a;o.connect(gg);gg.connect(fl);o.start(t);o.stop(t+10);return o});
+  return{off(){const n=ac.currentTime;try{g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(Math.max(.0001,g.gain.value),n);g.gain.setTargetAtTime(.0001,n,.025);os.forEach(o=>o.stop(n+.3))}catch(e){}}};
 }
 function pianoAt(t,f,dur,v=.16){const g=ac.createGain(),o=ac.createOscillator(),o2=ac.createOscillator();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;
   const g2=ac.createGain();g2.gain.value=.3;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(master);
@@ -157,3 +154,4 @@ function FullPlay(el,o={}){
   if(btn)btn.onclick=()=>P.on?(o.close&&o.close(),P.exit()):P.enter();
   return P;
 }
+
