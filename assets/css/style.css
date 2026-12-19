@@ -998,3 +998,35 @@ button{touch-action:manipulation}
 @media(max-width:600px){.otalk .otomaru{width:68px}.phb .otomaru{width:76px}.rbud{width:46px;height:46px}.qbud{width:50px}.concl .mini{width:36px;height:36px}}
 .t-pno{background:var(--teal)}
 .iplay.full .fres{top:auto;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);max-height:64vh;overflow:auto}
+/* 1曲叩こう */
+.dlist .songbtn{grid-column:1/-1;background:var(--btn);border:2px solid var(--btn-b)}
+.dsec{flex-wrap:wrap}
+.dsec button small{display:block;font-size:9px;letter-spacing:1px;color:var(--teal)}
+.sc.song{--lw:6.5em}
+.sc .scbar span{font-size:12px;font-weight:700;color:var(--ink);padding:2px 6px;border:0;min-height:18px;justify-content:flex-start;display:flex;align-items:center}
+.sc .scbar span+span{border-left:3px solid var(--ink)}
+.sc .c.barl{border-left:3px solid var(--ink)}
+.sc .scl.autoP{color:var(--mut);flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.1}
+.sc .scl small{font-size:9px;font-weight:500}
+.sc .scg.autoP .n{opacity:.35}
+.sc .n.p-cr{background:#f3d98a}.sc .n.p-t1,.sc .n.p-t2{background:#e7b9a6}
+.barstrip{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin-top:6px}
+.barstrip span{position:relative;height:30px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#22211e}
+.barstrip span.ok{background:#e2b553}.barstrip span.good{background:#9cc9bd}.barstrip span.miss{background:#e39a90}
+.barstrip span.first{outline:2px solid var(--ink)}
+.barstrip em{position:absolute;top:-15px;left:0;font-style:normal;font-size:9px;color:var(--mut);white-space:nowrap}
+.barstrip{padding-top:14px}
+.ptab{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px}.ptab b{margin-right:4px}
+@media(max-width:600px){.barstrip{grid-template-columns:repeat(8,1fr)}.sc.song{--lw:4.8em}.sc .scbar span{font-size:10px}}
+.iplay.full .sc.song .scg span{min-height:20px}.iplay.full .sc .scbar span{min-height:14px;font-size:10px}
+.iplay.full .sc .n{width:15px;height:15px}
+.iplay.full .sc.song .autoP{display:none}
+.iplay.full .sc.song .scg span{min-height:16px}
+.iplay.full .sc.song .n{width:12px;height:12px;border-width:1.5px}
+.iplay.full .sc.song .scl{font-size:10px}
+.iplay.full .sc.song .sch span{min-height:12px;font-size:9px}
+.iplay.full .sc.song{row-gap:2px;padding:3px 6px}
+.iplay.full .sc.song .scg span{height:17px;min-height:0;line-height:17px}
+.iplay.full .sc.song .scl{height:17px;line-height:17px}
+.iplay.full .sc.song .scbar span,.iplay.full .sc.song .sch span{height:14px;line-height:14px}
+.dstage .kit:has(svg[viewBox="0 0 1400 300"]){height:300px}

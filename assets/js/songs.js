@@ -3,7 +3,7 @@
 const SMET={'4/4':{bl:4,acc:[1,.35,.6,.35]},'3/4':{bl:3,acc:[1,.35,.35]},'2/4':{bl:2,acc:[1,.4]},'6/8':{bl:3,six:1}};
 const CHV={C:['C4','E4','G4'],G:['G3','B3','D4'],Am:['A3','C4','E4'],F:['F3','A3','C4'],Dm:['D4','F4','A4'],D:['D4','F#4','A4'],E:['E3','G#3','B3'],
   Fmaj7:['F3','A3','C4','E4'],Em7:['E3','G3','B3','D4'],Dm7:['D4','F4','A4','C5'],G7:['G3','B3','D4','F4'],Cmaj7:['C4','E4','G4','B4'],Am7:['A3','C4','E4','G4'],
-  C7:['C4','E4','G4','Bb4'],F7:['F3','A3','C4','Eb4'],A5:['A2','E3','A3'],D5:['D3','A3','D4'],E5:['E3','B3','E4']};
+  C7:['C4','E4','G4','Bb4'],Em:['E3','G3','B3'],F7:['F3','A3','C4','Eb4'],A5:['A2','E3','A3'],D5:['D3','A3','D4'],E5:['E3','B3','E4']};
 const num=x=>x.includes('/')?(+x.split('/')[0])/(+x.split('/')[1]):+x;
 function sline(bars,bl,name){
   const out=[];bars.forEach((str,i)=>{let t=i*bl;str.trim().split(/\s+/).forEach(x=>{const [n,d]=x.split(':');const du=num(d);if(n!=='r')out.push([t,du,n]);t+=du});
@@ -53,6 +53,14 @@ const SONG_SRC=[
   dr:{kick:'x.......',snare:'....x...',hat:'x.x.x.x.'},
   mel:['C5:.5 E5:.5 G5:1','G4:.5 B4:.5 D5:1','C5:.5 E5:.5 G5:.5 C6:.5','B5:1 G5:1','E5:.5 G5:.5 C6:1','A5:.5 F5:.5 C5:1','D5:.5 E5:.5 F5:.5 D5:.5','C5:2']}
 ,
+ /* ドラムで1曲通して叩く用の曲（32小節・ドラムは drums.js で場面ごとに組み立てる） */
+ {id:'first',t:'ファースト・ステージ',g:'ポップロック',m:'4/4',bpm:116,bs8:1,dr:{},ct:'gtr',comp:[[0,.5],[.5,.5],[1,.5],[1.5,.5],[2,.5],[2.5,.5],[3,.5],[3.5,.5]],
+  ch:['C','G','Am','F', 'C','G','Am','F','C','G','F','G', 'Am','F','G','G', 'F','G','Em','Am','F','G','C','C', 'F','G','Em','Am','F','G','C','C'],
+  mel:['E5:.5 G5:.5 C6:1 B5:.5 G5:1.5','D5:.5 G5:.5 B5:1 A5:.5 G5:1.5','C5:.5 E5:.5 A5:1 G5:.5 E5:1.5','F5:1 E5:1 D5:1 r:1',
+   'r:1 E5:.5 E5:.5 E5:1 D5:1','D5:1 r:.5 B4:.5 D5:1 G4:1','r:1 C5:.5 C5:.5 C5:1 E5:1','D5:1.5 C5:.5 A4:2','r:1 E5:.5 E5:.5 G5:1 E5:1','D5:1 r:.5 D5:.5 E5:1 D5:1','C5:1 A4:1 C5:1 D5:1','D5:3 r:1',
+   'A4:1 C5:1 E5:1 A5:1','A5:1.5 G5:.5 F5:2','G5:1 F5:1 E5:1 D5:1','D5:2 r:2',
+   'A5:1 G5:.5 F5:.5 F5:1 C5:1','G5:1 F5:.5 E5:.5 E5:1 D5:1','E5:1 G5:.5 B5:.5 B5:1 G5:1','A5:3 r:1','A5:1 G5:.5 F5:.5 F5:1 C5:1','G5:1 F5:.5 E5:.5 D5:1 G5:1','E5:1 D5:.5 C5:.5 C5:2','r:4',
+   'A5:1 G5:.5 F5:.5 F5:1 C5:1','G5:1 F5:.5 E5:.5 E5:1 D5:1','E5:1 G5:.5 B5:.5 B5:1 G5:1','A5:3 r:1','A5:1 G5:.5 F5:.5 F5:1 C5:1','G5:1 F5:.5 E5:.5 D5:1 G5:1','E5:1 D5:.5 C5:.5 C5:2','C5:4']},
  /* 著作権の切れた曲（メロディのみ。和音・ベースはこのサイトで付けたもの） */
  {id:'twinkle',pd:'フランス民謡',t:'きらきら星',g:'童謡',m:'4/4',bpm:96,ch:['C',['F','C'],['F','C'],['G','C'],['C','F'],['C','G'],['C','F'],['C','G'],'C',['F','C'],['F','C'],['G','C']],ct:'keys',comp:[[0,1],[1,1],[2,1],[3,1]],
   mel:['C5:1 C5:1 G5:1 G5:1','A5:1 A5:1 G5:2','F5:1 F5:1 E5:1 E5:1','D5:1 D5:1 C5:2','G5:1 G5:1 F5:1 F5:1','E5:1 E5:1 D5:2','G5:1 G5:1 F5:1 F5:1','E5:1 E5:1 D5:2','C5:1 C5:1 G5:1 G5:1','A5:1 A5:1 G5:2','F5:1 F5:1 E5:1 E5:1','D5:1 D5:1 C5:2']},
@@ -66,7 +74,7 @@ const SONG_SRC=[
 ];
 const ROOT={C:'C3',D:'D3',E:'E2',F:'F2',G:'G2',A:'A2',B:'B2'};
 SONG_SRC.forEach(s=>{const bl=SMET[s.m].bl;
-  if(!s.bs)s.bs=s.ch.map(c=>{const l=typeof c==='string'?[c]:c,seg=bl/l.length;return l.map(x=>ROOT[x[0]]+':'+seg).join(' ')});
+  if(!s.bs)s.bs=s.ch.map((c,i)=>{const l=typeof c==='string'?[c]:c,seg=bl/l.length;if(s.bs8&&i<s.ch.length-1)return l.map(x=>Array(seg*2).fill(ROOT[x[0]]+':.5').join(' ')).join(' ');return l.map(x=>ROOT[x[0]]+':'+seg).join(' ')});
   if(!s.dr){const n=bl*4;s.dr={kick:'x'+'.'.repeat(n-1),hat:Array.from({length:n},(_,i)=>i%4?'.':'o').join('')}}});
 const DRN={kick:'バスドラム',snare:'スネア',clap:'クラップ',hat:'ハイハット',ohat:'オープンハット',rim:'リム'};
 const SONGS={};
