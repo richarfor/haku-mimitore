@@ -101,8 +101,49 @@ function overviewFig(){
   g+=T(X(len)+4,gy+20,'時間→','cf-h','start')+T(x0-44,y0-14,'高さ↑','cf-h','start');
   return `<svg viewBox="0 0 ${W} ${H}" class="cfsvg ov" role="img" aria-label="音楽の2つの軸">${g}</svg>`;
 }
+
+/* なぜ：音符は拍を半分ずつに割ってできている */
+function splitFig(){
+  const gx=150,bw=120,W=gx+bw*4+20,R=[['w','全音符',1],['h','二分音符',2],['q','四分音符',4],['e','八分音符',8]],rh=58,H=40+R.length*rh;
+  let g=DEFS;
+  for(let i=0;i<=4;i++)g+=`<line x1="${gx+i*bw}" x2="${gx+i*bw}" y1="24" y2="${H-6}" class="cf-grid ${i%4?'':'bar'}"/>`+(i<4?T(gx+i*bw+bw/2,18,`${i+1}拍目`,'cf-s'):'');
+  R.forEach(([k,n,c],i)=>{const y=34+i*rh,w=bw*4/c;
+    g+=`<g transform="translate(6,${y-12}) scale(.75)" class="cf-gl">${inner(glyph(k))}</g>`+T(48,y+22,n,'cf-l','start');
+    for(let j=0;j<c;j++)g+=`<rect x="${gx+j*w+2}" y="${y+6}" width="${w-4}" height="24" rx="7" class="cf-bar"/>`;
+    g+=T(gx+w/2,y+22,c===1?'4拍':c===2?'2拍':c===4?'1拍':'半拍','cf-lt');
+    if(i<R.length-1)g+=T(W-4,y+48,'↓ 半分に割る','cf-s','end')});
+  return `<svg viewBox="0 0 ${W} ${H}" class="cfsvg" role="img" aria-label="音符は半分ずつに割ってできている">${g}</svg>`;
+}
+/* なぜ：2倍の周波数は同じ音に聞こえる／12段と7段 */
+function freqFig(){
+  const W=760,H=292,x0=96,ww=330,y=[50,120,190],A=20;let g=DEFS;
+  const wave=(yy,f,cls)=>{let d='';for(let i=0;i<=200;i++){const x=x0+ww*i/200,t=i/200*2;d+=(i?'L':'M')+x.toFixed(1)+' '+(yy-A*Math.sin(2*Math.PI*f*t)).toFixed(1)}return `<path d="${d}" class="${cls}"/>`};
+  [[0,1,'ド','1倍','fw1'],[1,1.5,'ソ','1.5倍','fw2'],[2,2,'上のド','2倍','fw3']].forEach(([i,f,n,m,c])=>{g+=wave(y[i],f,'fw '+c)+T(x0-10,y[i]-2,n,'cf-b','end')+T(x0-10,y[i]+15,m,'cf-s','end')});
+  [0,.5,1,1.5,2].forEach(t=>{const x=x0+ww*t/2;g+=`<line x1="${x}" x2="${x}" y1="22" y2="214" class="fw-al ${t%1?'h':''}"/>`});
+  g+=T(x0+ww/2,238,'点線＝波の山がそろう所','cf-s')+T(x0+ww/2,258,'2倍：毎回そろう → 同じ音の高い版（オクターブ）','cf-s')+T(x0+ww/2,278,'1.5倍：2回に1回そろう → よく響き合う','cf-s');
+  /* 12段の輪と、選んだ7段 */
+  const cx=600,cy=125,r=86,ST=[0,2,4,5,7,9,11],NMJ=['ド','レ','ミ','ファ','ソ','ラ','シ'];
+  g+=`<circle cx="${cx}" cy="${cy}" r="${r}" class="fr-ring"/>`;
+  for(let k=0;k<12;k++){const a=-Math.PI/2+k*Math.PI/6,px=cx+r*Math.cos(a),py=cy+r*Math.sin(a),i=ST.indexOf(k);
+    g+=`<circle cx="${px}" cy="${py}" r="${i>=0?15:7}" class="fr-d ${i>=0?'on':''}" data-st="${k}"/>`+(i>=0?T(px,py+4.5,NMJ[i],'fr-t'):'')}
+  for(let i=0;i<7;i++){const k1=ST[i],k2=i<6?ST[i+1]:12,am=-Math.PI/2+((k1+k2)/2)*Math.PI/6,px=cx+(r+26)*Math.cos(am),py=cy+(r+26)*Math.sin(am),half=k2-k1===1;g+=T(px,py+4,half?'半':'全','cf-s '+(half?'cf-red':''))}
+  g+=T(cx,cy-6,'1オクターブ','cf-h')+T(cx,cy+12,'＝12段','cf-h')+T(cx,268,'黄色＝12段から選んだ7段（音階）','cf-s');
+  return `<svg viewBox="0 0 ${W} ${H}" class="cfsvg" role="img" aria-label="周波数とオクターブ、12段と7段">${g}</svg>`;
+}
+const WHY=`<table class="whyt"><thead><tr><th>決まり</th><th>何のためにあるか</th></tr></thead><tbody>
+<tr><td><b>拍</b>（等間隔の時間の目盛り）</td><td>次の音が来る時刻を予想できるようにして、何人で演奏しても、踊っても、同じ時刻にそろえるため。</td></tr>
+<tr><td><b>小節・拍子</b>（強い拍ごとの区切り）</td><td>長い曲でも「いまどこか」が分かり、覚えやすくするため。伴奏の響きが変わる場所も、ここでそろう。</td></tr>
+<tr><td><b>音符の長さ</b>（拍を半分ずつに割る）</td><td>どの音も拍の目盛りにぴったり乗るようにして、数えられるようにするため。</td></tr>
+<tr><td><b>オクターブ</b>（周波数が2倍）</td><td>2倍の音は波の山が毎回そろい、同じ音の高い版に聞こえる。だから高さを「12段で1周」と、繰り返しで扱える。</td></tr>
+<tr><td><b>12段</b>（1オクターブを12に分ける）</td><td>よく響き合う音（1.5倍など）をほぼ全部入れ、しかもどの段から始めても同じ形の音階を作れるようにするため。</td></tr>
+<tr><td><b>7段の音階</b>（全全半全全全半）</td><td>12段を全部使うと隣どうしがぶつかって濁る。ドとよく響く音を多く含み、半の位置が片寄っているので「どこがドか」が耳で分かる7つを選んだ。</td></tr>
+<tr><td><b>ドレミ（階名）</b></td><td>選んだ7段の「何段目か」の名前。曲ごとに中心の音（ド）が変わっても、同じ名前で同じ感じ方ができるようにするため。決まった周波数の名前は別にあり、C・D・E…（音名）と呼ぶ。</td></tr>
+<tr><td><b>楽譜</b></td><td>時間（横）と高さ（縦）を書き残して、だれでも同じ演奏を再現できるようにするため。</td></tr></tbody></table>`;
 /* ---- 早見表の中身（パネル） ---- */
 const PANELS={
+ o2:()=>({h:'決まりごとは、なぜあるのか',svg:WHY,cap:'音楽の決まりは、覚えるための暗記項目ではなく、「みんなで同じ時刻・同じ高さにそろえる」「聞いて分かる・覚えられる」ために作られた道具です。目的が分かると、決まりの形にも納得がいきます。'}),
+ r0:()=>({h:'まずここ：リズムの決まりは、なぜこうなっているか',svg:splitFig(),cap:'<b>拍</b>：等間隔の目盛りがあると、次の音の時刻を予想できます。だから何人でも同じ時刻にそろえられ、体も合わせられます。<br><b>小節・拍子</b>：強い拍ごとに区切ると、長い曲でも「いまどこか」が分かります。4/4なら4拍ごと、3/4なら3拍ごとに強い拍が来ます。<br><b>音符</b>：長さは、拍を半分ずつに割ってできています（上の図）。こうすると、どの音も拍の目盛りにぴったり乗るので、数えて合わせられます。'}),
+ p0:()=>({h:'まずここ：音の高さの決まりは、なぜこうなっているか',svg:freqFig(),btns:[['ドと上のド（2倍）',[60,72]],['ドとソ（1.5倍）',[60,67]],['ドとド♯（ぶつかる）',[60,61]]],cap:'<b>① 音の高さ＝周波数</b>：音は空気の振動で、1秒間に震える回数（周波数、単位はHz）が多いほど高い音です。<br><b>② 2倍は同じ音</b>：周波数が2倍の音は波の山が毎回そろうので、「同じ音の高い版」に聞こえます。これが1オクターブです。<br><b>③ 12段</b>：1オクターブを12段（半音）に分けると、よく響き合う音（1.5倍など）をほぼ全部含められ、どの段から始めても同じ形を作れます。<br><b>④ 7段（音階）</b>：12段から「全全半全全全半」の7つを選ぶと、ドとよく響く音が多く、半の位置が片寄っているので、どこがドかが耳で分かります。<br><b>⑤ ドレミは「何段目か」の名前</b>：決まった周波数の名前はC・D・E…（音名）で、たとえばA（ラ）＝440Hzです。ドレミ（階名）は、その曲で中心に選んだ音を「ド」として、そこから何段目かを呼ぶ名前です。だから、声で「ド」と言っても高さは決まりません。'}),
  o1:()=>({h:'まずここ：音楽は「時間」と「高さ」の2つの軸',svg:overviewFig(),ov:true,cap:'<b>リズム（横の軸）</b>＝拍の目盛りの上に、音が<b>①いつ始まり、②どのくらい続き</b>、どのくらい強いかを並べたもの。<b>拍</b>は等間隔に進む時間の目盛り、<b>小節</b>は拍を「強・弱…」のまとまりで区切ったもの。何拍で1まとまりにするか（強い拍が何拍ごとに来るか）を決めるのが<b>拍子</b>（4/4の上の4）。<br><b>音程（縦の軸）</b>＝<b>③どの高さか</b>。高さは1オクターブ（震える回数が2倍になるまで）を12段に分けたもので、上にも下にも同じ並びが繰り返す。ふつうの曲は、そのうち7段（ドレミファソラシ）を主に使う。<br><b>音符1つ</b>＝横の位置と長さ（リズム）＋縦の位置（音程）。'}),
  r1:()=>{const f=rhythmFig({m:'4/4',bl:4,bars:2,alt:'4/4拍子の楽譜の読み方',
    notes:[[0,1,'1拍'],[1,1,'1拍'],[2,1,'1拍'],[3,1,'1拍'],[4,.5,'½'],[4.5,.5,'½'],[5,1,'1拍'],[6,2,'2拍']],counts:true,
@@ -117,7 +158,7 @@ const PANELS={
  p2:()=>{const f=scaleFig(67,{});return {h:'② ドを動かす（移動ド）：ドをGにすると',svg:f.svg,pitch:f,cap:'間隔の並び（全・全・半・全・全・全・半）を守るために、シの段は白鍵のFではなく黒鍵のF♯になります。名前（ドレミ）を決めるのは鍵盤の場所ではなく、ドから何段目かです。①でミだったEは、ここではラです。'}},
  p3:()=>({h:'③ 落ち着く音・戻りたくなる音',svg:pullFig(),tap:true,cap:'段を押すと、その音のあとに、引っぱられる先の音が鳴ります。ドミソで止まると落ち着き、シやレで止まるとドへ動きたくなります。'})
 };
-const SETS={overview:['o1'],rhythm:['o1','r1','r2','r3'],pitch:['o1','p1','p2','p3']};
+const SETS={overview:['o1','o2'],rhythm:['r0','r1','r2','r3'],pitch:['p0','p1','p2','p3']};
 function playRhythm(box,f){
   const sv=box.querySelector('svg'),ph=sv.querySelector('.cf-ph'),ls=[...sv.querySelectorAll('.cf-len:not(.rest)')],ns=[...sv.querySelectorAll('.nh')];
   const P=Player({bpm:()=>80,len:()=>f.len,once:true,
@@ -130,10 +171,12 @@ function playRhythm(box,f){
 }
 function render(el){
   const set=SETS[el.dataset.cf];if(!set||el.dataset.done)return;el.dataset.done=1;
-  el.innerHTML=set.map(k=>{const p=PANELS[k]();return `<figure class="cfp" data-k="${k}"><figcaption class="cfh"><b>${p.h}</b>${p.play||p.pitch||p.ov?'<button class="btn alt cf-play" type="button">▶ 鳴らす</button>':''}</figcaption><div class="cfw">${p.svg}</div><p class="cfc">${p.cap}</p></figure>`}).join('');
+  el.innerHTML=set.map(k=>{const p=PANELS[k]();return `<figure class="cfp" data-k="${k}"><figcaption class="cfh"><b>${p.h}</b>${p.play||p.pitch||p.ov?'<button class="btn alt cf-play" type="button">▶ 鳴らす</button>':''}${p.btns?`<span class="cf-bts">${p.btns.map((b,i)=>`<button class="btn alt cf-bt" type="button" data-i="${i}">▶ ${b[0]}</button>`).join('')}</span>`:''}</figcaption><div class="cfw">${p.svg}</div><p class="cfc">${p.cap}</p></figure>`}).join('');
   set.forEach(k=>{const box=el.querySelector(`.cfp[data-k="${k}"]`),p=PANELS[k]();
     if(p.play){const src={r1:[[0,1],[1,1],[2,1],[3,1],[4,.5],[4.5,.5],[5,1],[6,2]],r2:[[0,1],[1,1],[2,1],[3,3]]}[k];box._n=src;
       let P=null;box.querySelector('.cf-play').onclick=()=>{P=P||playRhythm(box,p.play);P.on?P.stop():P.start()}}
+    if(p.btns){box.querySelector('.cf-bts').addEventListener('click',e=>{const b=e.target.closest('.cf-bt');if(!b)return;au();stopAll();const ms=p.btns[+b.dataset.i][1],t0=ac.currentTime+.05;
+      ms.forEach((m,i)=>sound('pno',t0+i*.6,.55,nn(m),.3));ms.forEach(m=>sound('pno',t0+1.3,1.4,nn(m),.26))})}
     if(p.ov){const sv=box.querySelector('svg');let on=false;
       box.querySelector('.cf-play').onclick=()=>{au();stopAll();const t0=ac.currentTime+.1,spb=60/84;for(let b=0;b<8;b++)sound('click',t0+b*spb,0,null,b%4===0?.9:.45);
         OVM.forEach(([b,d,st],j)=>{sound('pno',t0+b*spb,d*spb*.95,nn(60+st),.3);vis(t0+b*spb,()=>{const r=sv.querySelector(`.ov-n[data-j="${j}"]`),k=sv.querySelector(`[data-m="${60+st}"]`);[r,k].forEach(x=>{if(!x)return;x.classList.remove('lit');void x.getBoundingClientRect();x.classList.add('lit')})})})};

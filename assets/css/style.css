@@ -1462,3 +1462,18 @@ article.ch>*,article.ch .dore>*{max-width:min(var(--col),100%)}article.ch :is(.c
 .stov>summary{cursor:pointer;font:700 16px "Zen Maru Gothic",sans-serif;padding:8px 0}
 .stov .cfp{border:0;padding:0;background:none}
 .stov .cfh b{display:none}
+/* 早見表：なぜ */
+.whyt{font-size:14px;max-width:none}
+.whyt td:first-child{white-space:nowrap;width:1%}
+@media(max-width:600px){.whyt td:first-child{white-space:normal;width:auto}}
+.cfw .whyt{min-width:0}
+.fw{fill:none;stroke-width:2.2}.fw1{stroke:#c4493b}.fw2{stroke:#c98316}.fw3{stroke:#3d6fa6}
+.fw-al{stroke:var(--ink);stroke-dasharray:3 4;opacity:.45}.fw-al.h{opacity:.2}
+.fr-ring{fill:none;stroke:var(--line);stroke-width:2}
+.fr-d{fill:var(--paper);stroke:var(--line);stroke-width:1.5}.fr-d.on{fill:var(--btn);stroke:var(--btn-b)}
+.fr-t{font:700 12px "Zen Maru Gothic",sans-serif;fill:var(--ink)}
+.cf-bts{display:flex;flex-wrap:wrap;gap:6px}.cf-bts .btn{min-height:34px;padding:0 12px;font-size:13px}
+/* 教本：この決まりの目的 */
+article.ch .purpose{background:var(--btn);border:1px solid var(--btn-b);border-radius:14px;padding:12px 18px;margin:10px 0 8px;width:100%;max-width:min(var(--col),100%);box-sizing:border-box}
+article.ch .purpose>b{display:block;font:700 14px "Zen Maru Gothic",sans-serif;color:var(--mut)}
+article.ch .purpose p{margin:4px 0 0;line-height:1.9}

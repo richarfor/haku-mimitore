@@ -289,7 +289,7 @@ readMarks();
 function cheatTab(c){const d=$('.cheatdlg');if(!d)return;d.querySelectorAll('.cd-tab button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));d.querySelectorAll('.cheat').forEach(x=>x.hidden=x.dataset.c!==c)}
 document.addEventListener('click',e=>{
   const d=$('.cheatdlg');
-  if(e.target.closest('.cheatbtn')&&d){d.hidden=false;const tp=$('.tpop');if(tp)tp.hidden=true;cheatTab(document.body.dataset.course==='pitch'?'pitch':'rhythm');return}
+  if(e.target.closest('.cheatbtn')&&d){d.hidden=false;const tp=$('.tpop');if(tp)tp.hidden=true;cheatTab({pitch:'pitch',rhythm:'rhythm'}[document.body.dataset.course]||'overview');return}
   if(d&&!d.hidden){if(e.target.closest('.cd-x')||e.target===d){d.hidden=true;return}const tb=e.target.closest('.cd-tab button');if(tb){cheatTab(tb.dataset.c);return}}
   /* 用語のポップアップ */
   const t=e.target.closest('.term'),pop=$('.tpop');
