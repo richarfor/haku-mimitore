@@ -1114,9 +1114,248 @@ article.ch .cheat{margin:8px 0 14px;padding:12px;border-radius:14px;background:c
 .kit rect.hz{fill:transparent}
 .dread{margin:4px 0 14px;border:2px solid color-mix(in srgb,var(--cc) 40%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--cc) 5%,var(--paper));padding:0 14px}
 .dread summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:16px}
-.dread p,.dread li{font-size:14px;line-height:1.8}.dread p b:first-child{display:block;font-size:15px}
+.dread p,.dread li{font-size:14px;line-height:1.8}#dreadc p>b:first-child,#preadc p>b:first-child{display:block;font-size:15px}
 .dread .dkey{display:block;width:100%;max-width:620px;height:auto;color:var(--ink);margin:4px 0}
 .dread .dsw{margin:6px 0}
 article.ch .no{color:var(--cc)}
 .cd-head{flex-wrap:nowrap}.cd-head b{white-space:nowrap}.cd-tab button{padding:6px 12px}
 @media(max-width:420px){.cd-head b{font-size:15px}}
+/* ピアノの楽譜 */
+.pstaff .gclef{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.pstaff .hh2{fill:var(--paper);stroke:var(--ink);stroke-width:1.8}
+.pstaff .rfill{fill:var(--ink)}
+.pstaff .acc{font:700 14px serif;fill:var(--ink)}
+.pstaff .pnm{font:700 11px "Zen Maru Gothic",sans-serif;fill:var(--teal)}
+.pstaff .nh.ok .hd,.pstaff .nh.ok .hh2{fill:#d9a53a;stroke:#b8862a}
+.pstaff .nh.good .hd,.pstaff .nh.good .hh2{fill:var(--teal);stroke:var(--teal)}
+.pstaff .nh.miss .hd,.pstaff .nh.miss .hh2{fill:var(--err);stroke:var(--err)}
+#pscore .pscw{margin-top:6px}
+.iplay.full #pscore .pscw{display:none}
+.iplay.full .pstaff{max-height:28vh}
+
+/* 箇条書きの項目名・小見出しのあとで改行 */
+.lh{display:block;font-weight:700;margin-bottom:2px}
+dfn.lh{font-style:normal}
+.dlesson p>b:first-child,#plesson p>b:first-child,.songpanel p>b:first-child{display:block;margin-bottom:2px}
+li+li{margin-top:6px}
+.cdov{position:fixed;left:50%;top:18vh;transform:translate(-50%,0) scale(.9);z-index:60;pointer-events:none;opacity:0;transition:opacity .12s,transform .12s;
+  background:color-mix(in srgb,var(--card) 88%,transparent);border:2px solid var(--cc,var(--red));border-radius:20px;padding:8px 26px 10px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.cdov.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.cdov small{display:block;font-size:13px;color:var(--mut)}.cdov small:empty{display:none}
+.cdov b{display:block;font-size:44px;line-height:1.1;color:var(--cc,var(--red))}
+/* 全画面のときのレッスン選び */
+.fsnav{display:none}
+.iplay.full .fsnav{display:flex;gap:8px;align-items:center;min-width:0}
+.fsnav .fsl{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;scroll-snap-type:x proximity;padding:2px}
+.fsnav .fsl::-webkit-scrollbar{display:none}
+.fsnav button{flex:none;scroll-snap-align:center;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.fsnav button small{margin-left:6px;font-size:10px;opacity:.7}
+.fsnav button[aria-pressed="true"]{background:var(--cc,var(--red));color:#fff;border-color:transparent}
+.fsnav .fss{display:flex;gap:4px;flex:none}
+.fsnav .fss button{padding:4px 9px}
+.fsnav .fss button.lock{opacity:.4}
+.dflow h4{margin:14px 0 2px;font-size:15px}
+.fgsvg{width:100%;height:auto;display:block;color:var(--ink,currentColor)}
+.fgleg{display:flex;gap:14px;font-size:12px}.fgleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.samenote{background:var(--card);border-radius:16px;padding:16px;margin:20px 0;max-width:900px}
+.sn-k{display:flex;flex-wrap:wrap;gap:8px}
+.sn-kb{height:130px}
+.kb .w.tg{background:#ffe9a8;box-shadow:inset 0 -6px 0 #e3b23c}
+.kb .w.in span{color:var(--cc,#3d6fa6)}
+.sn-say{min-height:3.6em;margin:10px 0 0;line-height:1.7}
+.dore{margin:6px 0 14px}
+.dore h4{margin:20px 0 6px;font-size:16px}
+.dore-c{background:color-mix(in srgb,var(--cc,#3d6fa6) 9%,var(--bg));border-radius:14px;padding:12px 16px;line-height:1.8}
+.dore-c b:first-child{display:block}
+.dore-t{border-collapse:collapse;margin:8px 0;font-size:14px;overflow-x:auto;display:block}
+.dore-t th,.dore-t td{border:1px solid var(--line);padding:4px 9px;text-align:center;white-space:nowrap}
+.dore-t th{background:var(--card);font-weight:600}
+details.dread>.dore{padding:0 4px}
+#ddecide{margin-top:10px;width:100%;max-width:360px}
+/* 図解の早見表 */
+.cfig{display:grid;gap:14px;margin:10px 0 12px}
+.cfp{margin:0;background:var(--paper,var(--card));border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.cfh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.cfh b{font-size:15px}
+.cfh .btn{min-height:36px;padding:0 14px;font-size:14px}
+.cfw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cfsvg{display:block;width:100%;min-width:560px;height:auto;color:var(--ink);user-select:none;-webkit-user-select:none}
+.cfc{margin:8px 0 0;font-size:13.5px;line-height:1.75;color:var(--ink)}
+.cf-t{font:500 13px "Zen Maru Gothic",sans-serif;fill:var(--ink)}
+.cf-l{font-size:13px}
+.cf-k{font-weight:700;fill:var(--cc,var(--red));font-size:15px}
+.cf-h{font-weight:700;font-size:12.5px;fill:var(--mut)}
+.cf-s{font-size:12px}
+.cf-b{font-weight:700;font-size:13px;fill:var(--cc,var(--red))}
+.cf-red{fill:var(--red);font-weight:700}.cf-blue{fill:#3d6fa6;font-weight:700}
+.cf-ar{stroke:var(--mut);stroke-width:1.3}.cf-ah{fill:var(--mut)}
+.cf-br{fill:none;stroke:var(--cc,var(--red));stroke-width:1.6}
+.cf-len rect{fill:color-mix(in srgb,var(--cc,var(--red)) 20%,var(--bg));stroke:color-mix(in srgb,var(--cc,var(--red)) 55%,transparent)}
+.cf-len.rest rect{fill:none;stroke-dasharray:4 3;stroke:var(--mut)}
+.cf-lt{font-size:11.5px;font-weight:700}
+.cf-len.lit rect,.cf-step.lit rect{animation:cflit .45s}
+@keyframes cflit{0%{fill:#f1c453}100%{}}
+.cfsvg .nh.lit .hd,.cfsvg .nh.lit .hh2{animation:cflit2 .45s}
+@keyframes cflit2{0%{fill:#e0a020}100%{}}
+.cf-ph{stroke:#e0a020;stroke-width:2.5}
+.cf-grid{stroke:var(--line);stroke-width:1}.cf-grid.bar{stroke:var(--ink);stroke-width:1.5}
+.cf-bar{fill:color-mix(in srgb,var(--cc,var(--red)) 22%,var(--bg));stroke:color-mix(in srgb,var(--cc,var(--red)) 50%,transparent)}
+.cf-gl{color:var(--ink)}.cf-gl.rs{opacity:.75}
+.cf-dg{font:700 14px "Zen Maru Gothic",sans-serif;fill:var(--ink)}.cf-dg.do{fill:var(--cc,#3d6fa6)}
+.cf-arc{fill:none;stroke:var(--mut);stroke-width:1.4}.cf-arc.half{stroke:var(--red);stroke-width:2}
+.cf-wk{fill:#fbfaf6;stroke:#b8b8bf;cursor:pointer}.cf-wk.in{fill:#e7eef7;stroke:#7d9cc4}
+.cf-bk{fill:#2a2a2f;cursor:pointer}.cf-bk.in{fill:#3d6fa6}
+.cf-wk.lit,.cf-bk.lit{fill:#f1c453}
+.cf-kn{font-size:11px;fill:#555;pointer-events:none}.cf-kn.w{fill:#fff}
+.cf-step rect{fill:var(--card);stroke:var(--line);cursor:pointer}.cf-step.st rect{fill:color-mix(in srgb,#3d6fa6 16%,var(--bg));stroke:#7d9cc4}
+.cf-step text{pointer-events:none}
+.cf-pull{fill:none;stroke:var(--red);stroke-width:1.6}
+.cklist{margin-top:6px}.cklist>summary{cursor:pointer;font-size:14px;color:var(--mut);padding:6px 0}
+.cf-dg.sm{font-size:12px}.cf-kn.b{font-weight:700;font-size:12px}
+/* 音が消えても拍は進む */
+.ghost{background:var(--card);border-radius:16px;padding:14px;margin:18px 0;max-width:900px;user-select:none;-webkit-user-select:none}
+.gh-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.gh-top .tempo{flex:1;min-width:200px}
+.gh-big{text-align:center;margin:12px 0 8px}.gh-big small{display:block;color:var(--mut);font-size:13px}
+.gh-big b{display:inline-block;font:700 46px/1.1 "Zen Maru Gothic",sans-serif;color:var(--cc,var(--red))}
+.gh-big b.pop{animation:ghpop .25s}@keyframes ghpop{0%{transform:scale(1.3)}100%{transform:scale(1)}}
+.ghost.silent .gh-big b{color:var(--mut)}
+.gh-grid{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+.gh-c{position:relative;height:54px;border-radius:8px;background:color-mix(in srgb,var(--cc,var(--red)) 12%,var(--bg));display:flex;align-items:flex-start;justify-content:center;font-size:12px;padding-top:4px}
+.gh-c.b1{margin-left:6px}.gh-c:first-child{margin-left:0}
+.gh-c.mute{background:none;border:1.5px dashed var(--line)}
+.gh-c.now{background:#f1c453}.gh-c.mute.now{background:color-mix(in srgb,#f1c453 45%,transparent)}
+.gh-c i{position:absolute;left:0;right:0;bottom:6px;height:12px}
+.gh-c i b{position:absolute;width:9px;height:9px;border-radius:50%;transform:translateX(-50%)}
+.gh-c i b.ok{background:#2f9e6f}.gh-c i b.gd{background:#d9a53a}.gh-c i b.ng{background:var(--red)}
+.gh-lab{display:grid;grid-template-columns:repeat(4,1fr);font-size:11.5px;color:var(--mut);margin-top:4px;text-align:center}.gh-lab .m{color:var(--ink);font-weight:700}
+.gh-pad{display:block;width:100%;margin-top:12px;min-height:84px;border-radius:16px;border:2px solid var(--cc,var(--red));background:color-mix(in srgb,var(--cc,var(--red)) 10%,var(--bg));font:700 16px "Zen Maru Gothic",sans-serif;color:var(--ink);touch-action:manipulation}
+.gh-pad:active{background:color-mix(in srgb,var(--cc,var(--red)) 25%,var(--bg))}
+.gh-res{margin:8px 0 0;line-height:1.7}
+@media (max-width:560px){.gh-c{height:44px;font-size:10px}.gh-lab{font-size:10px}}
+/* 総合編 */
+body[data-course=mix]{--cc:#7a4fc4}
+:root[data-theme=dark] body[data-course=mix]{--cc:#a98be6}
+.course.m{background:var(--card);border-top:4px solid #7a4fc4}
+.mchc .ic b{color:#fff;font:700 20px "Zen Maru Gothic",sans-serif}
+.mchc .ic{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px}
+.mixdemo{background:var(--card);border-radius:16px;padding:14px;margin:16px 0;max-width:900px}
+.mx-v{flex-wrap:wrap;margin-bottom:10px}
+.mx-b{display:flex;flex-wrap:wrap;gap:8px}
+.mx-b .btn{min-height:40px;font-size:14px}
+.mx-sc,.mdsc{overflow-x:auto;margin-top:10px;background:var(--paper,var(--bg));border-radius:12px;padding:4px 6px}
+.mx-sc svg,.mdsc svg{display:block;height:auto;min-width:min(100%,420px);max-width:100%}
+.mx-sc svg{width:auto;max-height:180px}
+.mx-d{margin:8px 0 0;font-size:14px;line-height:1.7}
+.pstaff .nh.strong .hd,.pstaff .nh.strong .hh2{fill:#7a4fc4;stroke:#7a4fc4}
+.pstaff .nh.strong .hh2{fill:color-mix(in srgb,#7a4fc4 35%,var(--paper,#fff))}
+.pstaff .nh.lit .hd,.pstaff .nh.lit .hh2{animation:cflit2 .5s}
+.scards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:12px}
+.scard{background:var(--card);border-radius:16px;padding:10px 12px;border:2px solid transparent;cursor:pointer}
+.scard:hover{border-color:var(--line)}
+.schd{display:flex;align-items:center;gap:10px}.schd b{font:700 20px "Zen Maru Gothic",sans-serif}
+.schd .stag{flex:1;font-size:13px;font-weight:700}
+.schd .splay{min-height:34px;padding:0 12px}
+.scard.right{border-color:#2f9e6f}.scard.right .stag{color:#2f9e6f}
+.scard.wrong{border-color:var(--red)}.scard.other .stag{color:var(--mut)}
+.scard .mdsc svg{width:100%;min-width:0}
+.mdgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+@media(max-width:760px){.mdgrid{grid-template-columns:1fr}}
+.mdsc svg{width:100%}
+.mdpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.mdpal button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:4px 8px;cursor:pointer;color:var(--ink);font:inherit;text-align:left}
+.mdpal button svg{width:30px;height:44px;flex:none}
+.mdpal button span{display:flex;flex-direction:column;font-size:13px}.mdpal button small{color:var(--mut);font-size:11px}
+.mdpal button[aria-pressed=true]{border:2px solid var(--cc,#7a4fc4);background:color-mix(in srgb,var(--cc,#7a4fc4) 12%,var(--bg))}
+#mlad .ladder,#mlad{max-width:none}
+.gh-pad[hidden]{display:none}
+.mx-sc svg{max-width:none!important;max-height:none!important;min-width:0!important}
+.cfsvg{min-width:520px}
+@media(max-width:600px){.cfig::before{content:"図は横にスクロールできます →";display:block;font-size:12px;color:var(--mut);margin-bottom:-6px}}
+/* 発展の表示 */
+em.adv{display:inline-block;font-style:normal;font-size:11px;font-weight:700;line-height:1;padding:3px 7px;border-radius:999px;background:color-mix(in srgb,#8a6d3b 16%,var(--bg));color:#8a6d3b;margin-left:6px;vertical-align:2px;white-space:nowrap}
+:root[data-theme=dark] em.adv{color:#e0c48e}
+.advnote{background:color-mix(in srgb,#8a6d3b 9%,var(--bg));border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.7;margin:8px 0 14px}
+.advnote em.adv{margin:0 8px 0 0}
+.advstg{opacity:.92}
+.course.s{background:color-mix(in srgb,#2f8f6a 12%,var(--card));border-top:4px solid #2f8f6a;grid-column:1/-1}
+body[data-course=start]{--cc:#2f8f6a}
+:root[data-theme=dark] body[data-course=start]{--cc:#5cc29a}
+.startlink{font-weight:700;color:#2f8f6a!important}
+/* はじめの一歩 */
+.stmap{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin;align-items:center}
+.stmap .stsep{flex:none;font-size:12px;font-weight:700;color:var(--mut);padding:0 4px 0 8px}
+.stmap button{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px 5px 5px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.stmap button b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--bg);font-size:12px}
+.stmap button.done b{background:#2f8f6a;color:#fff}
+.stmap button[aria-current=true]{border:2px solid var(--cc);background:color-mix(in srgb,var(--cc) 10%,var(--card))}
+.stcard{background:var(--card);border-radius:20px;padding:18px 20px 20px;max-width:860px}
+.stcard h2{margin:2px 0 10px;font-size:24px}
+.st-no{margin:0;font-size:13px;color:var(--mut)}.st-ok{color:#2f8f6a;font-weight:700}
+.st-goal{background:color-mix(in srgb,var(--cc) 12%,var(--bg));border-radius:14px;padding:12px 16px;font-weight:700;font-size:16px;line-height:1.6}
+.st-goal small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.st-why h3,.st-how h3{font-size:15px;margin:16px 0 4px}
+.st-why p{margin:0;line-height:1.85}
+.st-how ol{margin:0;padding-left:1.3em;line-height:1.85}
+.st-prac{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.st-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.st-next.pulse{animation:stp 1.2s 3}@keyframes stp{50%{transform:scale(1.06)}}
+.st-m{margin-bottom:10px}
+.st-nextlist{line-height:2}
+.tx{user-select:none;-webkit-user-select:none}
+.tx-nt{overflow-x:auto;margin-bottom:8px}.tx-nt svg{display:block;width:100%;max-width:420px;height:auto}.tx-nt p{margin:2px 0 0}
+.tx-cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;position:relative}
+.tx-c{position:relative;height:58px;border-radius:8px;background:var(--bg);display:flex;flex-direction:column;align-items:center;padding-top:3px;font-size:11px;color:var(--mut);min-width:0}
+.tx-c.bar{box-shadow:inset 3px 0 0 var(--ink)}
+.tx-c.sil{background:none;border:1.5px dashed var(--line)}
+.tx-c em{width:12px;height:12px;border-radius:50%;background:var(--cc);margin-top:4px}
+.tx-c.hold em{width:calc(var(--w) * 100% + (var(--w) - 1) * 3px);align-self:flex-start;height:10px;border-radius:5px;margin-left:calc(50% - 6px)}
+.tx-c.now{background:#f6d77a}.tx-c.sil.now{background:color-mix(in srgb,#f6d77a 45%,transparent)}
+.tx-c i{font-style:normal;font-weight:700;font-size:13px;margin-top:auto;margin-bottom:3px}
+.tx-c.r-ok i{color:#2f8f6a}.tx-c.r-gd i{color:#c98316}.tx-c.r-ng i{color:var(--red)}
+.tx-c i b.ex{color:var(--red)}
+.tx-st{text-align:center;margin:10px 0 6px;min-height:58px}
+.tx-st small{display:block;font-size:13px;color:var(--mut)}.tx-st b{font:700 36px/1.1 "Zen Maru Gothic",sans-serif;color:var(--cc)}
+.tx-pad{display:block;width:100%;min-height:110px;border-radius:20px;border:2px solid var(--cc);background:color-mix(in srgb,var(--cc) 10%,var(--bg));font:700 18px "Zen Maru Gothic",sans-serif;color:var(--ink);touch-action:manipulation;cursor:pointer}
+.tx-pad.dn{background:color-mix(in srgb,var(--cc) 35%,var(--bg));transform:scale(.99)}
+.tx-ctl{margin-top:10px;justify-content:center}
+.tx-res{margin-top:10px}.tx-res p{margin:6px 0 0;text-align:center}
+.tx-v{text-align:center;font:700 26px "Zen Maru Gothic",sans-serif;color:var(--red)}.tx-v.pass{color:#2f8f6a}
+.tx-v small{display:block;font:500 13px "Noto Sans JP",sans-serif;color:var(--mut)}
+.tx-key{font-size:12px;color:var(--mut)}
+.tx-ball{display:flex;justify-content:center;margin-bottom:8px}
+.tb-track{position:relative;width:200px;height:120px;border-left:2px dashed var(--line);margin-left:90px}
+.tb-top,.tb-bot{position:absolute;right:calc(100% + 10px);font-size:12px;color:var(--mut);white-space:nowrap}.tb-top{top:-4px}.tb-bot{bottom:-4px}
+.tb-dot{position:absolute;left:-17px;bottom:0;width:32px;height:32px;border-radius:50%;background:var(--cc);transform:translateY(50%)}
+.pq .pq-n{margin:0 0 8px;color:var(--mut);font-size:13px}
+.pq-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.pq-o button{min-height:64px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font:700 16px "Zen Maru Gothic",sans-serif;color:var(--ink);cursor:pointer}
+.pq-o button.right{background:color-mix(in srgb,#2f8f6a 20%,var(--bg));border-color:#2f8f6a}.pq-o button.wrong{background:color-mix(in srgb,var(--red) 16%,var(--bg));border-color:var(--red)}
+.pq-f{line-height:1.9;margin-top:10px}
+@media(max-width:560px){.tx-c{height:50px;font-size:10px}.stcard{padding:14px}.stcard h2{font-size:20px}}
+.tx-c.hold em{position:relative;z-index:2}
+.tx{scroll-margin-top:calc(var(--hd,56px) + 60px)}
+.tb-track{height:100px;margin-bottom:22px;margin-top:8px}
+/* 教本：行間と余白をとって読みやすく */
+article.ch p{margin:18px 0;line-height:1.95}
+article.ch h3{margin:46px 0 10px;line-height:1.5}
+article.ch h4{margin:28px 0 8px}
+article.ch ul,article.ch ol{margin:16px 0;padding-left:1.4em}
+article.ch li{margin:12px 0;line-height:1.85}
+article.ch .concl{background:color-mix(in srgb,var(--cc) 7%,var(--bg));border:0;border-radius:14px;padding:14px 18px;line-height:1.9;font-size:15px;margin:16px 0 8px;box-shadow:none}
+article.ch .lh{margin-bottom:4px}
+/* 楽器：テンポを感覚で選ぶ */
+.tempo2{align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.tsel{flex-wrap:nowrap}.tsel button{white-space:nowrap}
+.tfine summary{cursor:pointer;font-size:13px;color:var(--mut)}
+.tfine[open]{flex-basis:100%}
+.iplay.full .fsnav .tsel{flex:none}.iplay.full .fsnav .tsel button{padding:0 10px;min-height:30px;font-size:12px}
+.fsstart{display:none}
+/* スマホ（指で操作する小さな画面）：全画面で操作する前提 */
+@media (pointer:coarse) and (max-width:960px){
+  .fsstart{display:block;margin:14px 0}
+  .fsstart .btn{width:100%;min-height:64px;font-size:18px}
+  .fsstart p{margin:6px 0 0;text-align:center}
+  #dles>h2,#dlist,#dlesson,#dstg,#ples>h2,#plist,#plesson,#pstg{display:none}
+  #dplay:not(.full),#pplay:not(.full){display:none}
+}
+.fsnav[hidden]{display:none!important}

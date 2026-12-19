@@ -110,3 +110,30 @@ function Flow(el,steps){
   el.innerHTML=steps.map(([t,d],i)=>`<li data-i="${i}"><b>${i+1}</b><span><strong>${t}</strong>${d}</span></li>`).join('');
   return{set(i){el.querySelectorAll('li').forEach(li=>li.classList.toggle('now',+li.dataset.i===i))}};
 }
+
+/* 同じ鍵盤の音が、ドの基準しだいで「ミ」にも「ド」にもなることを鳴らして見せる */
+function SameNote(el){
+  el.classList.add('samenote');
+  const LO=60,TG=64,K=[{t:60,n:'ドの基準をCにする'},{t:64,n:'ドの基準をEにする'}];
+  el.innerHTML=`<div class="sn-k">${K.map((k,i)=>`<button class="btn ${i?'alt':''}" data-i="${i}">▶ ${k.n}</button>`).join('')}</div><div class="kb sn-kb"></div><p class="sn-say">ボタンを押すと、①ドの基準の音階 → ②黄色の鍵盤（いつも同じE）の順に鳴ります。</p>`;
+  const kb=el.querySelector('.sn-kb');let cur=-1;
+  function draw(t){
+    const W=[],B=[];
+    for(let m=LO;m<LO+20;m++){const pc=m%12,black=[1,3,6,8,10].includes(pc),rel=t==null?-1:((m-t)%12+12)%12,di=t==null||m<t||m>t+12?-1:STEPS.indexOf(rel);(black?B:W).push({m,di,wi:W.length})}
+    const ww=100/W.length;
+    kb.innerHTML=W.map(k=>`<button class="w ${k.di>=0?'in':''} ${k.m===TG?'tg':''}" data-m="${k.m}" style="left:${k.wi*ww}%;width:${ww}%"><span>${k.di>=0?DEG[k.di]:''}</span><small>${pcName(k.m)}</small></button>`).join('')+
+      B.map(k=>`<button class="b ${k.di>=0?'in':''}" data-m="${k.m}" style="left:${k.wi*ww-ww*.3}%;width:${ww*.6}%"><span>${k.di>=0?DEG[k.di]:''}</span></button>`).join('');
+  }
+  const hit=m=>{const b=kb.querySelector(`[data-m="${m}"]`);if(b){b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')}};
+  const say=h=>el.querySelector('.sn-say').innerHTML=h;
+  el.querySelector('.sn-k').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=K[+b.dataset.i];cur=+b.dataset.i;draw(k.t);
+    const items=STEPS.map((s,i)=>({t:i*.42,m:k.t+s,d:.4,cb:()=>{hit(k.t+s);say(`① 基準の音階：いま鳴ったのは<strong>${DEG[i]}</strong>（鍵盤は${pcName(k.t+s)}）`)}}));
+    items.push({t:STEPS.length*.42+.15,m:k.t,d:.9,cb:()=>{hit(k.t);say('① いちばん下の音に戻りました。ここが「ド」＝この問題の基準です。')}});
+    const d=STEPS.indexOf(((TG-k.t)%12+12)%12),half=TG-k.t;
+    items.push({t:STEPS.length*.42+1.45,m:TG,d:1.4,v:.36,cb:()=>{hit(TG);say(`② 黄色の鍵盤（E・${mf(TG).toFixed(1)}Hz）が鳴りました。この基準では、ドから半音${half}つ上なので<strong>「${DEG[d]}」</strong>です。${cur===0?'次に「ドの基準をEにする」を押して、同じ鍵盤がどう呼ばれるか比べてください。':'さっきと<strong>まったく同じ音</strong>なのに、名前は「ミ」から「ド」に変わりました。名前を決めたのは音そのものではなく、どこをドにしたかです。'}`)}});
+    playSeq(items);
+  });
+  kb.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const m=+b.dataset.m;playSeq([{t:0,m,d:.8,cb:()=>hit(m)}])});
+  draw(null);
+}
+document.querySelectorAll('.samenote-slot').forEach(el=>SameNote(el));

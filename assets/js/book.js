@@ -29,7 +29,7 @@ if(ly){
   const CL=window.CH_LINKS;
   const item=([id,no,t,d],c)=>{const inner=`<span class="ic" style="background:${c}"><svg viewBox="0 0 34 34" aria-hidden="true">${ICON[id]}</svg></span><span><small>${no}</small><b>${t}</b><span>${d}</span></span>`;return CL?`<a href="${CL[id]}" data-ch="${id}">${inner}</a>`:`<button data-id="${id}" data-ch="${id}">${inner}</button>`};
   ly.className='stoc';
-  ly.innerHTML=STG.map(([t,sub,c,list],i)=>`<div class="stg"><h3><i>${i+1}</i>${t}<small>${sub}</small></h3><div class="chc">${list.map(x=>item(x,c)).join('')}</div></div>`).join('')+
+  ly.innerHTML=STG.map(([t,sub,c,list],i)=>`<div class="stg ${i>=2?'advstg':''}"><h3><i>${i+1}</i>${t}<small>${sub}</small>${i>=2?'<em class="adv">発展</em>':''}</h3>${i===2?'<p class="advnote">ここから先は発展です。「はじめの一歩」と第1〜5章ができてから進めば十分です。</p>':''}<div class="chc">${list.map(x=>item(x,c)).join('')}</div></div>`).join('')+
     (ly.dataset.edge!==undefined?`<div class="edge">${CL?`<a href="${CL.ch0}">序章：この本の全体</a><a href="${CL.ch11}">付録：用語集</a>`:'<button data-id="ch0">序章：この本の全体</button><button data-id="ch11">付録：用語集</button>'}</div>`:'');
 }
 const TR=[['全音符',1,'4拍'],['二分音符',2,'2拍'],['四分音符',4,'1拍'],['八分音符',8,'0.5拍'],['十六分音符',16,'0.25拍']];
@@ -174,3 +174,35 @@ G.sort((a,b)=>parseInt(a[2].replace(/\D/g,''))-parseInt(b[2].replace(/\D/g,'')))
 termify('ch',G);
 if($('#gloss'))$('#gloss').innerHTML=G.map(([a,b,c])=>`<div><b>${a}</b>${b}<br><small>${c}</small></div>`).join('');
 }
+
+/* 音が消えても拍は進む：3小節目だけハイハットを消し、数字と光は進め続ける */
+document.querySelectorAll('.ghost').forEach(el=>{
+  const N=16,st={bpm:76,mode:'see',taps:[],on:false,last:-1};
+  el.innerHTML=`<div class="gh-top"><button class="btn gh-go">▶ 再生</button><div class="seg gh-m"><button data-m="see" aria-pressed="true">見て聞く</button><button data-m="tap" aria-pressed="false">無音の間も叩く</button></div>
+  <label class="tempo"><span class="small">テンポ</span><input type="range" min="56" max="110" value="76"><b class="gh-bv">76</b></label></div>
+  <div class="gh-big"><small class="gh-sub">▶ 再生を押してください</small><b class="gh-n">−</b></div>
+  <div class="gh-grid">${Array.from({length:N},(_,i)=>`<div class="gh-c ${i>=8&&i<12?'mute':''} ${i%4===0?'b1':''}" data-i="${i}"><span>${i%4+1}</span><i></i></div>`).join('')}</div>
+  <div class="gh-lab"><span>1小節目：音あり</span><span>2小節目：音あり</span><span class="m">3小節目：音なし</span><span>4小節目：音が戻る</span></div>
+  <button class="gh-pad" hidden>ここを叩く（拍ごとに1回）</button><p class="gh-res small"></p>`;
+  const cells=[...el.querySelectorAll('.gh-c')],big=el.querySelector('.gh-n'),sub=el.querySelector('.gh-sub');
+  const P=Player({bpm:()=>st.bpm,len:()=>N,once:true,
+    events:()=>Array.from({length:N},(_,i)=>({at:i,i})),
+    play(e,t){const silent=e.i>=8&&e.i<12;if(!silent){hat(t,.22);if(e.i%4===0)kick(t,.7)}
+      vis(t,()=>{cells.forEach(c=>c.classList.toggle('now',+c.dataset.i===e.i));big.textContent=e.i%4+1;sub.textContent=`${Math.floor(e.i/4)+1}小節目${silent?'・音なし（数え続ける）':''}`;el.classList.toggle('silent',silent);big.classList.remove('pop');void big.offsetWidth;big.classList.add('pop')})},
+    state(on){st.on=on;el.querySelector('.gh-go').textContent=on?'■ 止める':'▶ 再生';if(on){st.taps=[];cells.forEach(c=>{c.querySelector('i').innerHTML='';c.classList.remove('now')});el.querySelector('.gh-res').textContent=''}
+      else{cells.forEach(c=>c.classList.remove('now'));el.classList.remove('silent');big.textContent='−';sub.textContent='もう一度 ▶ で確かめられます';if(st.mode==='tap')result()}}});
+  function result(){
+    const m=st.taps.filter(x=>x.i>=8&&x.i<12);if(!st.taps.length){el.querySelector('.gh-res').textContent='叩いた記録がありません。「ここを叩く」を、拍ごとに押してください。';return}
+    if(!m.length){el.querySelector('.gh-res').textContent='音のない3小節目に叩いた記録がありません。音が消えても、数字に合わせて叩き続けてみましょう。';return}
+    const avg=Math.round(m.reduce((a,x)=>a+x.dt,0)/m.length*1000),sp=Math.round(Math.max(...m.map(x=>x.dt))*1000-Math.min(...m.map(x=>x.dt))*1000);
+    el.querySelector('.gh-res').innerHTML=`音のない3小節目で${m.length}回叩きました。平均のずれ：<b>${Math.abs(avg)<25?'ほぼぴったり':Math.abs(avg)+'ミリ秒'+(avg<0?'早い':'遅い')}</b>（ばらつき${sp}ミリ秒）。${Math.abs(avg)<40&&sp<120?'音がなくても、拍を予測し続けられています。':avg>=40?'音が消えると少しずつ遅れています。「いち・に・さん・し」と声に出しながら叩くと、遅れにくくなります。':'音が消えると急いでいます。1拍ごとに「待つ」つもりで。'}`;
+  }
+  function tap(){if(!st.on){return}const b=P.beatNow();if(b<0)return;const i=Math.round(b);if(i<0||i>=N)return;const dt=(b-i)*60/st.bpm;st.taps.push({i,dt});
+    const c=cells[i];if(c){const d=document.createElement('b');d.style.left=`calc(50% + ${Math.max(-48,Math.min(48,dt*1000/4))}%)`;d.className=Math.abs(dt)<.05?'ok':Math.abs(dt)<.1?'gd':'ng';c.querySelector('i').appendChild(d)}
+  }
+  el.querySelector('.gh-go').onclick=()=>P.on?P.stop():P.start();
+  el.querySelector('.gh-m').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.m;el.querySelectorAll('.gh-m button').forEach(x=>x.setAttribute('aria-pressed',x===b));el.querySelector('.gh-pad').hidden=st.mode!=='tap'});
+  el.querySelector('.gh-pad').addEventListener('pointerdown',e=>{e.preventDefault();tap()});
+  el.addEventListener('keydown',e=>{if(e.code==='Space'&&st.mode==='tap'){e.preventDefault();tap()}});
+  const r=el.querySelector('input[type=range]');r.oninput=()=>{st.bpm=+r.value;el.querySelector('.gh-bv').textContent=st.bpm};
+});

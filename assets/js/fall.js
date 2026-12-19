@@ -155,3 +155,30 @@ function FullPlay(el,o={}){
   return P;
 }
 
+
+/* 楽器モード共通：全画面の中で、レッスン・段階・テンポ（ゆっくり／ふつう／はやい）を選ぶ
+   cfg: {nav, list, stg, range, base:()=>そのレッスンの標準テンポ or null, label:(btn)=>表示名, tempoBox} */
+const TEMPOS=[['ゆっくり',.8],['ふつう',1],['はやい',1.15]];
+function InstNav(cfg){
+  const nav=$(cfg.nav),list=$(cfg.list),stg=$(cfg.stg),rg=$(cfg.range);
+  let f=+(ls('hk_tf')||1);if(!TEMPOS.some(t=>t[1]===f))f=1;
+  const segHTML=()=>cfg.base()==null?'':`<div class="seg tsel">${TEMPOS.map(([n,v])=>`<button data-f="${v}" aria-pressed="${v===f}">${n}</button>`).join('')}</div>`;
+  function apply(){const b=cfg.base();if(b==null||!rg)return;rg.value=Math.round(b*f);rg.dispatchEvent(new Event('input'))}
+  function draw(){
+    const ls_=[...list.querySelectorAll('button')].map(b=>`<button data-i="${b.dataset.i}" aria-pressed="${b.getAttribute('aria-pressed')}">${cfg.label(b)}</button>`).join('');
+    const sg=[...stg.querySelectorAll('button')].map(b=>{const t=b.querySelector('b')?.textContent||'',on=b.getAttribute('aria-pressed')==='true';return `<button data-s="${b.dataset.i}" aria-pressed="${on}" class="${b.className}">${on?t:t.slice(0,1)}</button>`}).join('');
+    nav.hidden=!!list.closest('[hidden]');
+    nav.innerHTML=`<div class="fsl">${ls_}</div><div class="fss">${sg}</div>${segHTML()}`;
+    const cur=nav.querySelector('.fsl [aria-pressed="true"]'),fl=nav.querySelector('.fsl');if(cur)fl.scrollLeft=cur.offsetLeft-fl.clientWidth/2+cur.clientWidth/2;
+    if(cfg.tempoBox)$(cfg.tempoBox).innerHTML=segHTML();
+  }
+  const pickF=b=>{f=+b.dataset.f;ls('hk_tf',f);apply();draw()};
+  nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.f){pickF(b);return}
+    if(b.dataset.i!=null)list.querySelector(`button[data-i="${b.dataset.i}"]`)?.click();else stg.querySelector(`button[data-i="${b.dataset.s}"]`)?.click()});
+  if(cfg.tempoBox)$(cfg.tempoBox).addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b)pickF(b)});
+  list.addEventListener('click',()=>setTimeout(()=>{apply();draw()},0));
+  [list,stg].forEach(x=>new MutationObserver(()=>draw()).observe(x,{childList:true,subtree:true,attributes:true}));
+  if(cfg.mode)$(cfg.mode).addEventListener('click',()=>setTimeout(draw,0));
+  setTimeout(()=>{apply();draw()},0);
+}

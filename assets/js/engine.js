@@ -124,7 +124,7 @@ function Roll(el,cfg){
   const L=()=>V().len??cfg.len, BAR=()=>V().bar??cfg.bar??L();
   el.classList.add('roll');
   el.innerHTML=`<div class="rctl"><button class="btn rplay">▶ 再生</button><span class="rbud"></span><span class="rpos"></span>${cfg.variants.length>1?`<div class="seg rv">${cfg.variants.map((v,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${v.name}</button>`).join('')}</div>`:''}</div>
-  <div class="rctl2">${cfg.tempo?`<label class="tempo"><span class="small">テンポ</span><input type="range" min="${cfg.tempo[0]}" max="${cfg.tempo[1]}" value="${cfg.bpm}"><b class="rbv"></b></label>`:''}${cfg.click!==false?`<label class="chip"><input type="checkbox" class="rck" checked>拍のクリック</label>`:''}<span class="rchips"></span></div>
+  <div class="rctl2">${cfg.tempo?`<label class="tempo"><span class="small">テンポ</span><input type="range" min="${cfg.tempo[0]}" max="${cfg.tempo[1]}" value="${cfg.bpm}"><b class="rbv"></b></label>`:''}</div>
   <p class="rdesc"></p><div class="rscroll"><div class="rbody"></div></div>`;
   const body=el.querySelector('.rbody'),desc=el.querySelector('.rdesc');
   el.querySelector('.rbud').innerHTML=buddy('smile');
@@ -174,7 +174,6 @@ function Roll(el,cfg){
   const r=el.querySelector('input[type=range]');
   if(r){const show=()=>el.querySelector('.rbv').textContent=`${st.bpm}（1拍＝${(60/st.bpm).toFixed(2)}秒）`;r.oninput=()=>{st.bpm=+r.value;show()};show()}
   el.querySelector('.rck')?.addEventListener('change',e=>{st.click=e.target.checked;draw()});
-  if(cfg.toggles){const c=el.querySelector('.rchips');c.innerHTML=V().lanes.map(l=>`<label class="chip"><input type="checkbox" data-l="${l.label}" checked>${l.label}</label>`).join('');c.addEventListener('change',e=>{st.mute[e.target.dataset.l]=!e.target.checked;draw()})}
   draw();
 }
 
@@ -277,7 +276,7 @@ function showResult(el){
 
 /* 読み進めた章の記録（章の最後まで読んだら「読了」） */
 const READ=(()=>{try{return JSON.parse(ls('hk_read')||'{}')}catch(e){return{}}})();
-const CH_ALL={rhythm:['ch0','ch1','ch2','ch3','ch4','ch5','ch6','ch7','ch8','ch9','ch10'],pitch:['p0','p1','p2','p3','p4','p5','p6']};
+const CH_ALL={rhythm:['ch0','ch1','ch2','ch3','ch4','ch5','ch6','ch7','ch8','ch9','ch10'],pitch:['p0','p1','p2','p3','p4','p5','p6'],mix:['m0','m1','m2','m3']};
 function readMarks(){
   $$('[data-ch]').forEach(el=>el.classList.toggle('read',!!READ[el.dataset.ch]));
   $$('[data-prog]').forEach(el=>{const list=CH_ALL[el.dataset.prog],n=list.filter(k=>READ[k]).length;let b=el.querySelector('.pg');if(!b){b=document.createElement('small');b.className='pg';el.appendChild(b)}b.textContent=`${n}/${list.length}`;b.classList.toggle('done',n===list.length)});
@@ -318,3 +317,18 @@ function termify(prefix,G){
       if(frag){frag.appendChild(document.createTextNode(txt.slice(last)));node.replaceWith(frag)}});
   });
 }
+
+/* カウントの大きな表示：表示欄が画面の外にあるときだけ、画面の上のほうに重ねて出す */
+const CDO=(()=>{const d=document.createElement('div');d.className='cdov';d.setAttribute('aria-hidden','true');(document.body||document.documentElement).appendChild(d);return d})();
+let cdT=0;
+function cdo(sub,big,ms=700,anchor){
+  if(anchor){const r=anchor.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&r.height>0)return}
+  CDO.innerHTML=`<small>${sub}</small><b>${big}</b>`;CDO.classList.add('on');clearTimeout(cdT);cdT=setTimeout(()=>CDO.classList.remove('on'),ms);
+}
+['dphase','pphase','mphase'].forEach(id=>{const el=document.getElementById(id);if(!el)return;let was='';
+  new MutationObserver(()=>{const sm=el.querySelector('small'),sub=sm?sm.textContent:'',big=el.textContent.slice(sub.length).trim();
+    const counting=sub==='カウント'||(id==='mphase'&&/^\d+$/.test(big));
+    if(counting)cdo(sub,big,700,el);else if(was&&/あなたの番/.test(sub))cdo('','あなたの番！',900,el);
+    was=counting?sub:'';
+  }).observe(el,{childList:true,subtree:true,characterData:true});
+});

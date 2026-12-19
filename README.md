@@ -10,6 +10,7 @@
 - `book/` … リズム編の教本（`index.html` が目次。序章〜第10章と用語集を1章1ページで）
 - `games/` … リズム編のゲーム（`index.html` が一覧。ノリ道場・拍子あて・リズムまねっこ・小節工場）
 - `pitch/` … 音程編（`index.html` が目次、`book/` が教本、`games/` がゲーム）
+- `mix/` … 総合編（リズムと音程を合わせる。`index.html` が目次、`book/` が教本、`games/` がゲーム）
 - `play/` … 楽器モード（ピアノ・ドラム）
 - `assets/css/style.css` … 全ページ共通の見た目
 - `assets/js/engine.js` … 音を鳴らす仕組みと共通部品

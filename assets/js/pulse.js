@@ -76,7 +76,7 @@ const pP=Player({
     const kk=loop-1,s=loop>0&&silentAt(kk);
     if(e.k==='beat'){
       if(loop===0||(P.mode==='free'&&P.L.guide))click(t,e.first?1:.45);
-      vis(t,()=>{if(!pP.on)return;nod.classList.toggle('ghost',s);nod.textContent=e.n;if(!s)bounce(nod,e.first?'big':'hit')});
+      vis(t,()=>{if(!pP.on)return;nod.classList.toggle('ghost',s);nod.textContent=e.n;if(!s)bounce(nod,e.first?'big':'hit');if(loop===0)cdo('カウント',e.n,700,nod);else if(loop===1&&e.first)cdo('','叩こう！',800,nod)});
       return;
     }
     if(e.k==='tg'){if(loop>0){P.tg.push({t,s,used:false});if(P.tg.length>60)P.tg.shift()}return}

@@ -210,7 +210,7 @@ function songFinish(r){
   if(r.extra.length>=3)tips.push(`楽譜にない所で${r.extra.length}回叩きました。叩かない場所では、次に叩く場所を数えて待ちます。`);
   if(!bad.length&&st>=2)tips.push('どの小節も大きく崩れずに叩けています！');
   if(st===3)tips.push(D.sec<5?'この場面は完璧！ 次の場面か、テンポを上げて挑戦しよう。':D.bpm<SG.real?`1曲通して叩けました！ 次はテンポを${SG.real}（曲のテンポ）に上げて挑戦しよう。`:'曲のテンポで1曲通して叩けました！ おめでとう！');
-  $('#dtips').innerHTML=tips.map(t=>`<li>${t}</li>`).join('');
+  if($('#dtips'))$('#dtips').innerHTML=tips.map(t=>`<li>${t}</li>`).join('');
   const okN=r.exp.filter(x=>x.st==='ok').length;
   $('#dres .verdict').textContent=`${SG.sec[D.sec].n}・${SSTG[r.si].n}：${st===3?'パーフェクト！ ★★★':st===2?'グッド！ ★★☆':st===1?'クリア ★☆☆':'もう一回 ☆☆☆'}（${N}回中 ぴったり${okN}）`;
   $('#dres .fnext').hidden=!(st>=1);$('#dres .fnext').textContent=r.si<2?'次の段階へ ▶':D.sec<5?'次の場面へ ▶':'もう一度通す ▶';
@@ -227,7 +227,7 @@ function lessonUI(){
 }
 function listUI(){
   $('#dlist').innerHTML=L.map((l,i)=>{const s=[0,1,2,3].map(j=>stars(i,j));const done=s[3]>=1;
-    return `<button data-i="${i}" aria-pressed="${i===D.li}"><b>${i+1}. ${l.t}</b><span class="mg">${l.m}拍子・${l.ch}</span><small>${s.map(x=>x?'●':'○').join('')}${done?' 完了':''}</small></button>`}).join('')+`<button data-i="song" class="songbtn" aria-pressed="${D.li==='song'}"><b>12. 1曲叩こう！「${SONGS.first.t}」</b><span class="mg">ポップロック・32小節・ここまでの総まとめ</span><small>${SG.sec.map((_,i)=>sstars(i,1)?'●':'○').join('')}${sstars(5,1)?' 完了':''}</small></button>`;
+    return `<button data-i="${i}" aria-pressed="${i===D.li}"><b>${i+1}. ${l.t}${i>=7?'<em class="adv">発展</em>':''}</b><span class="mg">${l.m}拍子・${l.ch}</span><small>${s.map(x=>x?'●':'○').join('')}${done?' 完了':''}</small></button>`}).join('')+`<button data-i="song" class="songbtn" aria-pressed="${D.li==='song'}"><b>12. 1曲叩こう！「${SONGS.first.t}」<em class="adv">発展</em></b><span class="mg">ポップロック・32小節・ここまでの総まとめ</span><small>${SG.sec.map((_,i)=>sstars(i,1)?'●':'○').join('')}${sstars(5,1)?' 完了':''}</small></button>`;
 }
 function stgUI(){
   $('#dstg').innerHTML=STG.map((s,i)=>{const ok=unlocked(D.li,i),st=stars(D.li,i);
@@ -321,6 +321,22 @@ function stop(){if(!R)return;R.on=false;clearInterval(R.timer);cancelAnimationFr
 function endDemo(){stop();say('今のがお手本。楽譜のどの丸で、どのドラムが鳴ったか分かった？ ▶ スタートで、あなたの番！','happy')}
 
 /* 結果：音楽の言葉で返す */
+
+/* 叩いたタイミングの流れ（ずれをミリ秒で時間順に並べる） */
+function flowGraph(r){
+  const xs=r.exp.filter(x=>x.dt!=null&&x.st!=='miss');if(xs.length<4)return '';
+  const b0=Math.min(...r.exp.map(x=>x.b)),b1=Math.max(...r.exp.map(x=>x.b)),W=660,H=150,M=36,lim=.15;
+  const X=b=>M+30+(b-b0)/Math.max(1e-6,b1-b0)*(W-M*2-30),Y=dt=>H/2-Math.max(-lim,Math.min(lim,dt))/lim*(H/2-14);
+  const parts=[...new Set(xs.map(x=>x.k))],col=['var(--red)','#3d6fa6','#c98316','#0c8578'];
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="fgsvg"><rect x="${M+30}" y="${Y(.035)}" width="${W-M*2-30}" height="${Y(-.035)-Y(.035)}" fill="currentColor" opacity=".07"/>`;
+  s+=`<line x1="${M+30}" x2="${W-M}" y1="${H/2}" y2="${H/2}" stroke="currentColor" opacity=".5"/><text x="${M+24}" y="${H/2+4}" text-anchor="end" font-size="11" fill="currentColor">ぴったり</text><text x="${M+24}" y="18" text-anchor="end" font-size="11" fill="currentColor">遅い↑</text><text x="${M+24}" y="${H-8}" text-anchor="end" font-size="11" fill="currentColor">早い↓</text>`;
+  const bl=r.l.bl;for(let b=Math.ceil(b0/bl)*bl;b<=b1;b+=bl)s+=`<line x1="${X(b)}" x2="${X(b)}" y1="6" y2="${H-6}" stroke="currentColor" opacity=".18"/>`;
+  parts.forEach((k,pi)=>{const ps=xs.filter(x=>x.k===k).sort((a,b)=>a.b-b.b);
+    s+=`<polyline points="${ps.map(x=>X(x.b)+','+Y(x.dt)).join(' ')}" fill="none" stroke="${col[pi%4]}" stroke-width="1.5" opacity=".55"/>`+ps.map(x=>`<circle cx="${X(x.b)}" cy="${Y(x.dt)}" r="3.2" fill="${col[pi%4]}"/>`).join('')});
+  s+='</svg>';
+  const leg=parts.map((k,pi)=>`<span><i style="background:${col[pi%4]}"></i>${SNDNAME[D.snd[k]]}</span>`).join('');
+  return `<h4>叩いたタイミングの流れ</h4><p class="small">点＝1回の打撃。上は遅れ、下は早すぎ。灰色の帯の中ならほぼぴったり。</p>${s}<div class="fgleg">${leg}</div>`;
+}
 function finish(){
   const r=R;stop();if(r.song){songFinish(r);return}const l=r.l;
   const N=r.exp.length,ok=r.exp.filter(x=>x.st==='ok').length,gd=r.exp.filter(x=>x.st==='good').length;
@@ -338,6 +354,7 @@ function finish(){
     return `<span class="c">${ex?`<em>よぶん${ex}</em>`:''}</span>`}).join('')}</div>`});
   g+='</div><p class="small" style="margin:4px 0 0">◎ほぼぴったり　○少しずれ　△半分くらい合った　×合わなかった　「早」「遅」は平均で35ミリ秒以上ずれた所</p>';
   $('#dana').innerHTML=g;
+  $('#dflowg').innerHTML=flowGraph(r);
   /* 言葉のまとめ */
   const tips=[],cs=Object.values(cellStat);
   const rate=c=>(c.ok+c.gd*.6)/c.n,avg=c=>c.dts.length?c.dts.reduce((a,b)=>a+b,0)/c.dts.length*1000:0;
@@ -348,18 +365,25 @@ function finish(){
     if(rate(w)<.75||Math.abs(a)>=35){
       const adv=l.m==='6/8'?'八分音符を「いち・に・さん・し・ご・ろく」と1つずつ数えると、場所がはっきりします（第7章）。':l.tri?'1拍を「タ・タ・タ」の3つに等しく分けて、その何番目かを数えます（第7章）。':'裏拍は、拍と拍のちょうど真ん中です。「いち・と・に・と」と声に出して、「と」で叩きましょう（第5章）。';
       tips.push(`${SNDNAME[D.snd[w.k]]}の${posName(l,w.pos)}${Math.abs(a)>=35?`が平均${Math.round(Math.abs(a))}ミリ秒${a<0?'早い':'遅い'}です`:'が合いにくいようです'}。${adv}`)}}
+  {const on=r.exp.filter(x=>x.dt!=null&&x.st!=='miss'&&Math.abs(x.pos-Math.round(x.pos))<1e-6),of=r.exp.filter(x=>x.dt!=null&&x.st!=='miss'&&Math.abs(x.pos-Math.round(x.pos))>1e-6);
+    const m=a=>a.reduce((p,x)=>p+x.dt,0)/a.length*1000;
+    if(on.length>=3&&of.length>=3&&m(of)-m(on)>=30)tips.push(`裏拍（「と」）が表拍より平均${Math.round(m(of)-m(on))}ミリ秒遅れています。1回叩くごとに手が止まり、止まった分だけ次が遅れている形です。叩かない間も手を上下に動かし続け、その動きのいちばん下で叩くと、間隔がそろいます。テンポを60〜70に下げ、「いち・と・に・と」と声に出しながら試しましょう。`)}
   const late=cs.filter(c=>c.dts.length&&avg(c)>=35).length,early=cs.filter(c=>c.dts.length&&avg(c)<=-35).length;
   if(early>=2&&early>late)tips.push('全体に少し早め（急ぎがち）です。次の拍を「待つ」つもりで叩くと落ち着きます。');
   if(late>=2&&late>early)tips.push('全体に少し遅めです。1つ前の拍のうちに、次に叩くドラムを準備しておきましょう。');
   const exs=Object.entries(exStat).sort((a,b)=>b[1]-a[1]);
   if(exs.length){const[key,n]=exs[0],[k,i]=key.split('|');tips.push(`叩かない所（${SNDNAME[D.snd[k]]}の${posName(l,i*l.step)}）で${n}回叩きました。楽譜で、その場所が空いていることを確かめましょう。`)}
   if(st===3)tips.push(r.si<3?'次の段階では目印が減ります。今の感覚を、目ではなく数えることで再現してみましょう。':'このレッスンは完了です！ 次のレッスンに進みましょう。');
-  $('#dtips').innerHTML=tips.map(t=>`<li>${t}</li>`).join('');
+  if($('#dtips'))$('#dtips').innerHTML=tips.map(t=>`<li>${t}</li>`).join('');
   $('#dres .verdict').textContent=`${STG[r.si].n}：${st===3?'パーフェクト！ ★★★':st===2?'グッド！ ★★☆':st===1?'クリア ★☆☆':'もう一回 ☆☆☆'}（${N}回中 ぴったり${ok}・少しずれ${gd}）`;
   $('#dres .fnext').hidden=!(st>=1&&(r.si<3||D.li<L.length-1));$('#dres .fnext').textContent=r.si<3?'次の段階へ ▶':'次のレッスンへ ▶';
   showResult($('#dres'));listUI();stgUI();scoreUI(false);
   say(st>=2?'いいね！ 下の表で、拍のどこが合っていたか見てみよう。':st===1?'できたね！ 表で「△」や「早」の所を確かめよう。':'大丈夫。テンポを下げて、表で「×」の場所を意識してもう一回！',st>=2?'happy':st===1?'smile':'oops');
 }
+
+/* 全画面のまま、レッスン・段階・テンポを選ぶ */
+InstNav({mode:'#dmode',nav:'#dfsnav',list:'#dlist',stg:'#dstg',range:'#dbpmL',tempoBox:'#dtsel',base:()=>D.li==='song'?null:L[D.li].bpm,
+  label:b=>(b.dataset.i==='song'?'1曲叩こう':(+b.dataset.i+1)+'. '+L[+b.dataset.i].t)+(b.querySelector('.adv')?'<em class="adv">発展</em>':'')+`<small>${(b.querySelector('small')?.textContent||'').replace(' 完了','✓')}</small>`});
 const FS=FullPlay($('#dplay'),{close:()=>{stop();if(BP&&BP.on)BP.stop()}});
 $('#dres .fagain').onclick=()=>{$('#dres').hidden=true;start(false)};
 $('#dres .fnext').onclick=()=>{if(D.song){$('#dres').hidden=true;if(D.si<2)D.si++;else if(D.sec<5){D.sec++;D.si=0}songSel();return}if(D.si<3){D.si++;stgUI();scoreUI(D.si===2)}else{D.li++;D.si=0;listUI();lessonUI()}$('#dres').hidden=true;stgUI()};
@@ -424,3 +448,5 @@ D.sec=0;D.li=Math.max(0,L.findIndex((_,i)=>stars(i,3)<1));if(D.li<0)D.li=0;
 for(let j=1;j<4;j++)if(unlocked(D.li,j)&&stars(D.li,j)===0){D.si=j;break}
 listUI();lessonUI();
 })();
+
+$('#dfsgo').onclick=()=>{if(!$('#dplay').classList.contains('full'))$('#dfull').click()};
