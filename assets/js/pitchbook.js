@@ -54,5 +54,6 @@ const G=[
  ['音程','2つの音の高さの距離。半音の数で決まる。','第6章'],
  ['度','音程の数え方。両端の音を含めて何個目か。','第6章']
 ];
+termify('p',G.map(([a,b,c])=>[a,b,'音程編 '+c]));
 if($('#pgloss'))$('#pgloss').innerHTML=G.map(([a,b,c])=>`<div><b>${a}</b>${b}<br><small>${c}</small></div>`).join('');
 }

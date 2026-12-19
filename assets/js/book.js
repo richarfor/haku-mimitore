@@ -27,7 +27,7 @@ const STG=[
 const ly=$('#layers');
 if(ly){
   const CL=window.CH_LINKS;
-  const item=([id,no,t,d],c)=>{const inner=`<span class="ic" style="background:${c}"><svg viewBox="0 0 34 34" aria-hidden="true">${ICON[id]}</svg></span><span><small>${no}</small><b>${t}</b><span>${d}</span></span>`;return CL?`<a href="${CL[id]}">${inner}</a>`:`<button data-id="${id}">${inner}</button>`};
+  const item=([id,no,t,d],c)=>{const inner=`<span class="ic" style="background:${c}"><svg viewBox="0 0 34 34" aria-hidden="true">${ICON[id]}</svg></span><span><small>${no}</small><b>${t}</b><span>${d}</span></span>`;return CL?`<a href="${CL[id]}" data-ch="${id}">${inner}</a>`:`<button data-id="${id}" data-ch="${id}">${inner}</button>`};
   ly.className='stoc';
   ly.innerHTML=STG.map(([t,sub,c,list],i)=>`<div class="stg"><h3><i>${i+1}</i>${t}<small>${sub}</small></h3><div class="chc">${list.map(x=>item(x,c)).join('')}</div></div>`).join('')+
     (ly.dataset.edge!==undefined?`<div class="edge">${CL?`<a href="${CL.ch0}">序章：この本の全体</a><a href="${CL.ch11}">付録：用語集</a>`:'<button data-id="ch0">序章：この本の全体</button><button data-id="ch11">付録：用語集</button>'}</div>`:'');
@@ -171,5 +171,6 @@ const G=[
  ['パート','曲の中で、それぞれの楽器が担当する部分。','第10章']
 ];
 G.sort((a,b)=>parseInt(a[2].replace(/\D/g,''))-parseInt(b[2].replace(/\D/g,'')));
+termify('ch',G);
 if($('#gloss'))$('#gloss').innerHTML=G.map(([a,b,c])=>`<div><b>${a}</b>${b}<br><small>${c}</small></div>`).join('');
 }

@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
-<header class="site"><div class="wrap hd"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 20H60M4 29H60M4 38H60M4 47H60M4 56H60" stroke="currentColor" stroke-width="1.6" opacity=".45"/><ellipse cx="26" cy="47" rx="9" ry="6.5" transform="rotate(-20 26 47)" fill="currentColor"/><path d="M34.4 46V8c3 8 13 9 11 19" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>拍が分かる耳トレ</a><div class="right"><nav class="main" aria-label="コース"><a href="../index.html">ホーム</a><a href="../book/index.html">リズム編</a><a href="../pitch/index.html">音程編</a><a href="../play/index.html" aria-current="page">楽器</a></nav><button class="theme" type="button" aria-label="明るい表示と暗い表示を切り替える"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></div></div></header><nav class="sub" aria-label="楽器モード"><div class="wrap"><span class="lab">楽器</span><a href="../play/index.html">楽器トップ</a><a href="../play/piano.html" aria-current="page">ピアノ</a><a href="../play/drums.html">ドラム</a></div></nav>
+<body data-course="play">
+<header class="site"><div class="wrap hd"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 20H60M4 29H60M4 38H60M4 47H60M4 56H60" stroke="currentColor" stroke-width="1.6" opacity=".45"/><ellipse cx="26" cy="47" rx="9" ry="6.5" transform="rotate(-20 26 47)" fill="currentColor"/><path d="M34.4 46V8c3 8 13 9 11 19" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>拍が分かる耳トレ</a><div class="right"><nav class="main" aria-label="コース"><a href="../index.html">ホーム</a><a href="../book/index.html">リズム編</a><a href="../pitch/index.html">音程編</a><a href="../play/index.html" aria-current="page">楽器</a></nav><button class="cheatbtn" type="button" aria-label="要点の早見表を開く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>早見表</span></button><button class="theme" type="button" aria-label="明るい表示と暗い表示を切り替える"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></div></div></header><nav class="sub" aria-label="楽器モード"><div class="wrap"><span class="lab">楽器</span><a href="../play/index.html">楽器トップ</a><a href="../play/piano.html" aria-current="page">ピアノ</a><a href="../play/drums.html">ドラム</a></div></nav>
 <main>
 <section class="tab wrap" id="piano">
   <div class="pagehead"><div class="phb" data-buddy="smile" data-say="押す瞬間と、離す瞬間。音符の長さは指で覚えよう！"></div><p class="crumb"><a href="../index.html">ホーム</a> ／ <a href="index.html">楽器モード</a> ／ ピアノ</p><p class="kicker">楽器モード</p><h1>ピアノ</h1>
@@ -56,6 +56,37 @@
 </section>
 
 </main>
+<div class="cheatdlg" hidden role="dialog" aria-label="要点の早見表"><div class="cd-in"><div class="cd-head"><b>要点の早見表</b><div class="seg cd-tab"><button data-c="rhythm" aria-pressed="true">リズム編</button><button data-c="pitch" aria-pressed="false">音程編</button></div><button class="cd-x" type="button" aria-label="閉じる">✕</button></div>
+<div class="cheat" data-c="rhythm">
+  <p class="cheatlead">リズム編で覚えることは、この9つです。本文はこれを1つずつ詳しく説明しています。迷ったら、ここに戻ってください。</p>
+  <div class="ckgrid">
+    <div class="ck"><b>1. 拍（はく）</b>同じ間隔で繰り返す、時間の目盛り。音そのものではない。足踏みの1回が1拍。<small>第2章</small></div>
+    <div class="ck"><b>2. テンポ（BPM）</b>1分間に拍がいくつ入るか。<span class="f">1拍の秒数 ＝ 60 ÷ BPM</span>（BPM120なら0.5秒）。<small>第2章</small></div>
+    <div class="ck"><b>3. 小節と拍子</b>強い拍から、次の強い拍の手前までが1小節。1小節に入る拍の数が拍子（4拍子・3拍子…）。<small>第3章</small></div>
+    <div class="ck"><b>4. 拍子記号の読み方</b><span class="frac"><i>3</i><i>4</i></span>下の数字＝1拍と数える音符（4→四分音符、8→八分音符）。上の数字＝1小節の拍の数。<small>第5章</small></div>
+    <div class="ck wide"><b>5. 音符の長さ（四分音符＝1拍のとき）</b>
+      <table class="cktab"><tr><th>全音符</th><th>付点二分</th><th>二分</th><th>付点四分</th><th>四分</th><th>八分</th><th>十六分</th></tr><tr><td>4拍</td><td>3拍</td><td>2拍</td><td>1.5拍</td><td>1拍</td><td>0.5拍</td><td>0.25拍</td></tr></table>
+      休符も同じ長さ（その間は音を止める）。付点＝その音符の1.5倍。<small>第4章</small></div>
+    <div class="ck"><b>6. 1小節の合計</b>小節の中の音符と休符を全部足すと、必ず拍子の長さになる（3/4なら3拍）。音の数は自由。<small>第5章</small></div>
+    <div class="ck"><b>7. 表拍と裏拍</b>「いち・と・に・と」の数字が表拍（拍の頭）、「と」が裏拍（拍と拍のちょうど真ん中）。<small>第5章</small></div>
+    <div class="ck"><b>8. タイとシンコペーション</b>タイ＝同じ高さの2つの音符をつなぎ、1回だけ鳴らす。シンコペーション＝強い拍の半拍前から鳴って、強い拍をまたぐ音。<small>第6章</small></div>
+    <div class="ck"><b>9. 三連符と6/8拍子</b>三連符＝1拍を3つに等しく分ける。6/8＝八分音符3つの大きな拍が2つ（3/4は四分音符3つ）。<small>第7章</small></div>
+  </div>
+</div>
+
+<div class="cheat" data-c="pitch">
+  <p class="cheatlead">音程編で覚えることは、この6つです。本文はこれを1つずつ詳しく説明しています。</p>
+  <div class="ckgrid">
+    <div class="ck"><b>1. オクターブ</b>震える回数（周波数）が2倍になると、同じ名前の音（1オクターブ上）になる。<small>第1章</small></div>
+    <div class="ck"><b>2. 半音と全音</b>鍵盤のすぐとなり（白黒問わず）＝半音。1オクターブは半音12個。半音2つ＝全音。ミ‐ファ、シ‐ドは白鍵どうしで半音。<small>第2章</small></div>
+    <div class="ck"><b>3. 長音階（ドレミファソラシ）</b>ドから「全・全・半・全・全・全・半」の間隔で並んだ7つの音。<small>第3章</small></div>
+    <div class="ck"><b>4. 主音・調・移動ド</b>曲の中心の音が主音、主音の高さが調。移動ド＝どの調でも主音を「ド」と呼ぶ読み方。<small>第4章</small></div>
+    <div class="ck"><b>5. 落ち着く音と、戻りたい音</b>ド・ミ・ソ＝止まっても落ち着く。シ→ド、ファ→ミ（半音）は強く戻りたい。レ→ド、ラ→ソ。<small>第5章</small></div>
+    <div class="ck wide"><b>6. 音程（2つの音の離れ方）</b>
+      <table class="cktab"><tr><th>長2度</th><th>短3度</th><th>長3度</th><th>完全4度</th><th>完全5度</th><th>長6度</th><th>完全8度</th></tr><tr><td>半音2</td><td>3</td><td>4</td><td>5</td><td>7</td><td>9</td><td>12</td></tr><tr><td>ド→レ</td><td>ラ→ド</td><td>ド→ミ</td><td>ド→ファ</td><td>ド→ソ</td><td>ド→ラ</td><td>ド→ド</td></tr></table><small>第6章</small></div>
+  </div>
+</div>
+</div></div>
 <footer><div class="wrap">拍が分かる耳トレ｜音は端末のスピーカーから鳴ります。iPhoneはマナーモード中、ブラウザの音が鳴らないことがあります。</div></footer>
 <nav class="tabbar" aria-label="メニュー"><a href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>ホーム</a><a href="../book/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>リズム教本</a><a href="../games/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>リズムゲーム</a><a href="../pitch/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>音程教本</a><a href="../pitch/games/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8m4 12V4m4 16V10m4 10V6m4 14V12"/></svg>音程ゲーム</a><a href="../play/index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v8M12 5v8M16 5v8"/></svg>楽器</a></nav>
 <script src="../assets/js/engine.js"></script><script src="../assets/js/songs.js"></script><script src="../assets/js/fall.js"></script><script src="../assets/js/piano.js"></script>

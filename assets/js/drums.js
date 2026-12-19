@@ -32,8 +32,8 @@ const L=[
  {t:'拍をまたぐ（シンコペーション）',m:'4/4',bpm:84,song:'rock',ch:'第6章',p:{bd:[0,1.5,2],sn:[1,3]},
   what:'バスドラムを、1拍目・2拍目の裏・3拍目に叩きます。2拍目の裏の音が、3拍目の手前から入ってくる形です。',
   feel:'2拍目のスネアの直後、「に・と」の「と」でバスドラム。前のめりに聞こえたら合っています。'},
- {t:'1拍目を空ける（ワンドロップ）',m:'4/4',bpm:76,song:'reggae',ch:'第6章',snd:{sn:'rim'},p:{hh:E8(8),bd:[2],sn:[2]},
-  what:'ハイハットは八分音符。バスドラムとリム（スネアの縁）は、3拍目にだけ同時に叩きます。1拍目には太鼓がありません。',
+ {t:'1拍目を空ける（ワンドロップ）',m:'4/4',bpm:76,song:'reggae',ch:'第6章',snd:{sn:'rim'},auto:['hh'],p:{hh:E8(8),bd:[2],sn:[2]},
+  what:'ハイハット（八分音符）はおとまるが叩きます。あなたは、バスドラムとリム（スネアの縁）を3拍目にだけ両手で同時に叩きます。1拍目には太鼓がありません。',
   feel:'1拍目に何も叩かないので、心の中で「いち」を数え続けることが大切です。'},
  {t:'6/8拍子',m:'6/8',bpm:80,song:'boat',ch:'第7章',snd:{sn:'rim'},p:{hh:[0,.5,1,1.5,2,2.5],bd:[0],sn:[1.5]},
   what:'ハイハットは八分音符6つ。バスドラムは1つ目、リムは4つ目。八分音符3つずつの大きな拍が2つです。',
@@ -42,7 +42,7 @@ const L=[
   what:'1拍を3つに等しく分け、ハイハットはその1つ目と3つ目。「タッタ・タッタ」と跳ねます。',
   feel:'1拍を「タ・タ・タ」の3つに分けて、真ん中だけ休むと「タッタ」になります。'}
 ];
-L.forEach(l=>{l.bl=SMET[l.m].bl;l.step=l.tri?1/3:.5;l.snd={hh:'hat',sn:'snare',bd:'kick',...(l.snd||{})};l.parts=['hh','sn','bd'].filter(k=>l.p[k])});
+L.forEach(l=>{l.bl=SMET[l.m].bl;l.step=l.tri?1/3:.5;l.snd={hh:'hat',sn:'snare',bd:'kick',...(l.snd||{})};l.all=['hh','sn','bd'].filter(k=>l.p[k]);l.auto=l.auto||[];l.parts=l.all.filter(k=>!l.auto.includes(k));l.snRight=!!(l.p.sn&&l.p.bd&&l.p.sn.some(x=>l.p.bd.includes(x)))});
 const STG=[
  {n:'見て叩く',ex:'楽譜の上を山吹色の線が進み、叩く場所のドラムが光ります。「いま何拍目か」も大きく表示されます。まずは、どの音を何拍目に叩くかを目で確かめます。'},
  {n:'数えて叩く',ex:'楽譜は見えますが、線も光も「いま何拍目か」の表示もありません。カウントの後は、クリックを聞きながら自分で「いち・と・に・と」と数えて叩きます。'},
@@ -75,11 +75,20 @@ function kitSVG(){
   const drum=(id,cx,cy,r,cls,extra='')=>`<g class="${off(id)}"><g class="dp drum ${cls}" data-k="${id}"><circle class="hz" cx="${cx}" cy="${cy}" r="${r+10}"/><circle class="shell" cx="${cx}" cy="${cy}" r="${r}"/><circle class="rim" cx="${cx}" cy="${cy}" r="${r*.86}"/><circle class="head" cx="${cx}" cy="${cy}" r="${r*.8}"/><circle class="dot" cx="${cx}" cy="${cy}" r="${r*.2}"/>${lugs(cx,cy,r*.93,cls==='kick'?10:8)}${extra}<circle class="hl" cx="${cx}" cy="${cy}" r="${r+5}"/>${lab(cx,cy+r*.42,id,(free||D.use.length>3)?0:1)}</g></g>`;
   const cym=(id,cx,cy,r,cls='')=>`<g class="${off(id)}"><g class="dp cym ${cls}" data-k="${id}"><circle class="hz" cx="${cx}" cy="${cy}" r="${r+10}"/><circle class="cymb" cx="${cx}" cy="${cy}" r="${r}"/>${[.82,.64,.46].map(k=>`<circle class="cymg" cx="${cx}" cy="${cy}" r="${r*k}"/>`).join('')}<circle class="bell" cx="${cx}" cy="${cy}" r="${r*.24}"/><circle class="nut" cx="${cx}" cy="${cy}" r="${r*.06}"/>${cls==='hh'?`<path class="hhedge" d="M${cx-r*.96} ${cy+r*.12} A${r} ${r} 0 0 0 ${cx+r*.96} ${cy+r*.12}"/>`:''}<circle class="hl" cx="${cx}" cy="${cy}" r="${r+5}"/>${lab(cx,cy+r*.5,id,(free||D.use.length>3)?0:1)}</g></g>`;
   const logo=(cx,cy,k)=>`<g class="logo" transform="translate(${cx} ${cy}) scale(${k}) translate(-400 -262)"><ellipse cx="392" cy="276" rx="22" ry="16" transform="rotate(-18 392 276)"/><path d="M410 270 V220 Q428 226 424 242" fill="none"/><circle class="eye" cx="386" cy="276" r="2.6"/><circle class="eye" cx="398" cy="272" r="2.6"/></g>`;
-  if(!free&&D.use.length<=3){const u=D.use,X=u.length===1?[500]:u.length===2?[300,700]:[180,490,805],R=u.length===3?[150,138,155]:[165,165,165];
-    return `<svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="ドラムセット">${u.map((id,i)=>{const x=X[i],r=Math.min(R[i],u.length===3?999:175);
-      return id==='hh'?cym('hh',x,205,r,'hh'):id==='sn'?drum('sn',x,210,r*.95,'snare'):drum('bd',x,205,r,'kick',logo(x,170,r/135))}).join('')}</svg>`}
-  if(!free)return `<svg viewBox="0 0 1400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="ドラムセット（6つ）">
-  ${cym('hh',130,160,118,'hh')}${drum('sn',378,180,108,'snare')}${drum('bd',642,180,108,'kick',logo(642,150,.82))}${drum('t1',862,120,90,'tom')}${drum('t2',1062,120,90,'tom')}${cym('cr',1272,150,118)}</svg>`;
+  if(!free){
+    /* 両手の人差し指で叩きやすい配置：左手＝バスドラム・スネア、真ん中＝タム、右手＝ハイハット・シンバル。
+       1本の指で同時に2つ叩かずに済むように、バスドラムと同時に鳴るスネアは右側へ */
+    const pcs=D.draw||D.use,snR=!!D.snRight;
+    const zones=[['bd',...(snR?[]:['sn'])],['t1','t2'],['hh','cr',...(snR?['sn']:[])]].map(z=>z.filter(k=>pcs.includes(k))).filter(z=>z.length);
+    const cw=230,gap=46,H=300;let x=10,cells='',caps='';
+    zones.forEach((z,zi)=>{const x0=x;z.forEach(k=>{const cx=x+cw/2,r=Math.min(cw/2-8,118);
+      let piece=k==='hh'?cym('hh',cx,140,r,'hh'):k==='cr'?cym('cr',cx,140,r):k==='bd'?drum('bd',cx,140,r*.95,'kick',logo(cx,112,r/130)):k==='sn'?drum('sn',cx,140,r*.92,'snare'):drum(k,cx,140,r*.85,'tom');
+      piece=piece.replace(`data-k="${k}">`,`data-k="${k}"><rect class="hz" x="${x}" y="0" width="${cw}" height="${H}"/>`);cells+=piece;x+=cw});
+      const side=zones.length===1?'':zi===0?'← 左手（人差し指）':zi===zones.length-1?'右手（人差し指） →':'どちらの手でも';
+      if(side)caps+=`<text class="hand" x="${(x0+x)/2}" y="${H-10}" text-anchor="middle">${side}</text>`;x+=gap});
+    const W=x-gap+10;
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="ドラム（両手で叩く配置）">${cells}${caps}</svg>`;
+  }
   return `<svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="ドラムセット">
   ${cym('cr',285,92,86)}${cym('rd',860,120,112)}
   ${drum('t1',435,140,76,'tom')}${drum('t2',598,140,76,'tom')}
@@ -93,13 +102,11 @@ function kitUI(){$('#dkit').innerHTML=kitSVG()}
 
 /* 楽譜（1小節。行がパーツ、列が拍の目盛り） */
 function scoreUI(hide){
-  const l=L[D.li],cols=Math.round(l.bl/l.step);
-  let h=`<div class="sc" style="--n:${cols}"><div class="scl"></div><div class="scg sch">${Array.from({length:cols},(_,i)=>{const c=cnt(l,i*l.step);return `<span class="${/^\d/.test(c)?'bt':''}">${c}</span>`}).join('')}</div>`;
-  ['hh','sn','bd'].forEach(k=>{if(!l.p[k])return;
-    h+=`<div class="scl">${SNDNAME[D.snd[k]]}</div><div class="scg" data-r="${k}">${Array.from({length:cols},(_,i)=>{const pos=i*l.step,on=l.p[k].some(x=>Math.abs(x-pos)<1e-6);return `<span class="c${Math.round(pos/l.step)%Math.round(1/l.step)===0?' beat':''}" data-i="${i}">${on&&!hide?`<b class="n p-${k}"></b>`:''}</span>`}).join('')}</div>`});
-  h+=`<i class="scph"></i></div>`;
-  $('#dscore').innerHTML=(hide?'<p class="schid">③では楽譜をかくしています（目盛りだけ表示）。おとまるのお手本を聞いて、どの拍で何が鳴ったか覚えよう。</p>':'')+h;
+  const l=L[D.li],aid=D.si===0,dim={};(l.auto||[]).forEach(k=>dim[k]=1);
+  const r=drumScore([l.p],{m:l.m,tri:l.tri,snd:D.snd,ts:true,counts:aid||hide,shade:aid,hide,dim});D.sc=r;
+  $('#dscore').innerHTML=`<p class="schid">${hide?'③では楽譜をかくしています（拍の目盛りだけ）。おとまるのお手本を聞いて覚えよう。':aid?'ドラム譜：上の段＝手で叩くもの（×の玉＝シンバル）、下向きの棒＝バスドラム。下の数字は「いち・と・に・と」。':'②からは数字と線がありません。楽譜を読んで、自分で数えて叩こう。'}</p><div class="dsw">${r.svg}</div>`;
 }
+function phMove(bi,pos,show){const ln=$('#dscore .dph');if(!ln||!D.sc)return;ln.style.display=show?'':'none';if(show){const x=D.sc.xAt(bi,pos);ln.setAttribute('x1',x);ln.setAttribute('x2',x)}}
 
 /* ===== 1曲叩こう！（32小節の曲を、場面ごとに練習して通す） ===== */
 const SG={id:'first',bpm:96,real:116,
@@ -144,7 +151,7 @@ function songStg(){
   $('#dstg').innerHTML=SSTG.map((x,i)=>{const ok=sunlocked(D.sec,i),st=sstars(D.sec,i);return `<button data-i="${i}" aria-pressed="${i===D.si}" class="${ok?'':'lock'}"><b>${['①','②','③'][i]} ${x.n}</b><small>${'★'.repeat(st)}${'☆'.repeat(3-st)}</small></button>`}).join('')+`<p class="small dstgx">${SSTG[Math.min(D.si,2)].ex}</p>`;
 }
 function songSel(){
-  D.song=true;D.snd={hh:'hat',sn:'snare',bd:'kick',cr:'crash',t1:'tom1',t2:'tom2'};D.use=SG.parts.slice();if(D.si>2)D.si=0;
+  D.song=true;D.snd={hh:'hat',sn:'snare',bd:'kick',cr:'crash',t1:'tom1',t2:'tom2'};D.use=SG.parts.slice();D.draw=SG.parts.slice();D.snRight=false;if(D.si>2)D.si=0;
   D.bpm=SG.bpm;$('#dbpmL').value=SG.bpm;$('#dbpmLv').textContent=SG.bpm;
   songPanel();songStg();kitUI();songScore(SG.sec[D.sec].f-1,D.si===2);$('#dres').hidden=true;$('#dphase').innerHTML='';
   say(`いよいよ1曲！ まず場面「${SG.sec[D.sec].n}」の「お手本」を聞いてみよう。`,'happy');
@@ -153,12 +160,9 @@ $('#dlesson').addEventListener('click',e=>{const b=e.target.closest('#dsec butto
 $('#dlesson').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||!D.song)return;SG.mine[k]=e.target.checked;songScore(SG.sec[D.sec].f-1,D.si===2)});
 /* 2小節ぶんの楽譜（いまの小節と次の小節） */
 function songScore(bar0,hide){
-  const bars=[bar0,bar0+1].filter(b=>b<32),cols=bars.length*8,rows=SG.parts;
-  let h=`<div class="sc song" style="--n:${cols}"><div class="scl"></div><div class="scg scbar">${bars.map(b=>`<span style="grid-column:span 8">${barName(b)}${SG.crash[b]?'　★場面の頭':''}${/F/.test(SG.types[b])?'　★フィルイン':''}</span>`).join('')}</div>
-  <div class="scl"></div><div class="scg sch">${bars.map(()=>[0,1,2,3,4,5,6,7].map(i=>`<span class="${i%2?'':'bt'}">${i%2?'と':i/2+1}</span>`).join('')).join('')}</div>`;
-  rows.forEach(k=>{h+=`<div class="scl ${SG.mine[k]?'':'autoP'}">${PART[k][0]}${SG.mine[k]?'':'<small>おとまる</small>'}</div><div class="scg ${SG.mine[k]?'':'autoP'}">${bars.map((b,bi)=>[0,1,2,3,4,5,6,7].map(i=>{const pos=i/2,on=(SG.arr[b][k]||[]).some(x=>Math.abs(x-pos)<1e-6);return `<span class="c${i%2?'':' beat'}${i===0&&bi>0?' barl':''}" data-g="${b*8+i}" data-k="${k}">${on&&!hide?`<b class="n p-${k}"></b>`:''}</span>`}).join('')).join('')}</div>`});
-  h+=`<i class="scph"></i></div>`;
-  $('#dscore').innerHTML=(hide?'<p class="schid">③では楽譜をかくしています。お手本を聞いて覚えよう。</p>':'')+h;D.sb=bar0;
+  const bars=[bar0,bar0+1].filter(b=>b<32),aid=D.si===0,dim={};SG.parts.forEach(k=>{if(!SG.mine[k])dim[k]=1});
+  const r=drumScore(bars.map(b=>SG.arr[b]),{m:'4/4',snd:D.snd,ts:bar0===0,counts:aid||hide,shade:aid,hide,dim,names:bars.map(b=>barName(b)+(SG.crash[b]?' ★場面の頭':'')+(/F/.test(SG.types[b])?' ★フィルイン':''))});D.sc=r;D.sb=bar0;
+  $('#dscore').innerHTML=(hide?'<p class="schid">③では楽譜をかくしています。お手本を聞いて覚えよう。</p>':'')+`<div class="dsw">${r.svg}</div>`;
 }
 function songStart(demoOnly){
   au();stopAll();stop();
@@ -181,8 +185,7 @@ function songStart(demoOnly){
 function songFrame(b){
   const from=b>=R.U?R.U:R.ci,inSong=b>=R.ci&&b<R.end;
   if(inSong){const bar=R.f+Math.floor((b-from)/4+1e-6),w=bar-((bar-R.f)%2);if(w!==D.sb)songScore(w,R.si===2&&!R.demoOnly)}
-  const ph=$('#dscore .scph');
-  if(ph){const show=inSong&&(R.demoOnly||(R.si===0&&b>=R.U)||(R.si===2&&b<R.U));ph.style.display=show?'block':'none';if(show){const rel=((b-from)%8+8)%8;ph.style.left=`calc(var(--lw) + (100% - var(--lw)) * ${rel/8})`}}
+  {const show=inSong&&(R.demoOnly||(R.si===0&&b>=R.U)||(R.si===2&&b<R.U));if(show){const rel=((b-from)%8+8)%8;phMove(Math.floor(rel/4),rel%4,true)}else phMove(0,0,false)}
   let label='',sub='';
   if(b>=0&&b<R.ci){sub='カウント';label=Math.floor(b)+1}
   else if(inSong){const bar=R.f+Math.floor((b-from)/4+1e-6);sub=(b<R.U?'お手本・':'')+secOf(bar).n;label=R.si===0||b<R.U?`${bar+1-secOf(bar).f+1}-${Math.floor((b-from)%4)+1}`:''}
@@ -217,7 +220,7 @@ function songFinish(r){
 
 function lessonUI(){
   if(D.li==='song'){songSel();return}
-  D.song=false;const l=L[D.li];D.snd=l.snd;D.use=l.parts;D.bpm=l.bpm;$('#dbpmL').value=l.bpm;$('#dbpmLv').textContent=l.bpm;
+  D.song=false;const l=L[D.li];D.snd=l.snd;D.use=l.parts;D.draw=l.all;D.snRight=l.snRight;D.bpm=l.bpm;$('#dbpmL').value=l.bpm;$('#dbpmLv').textContent=l.bpm;
   $('#dlesson').innerHTML=`<h3>${D.li+1}. ${l.t}<span class="small">（${l.m}拍子・教本の${l.ch}）</span></h3><p><b>何をする？</b>${l.what}</p><p><b>何を感じる？</b>${l.feel}</p>`;
   stgUI();kitUI();scoreUI(false);$('#dres').hidden=true;$('#dphase').innerHTML='';
   say(`レッスン${D.li+1}「${l.t}」。まず「お手本」を押して聞いてみよう。それから ▶ スタート！`,'smile');
@@ -259,7 +262,8 @@ function start(demoOnly){
   /* クリック（拍）。6/8は八分音符ごと */
   const cs=l.m==='6/8'?.5:1;for(let k=0;k<end-1e-9;k+=cs){const inb=k%bl;ev.push({at:k,f:()=>0,c:inb<1e-9?1:(l.m==='6/8'&&Math.abs(inb-1.5)<1e-9)?.6:.35})}
   /* お手本 */
-  for(let r=0;r<demo;r++)l.parts.forEach(k=>l.p[k].forEach(pos=>ev.push({at:ci+r*bl+pos,demo:k})));
+  for(let r=0;r<demo;r++)l.all.forEach(k=>l.p[k].forEach(pos=>ev.push({at:ci+r*bl+pos,demo:k})));
+  if(!demoOnly)for(let r=0;r<N;r++)l.auto.forEach(k=>l.p[k].forEach(pos=>ev.push({at:U+r*bl+pos,demo:k})));
   /* 曲の伴奏（④） */
   if(si===3&&!demoOnly){const s=SONGS[l.song],v=songVariant(l.song,{});
     for(let rep=0;rep*s.len<N*bl-1e-9;rep++)v.lanes.forEach(ln=>{const dk=Object.keys(TO_PART).find(k=>SNDNAME[k]===ln.label);if(dk&&l.p[TO_PART[dk]])return;
@@ -296,8 +300,7 @@ function frame(){
     if(!R.youSaid&&!R.demoOnly){R.youSaid=1;say(si===0?'今だよ！ 光ったドラムを叩いてね。':si===1?'自分で「いち・と・に・と」と数えてね！':si===2?'あなたの番！ お手本と同じように。':'曲に乗って叩こう！','happy')}}
   $('#dphase').innerHTML=sub?`<small>${sub}</small><b>${label}</b>`:'';
   /* 楽譜の線（①とお手本のときだけ） */
-  const ph=$('#dscore .scph');
-  if(ph){const show=(si===0&&b>=R.U)||(b>=R.ci&&b<R.U&&si!==2)||(R.demoOnly&&b>=R.ci);const from=b>=R.U?R.U:R.ci;ph.style.display=show&&b<R.end?'block':'none';if(show)ph.style.left=`calc(var(--lw) + (100% - var(--lw)) * ${((b-from)%bl)/bl})`}
+  {const show=((si===0&&b>=R.U)||(b>=R.ci&&b<R.U&&si!==2)||(R.demoOnly&&b>=R.ci))&&b<R.end;const from=b>=R.U?R.U:R.ci;phMove(0,((b-from)%bl+bl)%bl,show)}
   /* 光（①とお手本） */
   const glowOn=si===0&&b>=R.U-.3||R.demoOnly;const due=new Set();
   if(glowOn&&!R.demoOnly)R.exp.forEach(x=>{if(!x.st&&x.b-b<.22&&x.b-b>-.15)due.add(x.k)});
@@ -305,14 +308,16 @@ function frame(){
   if(b>=R.end+.3){R.demoOnly?endDemo():finish();return}
   R.raf=requestAnimationFrame(frame);
 }
-function cell(k,pos,cls,x){if(R&&R.si===2)return;if(R&&R.song){if(!x)return;const c=$(`#dscore .c[data-g="${x.g}"][data-k="${k}"]`);if(c){c.classList.remove('ok','good','miss','x');void c.offsetWidth;c.classList.add(cls)}return}const i=Math.round(pos/R.l.step),c=$(`#dscore .scg[data-r="${k}"] .c[data-i="${i}"]`);if(!c)return;c.classList.remove('ok','good','miss','x');void c.offsetWidth;c.classList.add(cls)}
+function cell(k,pos,cls,x){if(!R||R.si===2)return;let bi=0,slot=Math.round(pos/R.l.step);
+  if(R.song){if(!x)return;bi=x.bar-D.sb;slot=Math.round(x.pos*2);if(bi<0||bi>1)return}
+  const c=$(`#dscore .nh[data-bar="${bi}"][data-k="${k}"][data-s="${slot}"]`);if(!c)return;c.classList.remove('ok','good','miss');void c.getBoundingClientRect();c.classList.add(cls)}
 function judge(k){
-  const b=bNow();if(b<R.U-.5||R.demoOnly)return;
+  const b=bNow();if(b<R.U-.5||R.demoOnly)return;if(R.song&&!SG.mine[k])return;
   let best=null;for(const x of R.exp){if(x.st||x.k!==k)continue;const dt=(b-x.b)*R.spb;if(Math.abs(dt)<=.2&&(!best||Math.abs(dt)<Math.abs(best.dt)))best={x,dt}}
   if(!best){const l=R.l,pos=((Math.round((b-R.U)/l.step)*l.step)%l.bl+l.bl)%l.bl;R.extra.push({k,pos});if(!R.song)cell(k,pos,'x');return}
   const{x,dt}=best;x.dt=dt;x.st=Math.abs(dt)<=.07?'ok':Math.abs(dt)<=.14?'good':'off';cell(k,x.pos,x.st==='ok'?'ok':x.st==='good'?'good':'miss',x);
 }
-function stop(){if(!R)return;R.on=false;clearInterval(R.timer);cancelAnimationFrame(R.raf);running(false);$('#dphase').innerHTML='';$$('#dkit .dp').forEach(el=>el.classList.remove('tg'));const ph=$('#dscore .scph');if(ph)ph.style.display='none';R=null}
+function stop(){if(!R)return;R.on=false;clearInterval(R.timer);cancelAnimationFrame(R.raf);running(false);$('#dphase').innerHTML='';$$('#dkit .dp').forEach(el=>el.classList.remove('tg'));phMove(0,0,false);R=null}
 function endDemo(){stop();say('今のがお手本。楽譜のどの丸で、どのドラムが鳴ったか分かった？ ▶ スタートで、あなたの番！','happy')}
 
 /* 結果：音楽の言葉で返す */
@@ -395,6 +400,26 @@ seg('#dmode',b=>{stop();if(BP&&BP.on)BP.stop();D.mode=b.dataset.m;const fr=D.mod
   $('#drec').hidden=true;$('#dscore').hidden=fr;$('#dstage').classList.toggle('free',fr);running(false);
   if(fr){D.song=false;kitUI();say('好きな所を叩いてみて！ シンバルもタムも鳴るよ。','happy')}else lessonUI()});
 
+/* ドラム譜の読み方（楽器モード専用の教材） */
+(()=>{
+  const pos=[['cr','クラッシュ','線の上に1本足した線（加線）の上・×'],['hh','ハイハット','いちばん上の線の上・×'],['t1','タム1','上から1つ目の間'],['t2','タム2','上から2本目の線'],['sn','スネア','真ん中の間（上から3つ目）'],['bd','バスドラム','いちばん下の間・棒が下向き']];
+  let g='';for(let i=0;i<5;i++)g+=`<line x1="10" x2="610" y1="${30+i*12}" y2="${30+i*12}" stroke="currentColor" stroke-width="1" opacity=".75"/>`;
+  const P={cr:10,hh:9,t1:7,t2:6,sn:5,bd:1};
+  pos.forEach(([k,n,where],i)=>{const x=60+i*98,y=78-P[k]*6;
+    if(k==='cr')g+=`<line x1="${x-11}" x2="${x+11}" y1="18" y2="18" stroke="currentColor" stroke-width="1"/>`;
+    g+=DX[k]?`<path d="M${x-6} ${y-5} L${x+6} ${y+5} M${x-6} ${y+5} L${x+6} ${y-5}" stroke="currentColor" stroke-width="2.2"/>`:`<ellipse cx="${x}" cy="${y}" rx="6.5" ry="4.8" transform="rotate(-20 ${x} ${y})" fill="currentColor"/>`;
+    g+=k==='bd'?`<line x1="${x-6}" x2="${x-6}" y1="${y}" y2="${y+30}" stroke="currentColor" stroke-width="1.4"/>`:`<line x1="${x+6}" x2="${x+6}" y1="${y}" y2="${y-30}" stroke="currentColor" stroke-width="1.4"/>`;
+    g+=`<text x="${x}" y="${k==='bd'?128:112}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${n}</text>`});
+  const ex=drumScore([{hh:[0,.5,1,1.5,2,2.5,3,3.5],sn:[1,3],bd:[0,2,2.5]}],{m:'4/4',ts:true,counts:true,shade:true});
+  $('#dreadc').innerHTML=`<p><b>1. 高さは「どのドラムか」を表す</b>ピアノの楽譜と違い、ドラム譜では五線の上の高さが<b>音の高さではなく、どのドラムを叩くか</b>を表します。</p>
+  <svg class="dkey" viewBox="0 0 620 136" role="img" aria-label="ドラム譜の位置と楽器">${g}</svg>
+  <ul><li><b>×の形の玉</b>はシンバル類（ハイハット・クラッシュ）。丸い黒い玉は太鼓です。</li><li><b>棒が上向き</b>の音は手で、<b>下向き</b>の音（バスドラム）は足で叩きます。このサイトでは両方とも指でタップします。</li><li><b>同じ縦の位置にある玉は、同時に</b>叩きます。</li></ul>
+  <p><b>2. 長さと場所は、リズム編と同じ音符で読む</b>四分音符（黒い玉＋棒）＝1拍、八分音符（旗1本、2つ並ぶと横線＝連桁でつながる）＝半拍、休符＝そこでは叩かない。ドラムの音はすぐ消えるので、音符の長さは「次に叩くまでの間隔」と考えます（リズム編 第4章・第5章）。</p>
+  <p><b>3. 例：8ビートの1小節</b>下の数字「1・と・2・と…」の上にある玉を、その場所で叩きます。上の段のハイハットは八分音符で毎回、スネアは2と4、バスドラムは1と3と「3と」です。</p>
+  <div class="dsw">${ex.svg}</div>
+  <p class="small">楽器モードの楽譜は、1拍の幅がそろうように並べています。本物の楽譜では、間隔は長さどおりとは限りません（リズム編 第4章）。</p>`;
+  const d=$('#dread');if(!ls('hk_dread')){d.open=true}d.addEventListener('toggle',()=>{if(!d.open)ls('hk_dread','1')});
+})();
 D.sec=0;D.li=Math.max(0,L.findIndex((_,i)=>stars(i,3)<1));if(D.li<0)D.li=0;
 for(let j=1;j<4;j++)if(unlocked(D.li,j)&&stars(D.li,j)===0){D.si=j;break}
 listUI();lessonUI();

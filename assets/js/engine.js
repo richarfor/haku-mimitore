@@ -274,3 +274,47 @@ function showResult(el){
   if(matchMedia('(max-width:760px)').matches){el.classList.add('sheet');return}
   setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),30);
 }
+
+/* 読み進めた章の記録（章の最後まで読んだら「読了」） */
+const READ=(()=>{try{return JSON.parse(ls('hk_read')||'{}')}catch(e){return{}}})();
+const CH_ALL={rhythm:['ch0','ch1','ch2','ch3','ch4','ch5','ch6','ch7','ch8','ch9','ch10'],pitch:['p0','p1','p2','p3','p4','p5','p6']};
+function readMarks(){
+  $$('[data-ch]').forEach(el=>el.classList.toggle('read',!!READ[el.dataset.ch]));
+  $$('[data-prog]').forEach(el=>{const list=CH_ALL[el.dataset.prog],n=list.filter(k=>READ[k]).length;let b=el.querySelector('.pg');if(!b){b=document.createElement('small');b.className='pg';el.appendChild(b)}b.textContent=`${n}/${list.length}`;b.classList.toggle('done',n===list.length)});
+}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const a=e.target.closest('article.ch');if(a&&!READ[a.id]&&a.offsetParent!==null){READ[a.id]=1;ls('hk_read',JSON.stringify(READ));readMarks()}}}),{threshold:.6});
+  $$('article.ch').forEach(a=>{const end=a.querySelector('.next')||a.lastElementChild;if(end)io.observe(end)})}
+readMarks();
+
+/* 要点の早見表（どのページからでも開ける） */
+function cheatTab(c){const d=$('.cheatdlg');if(!d)return;d.querySelectorAll('.cd-tab button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));d.querySelectorAll('.cheat').forEach(x=>x.hidden=x.dataset.c!==c)}
+document.addEventListener('click',e=>{
+  const d=$('.cheatdlg');
+  if(e.target.closest('.cheatbtn')&&d){d.hidden=false;const tp=$('.tpop');if(tp)tp.hidden=true;cheatTab(document.body.dataset.course==='pitch'?'pitch':'rhythm');return}
+  if(d&&!d.hidden){if(e.target.closest('.cd-x')||e.target===d){d.hidden=true;return}const tb=e.target.closest('.cd-tab button');if(tb){cheatTab(tb.dataset.c);return}}
+  /* 用語のポップアップ */
+  const t=e.target.closest('.term'),pop=$('.tpop');
+  if(t){const p=pop||document.body.appendChild(Object.assign(document.createElement('div'),{className:'tpop'}));
+    p.innerHTML=`<b>${t.dataset.name}</b><span>${t.dataset.def}</span><small>くわしくは ${t.dataset.ch}</small>`;p.hidden=false;
+    const r=t.getBoundingClientRect(),w=Math.min(320,innerWidth-16);p.style.width=w+'px';p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';p.style.top=(r.bottom+8)+'px';
+    if(r.bottom+8+p.offsetHeight>innerHeight)p.style.top=(r.top-8-p.offsetHeight)+'px';return}
+  if(pop)pop.hidden=true;
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=$('.cheatdlg');if(d)d.hidden=true;const p=$('.tpop');if(p)p.hidden=true}});
+addEventListener('scroll',()=>{const p=$('.tpop');if(p)p.hidden=true},{passive:true});
+/* 本文の中の用語に印を付ける（前の章までに出てきた言葉だけ。各章で最初の1回） */
+function termify(prefix,G){
+  const arts=$$('article.ch').filter(a=>new RegExp('^'+prefix+'\\d+$').test(a.id));
+  const T=[];G.forEach(([name,def,ch])=>{const n=parseInt(String(ch).replace(/\D/g,''))||0;name.replace(/（.*?）/g,'').split('・').forEach(t=>{t=t.trim();if(t&&!/^(二分|四分|八分)$/.test(t))T.push({t,def,ch,n,full:name})})});
+  T.sort((a,b)=>b.t.length-a.t.length);
+  arts.forEach(a=>{const num=parseInt(a.id.replace(/\D/g,''));const terms=T.filter(x=>x.n<num);if(!terms.length)return;
+    const re=new RegExp(terms.map(x=>x.t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'),used=new Set();
+    const w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('h2,h3,h4,dfn,.term,.calc,figure,.demo,.song,.quiz,.quizbox,.concl,button,table,.otalk,.cheat,a'))return NodeFilter.FILTER_REJECT;return p.closest('p,li')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+    const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(node=>{const txt=node.nodeValue;re.lastIndex=0;let m,last=0,frag=null;
+      while((m=re.exec(txt))){const tt=m[0];if(used.has(tt))continue;used.add(tt);const x=terms.find(y=>y.t===tt);
+        frag=frag||document.createDocumentFragment();frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
+        const sp=document.createElement('span');sp.className='term';sp.tabIndex=0;sp.dataset.def=x.def;sp.dataset.ch=x.ch;sp.dataset.name=x.full;sp.textContent=tt;frag.appendChild(sp);last=m.index+tt.length}
+      if(frag){frag.appendChild(document.createTextNode(txt.slice(last)));node.replaceWith(frag)}});
+  });
+}
