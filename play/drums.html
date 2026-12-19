@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ドラム｜楽器モード | 拍が分かる耳トレ</title>
+<meta name="description" content="ジャンルごとのドラムの形を、落ちてくる音符に合わせて叩く。8ビート、4つ打ち、ワルツ、ワンドロップ、6/8、シャッフル。自由に叩くモードもあり。">
+<script>try{var t=localStorage.getItem("hk_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="canonical" href="https://richarfor.github.io/haku-mimitore/play/drums.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="拍が分かる耳トレ">
+<meta property="og:title" content="ドラム｜楽器モード | 拍が分かる耳トレ">
+<meta property="og:description" content="ジャンルごとのドラムの形を、落ちてくる音符に合わせて叩く。8ビート、4つ打ち、ワルツ、ワンドロップ、6/8、シャッフル。自由に叩くモードもあり。">
+<meta property="og:url" content="https://richarfor.github.io/haku-mimitore/play/drums.html">
+<meta property="og:image" content="https://richarfor.github.io/haku-mimitore/assets/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap hd"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 20H60M4 29H60M4 38H60M4 47H60M4 56H60" stroke="currentColor" stroke-width="1.6" opacity=".45"/><ellipse cx="26" cy="47" rx="9" ry="6.5" transform="rotate(-20 26 47)" fill="currentColor"/><path d="M34.4 46V8c3 8 13 9 11 19" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>拍が分かる耳トレ</a><div class="right"><nav class="main" aria-label="コース"><a href="../index.html">ホーム</a><a href="../book/index.html">リズム編</a><a href="../pitch/index.html">音程編</a><a href="../play/index.html" aria-current="page">楽器</a></nav><button class="theme" type="button" aria-label="明るい表示と暗い表示を切り替える"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></div></div></header><nav class="sub" aria-label="楽器モード"><div class="wrap"><span class="lab">楽器</span><a href="../play/index.html">楽器トップ</a><a href="../play/piano.html">ピアノ</a><a href="../play/drums.html" aria-current="page">ドラム</a></div></nav>
+<main>
+<section class="tab wrap" id="drums">
+  <div class="pagehead"><div class="phb" data-buddy="smile" data-say="音符がパッドに届いたら、ドンと叩いてね！"></div><p class="crumb"><a href="../index.html">ホーム</a> ／ <a href="index.html">楽器モード</a> ／ ドラム</p><p class="kicker">楽器モード</p><h1>ドラム</h1>
+  <p class="lede">ドラムセットの絵を、本物のドラムのように叩いて遊びます。叩く人の目線で、上から見下ろしたドラムセットです。「曲に合わせて叩く」では、上から落ちてくる丸い音符が、ハイハット・スネア・バスドラムの真ん中の赤い輪に重なった瞬間に叩きます。叩くのが難しいパートは、おとまるが代わりに叩いてくれます。スマホは「全画面」にして横向きで使うのがおすすめです。</p></div>
+  <div class="seg bmode" id="dmode"><button data-m="song" aria-pressed="true">曲に合わせて叩く</button><button data-m="free" aria-pressed="false">自由に叩く</button></div>
+  <div class="iwork">
+    <div id="dsong">
+      <h2 class="hb">曲（ドラムの形）を選ぶ</h2>
+      <div class="isongs" id="dlist"></div>
+      <p class="dpat" id="dpat"></p>
+      <div class="row" style="margin-top:8px"><span class="small lbl">叩くパート</span><span id="dparts" class="row" style="gap:8px"></span><span class="small">（チェックを外したパートは、おとまるが叩きます）</span></div>
+      <div class="row" style="margin-top:8px"><span class="small lbl">叩き方</span><div class="seg" id="dway"><button data-w="wait" aria-pressed="false">待ってくれる（練習）</button><button data-w="beat" aria-pressed="true">リズムに合わせる</button></div></div>
+      <div class="row" style="margin-top:8px"><span class="small lbl">テンポ</span><div class="seg" id="dspd"><button data-s=".55" aria-pressed="false">とてもゆっくり</button><button data-s=".7" aria-pressed="true">ゆっくり</button><button data-s=".85" aria-pressed="false">少しゆっくり</button><button data-s="1" aria-pressed="false">曲のテンポ</button></div></div>
+    </div>
+    <div id="dfree" hidden>
+      <div class="row"><label class="chip"><input type="checkbox" id="dmet">メトロノーム</label><label class="tempo"><span class="small">テンポ</span><input type="range" id="dbpm" min="60" max="150" value="96"><b id="dbpmv">96</b></label><span class="small lbl">伴奏</span><select id="dback" class="sel"></select></div>
+      <p class="small" style="margin:8px 0 0">メトロノームか伴奏を鳴らして「▶ スタート」を押すと、叩いた場所が下の「2小節の記録」に、拍の線と一緒に表示されます。</p>
+    </div>
+    <div class="iplay" id="dplay">
+      <div class="ibar">
+        <div class="mbud" id="dbud"><span class="mbic"></span><p class="bubble" id="dsay"></p></div>
+        <div class="mphase" id="dphase"></div>
+        <div class="row ibtn"><button class="btn" id="dgo">▶ スタート</button><button class="btn alt" id="dstop" hidden>■ やめる</button><button class="btn alt ifull" id="dfull">⤢ 全画面</button></div>
+      </div>
+      <div class="rothint">スマホを<b>横向き</b>にすると、ドラムセットが大きくなって叩きやすいよ</div>
+      <div class="iscroll"><div class="istage dstage" id="dstage"><div class="kit" id="dkit"></div><canvas class="fallcv over" id="dcv"></canvas></div></div>
+      <p class="small ihint">パソコンでは、キーボードの <b>F（またはスペース）</b>＝バスドラム、<b>J</b>＝スネア、<b>D</b>＝ハイハット、<b>E</b>＝クラッシュ、<b>U・I・K</b>＝タム、<b>O</b>＝ライドで叩けます。</p>
+      <div class="drec" id="drec" hidden></div>
+      <div class="card fres" id="dres" hidden><div class="verdict"></div><div class="fstat mstat"></div><p class="small fnote" style="margin:6px 0 0"></p><div class="row fbtn"><button class="btn fagain">▶ もう一回</button><button class="btn alt fclose">閉じる</button></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">拍が分かる耳トレ｜音は端末のスピーカーから鳴ります。iPhoneはマナーモード中、ブラウザの音が鳴らないことがあります。</div></footer>
+<nav class="tabbar" aria-label="メニュー"><a href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>ホーム</a><a href="../book/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>リズム教本</a><a href="../games/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>リズムゲーム</a><a href="../pitch/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>音程教本</a><a href="../pitch/games/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8m4 12V4m4 16V10m4 10V6m4 14V12"/></svg>音程ゲーム</a><a href="../play/index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v8M12 5v8M16 5v8"/></svg>楽器</a></nav>
+<script src="../assets/js/engine.js"></script><script src="../assets/js/songs.js"></script><script src="../assets/js/fall.js"></script><script src="../assets/js/drums.js"></script>
+</body>
+</html>

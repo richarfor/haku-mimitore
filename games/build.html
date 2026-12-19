@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>小節工場 | 拍がわかる耳トレ</title>
-<meta name="description" content="音符を並べて小節をうめ、長さの合計が合っているかたしかめて、鳴らしてみる。タイと6/8もあつかえる。">
+<title>小節工場 | 拍が分かる耳トレ</title>
+<meta name="description" content="おとまるが鳴らすリズムを聞いて、音符ブロックで1小節を組み立てる。正解すると、そのリズムが出てくる曲が流れる。自由モードもあり。">
 <script>try{var t=localStorage.getItem("hk_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="canonical" href="https://richarfor.github.io/haku-mimitore/games/build.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="拍がわかる耳トレ">
-<meta property="og:title" content="小節工場 | 拍がわかる耳トレ">
-<meta property="og:description" content="音符を並べて小節をうめ、長さの合計が合っているかたしかめて、鳴らしてみる。タイと6/8もあつかえる。">
+<meta property="og:site_name" content="拍が分かる耳トレ">
+<meta property="og:title" content="小節工場 | 拍が分かる耳トレ">
+<meta property="og:description" content="おとまるが鳴らすリズムを聞いて、音符ブロックで1小節を組み立てる。正解すると、そのリズムが出てくる曲が流れる。自由モードもあり。">
 <meta property="og:url" content="https://richarfor.github.io/haku-mimitore/games/build.html">
 <meta property="og:image" content="https://richarfor.github.io/haku-mimitore/assets/og.png">
 <meta property="og:locale" content="ja_JP">
@@ -20,38 +20,46 @@
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
-<header class="site"><div class="wrap hd"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 20H60M4 29H60M4 38H60M4 47H60M4 56H60" stroke="currentColor" stroke-width="1.6" opacity=".45"/><ellipse cx="26" cy="47" rx="9" ry="6.5" transform="rotate(-20 26 47)" fill="currentColor"/><path d="M34.4 46V8c3 8 13 9 11 19" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>拍がわかる耳トレ</a><div class="right"><nav class="main" aria-label="コース"><a href="../index.html">ホーム</a><a href="../book/index.html" aria-current="page">リズム編</a><a href="../pitch/index.html">音程編</a></nav><button class="theme" type="button" aria-label="明るい表示と暗い表示を切り替える"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></div></div></header><nav class="sub" aria-label="リズム編"><div class="wrap"><span class="lab">リズム編</span><a href="../book/index.html">教本</a><a href="../games/index.html">ゲーム一覧</a><a href="../games/pulse.html">①ノリ道場</a><a href="../games/meter.html">②拍子あて</a><a href="../games/copy.html">③リズムまねっこ</a><a href="../games/build.html" aria-current="page">④小節工場</a></div></nav>
+<header class="site"><div class="wrap hd"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 20H60M4 29H60M4 38H60M4 47H60M4 56H60" stroke="currentColor" stroke-width="1.6" opacity=".45"/><ellipse cx="26" cy="47" rx="9" ry="6.5" transform="rotate(-20 26 47)" fill="currentColor"/><path d="M34.4 46V8c3 8 13 9 11 19" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>拍が分かる耳トレ</a><div class="right"><nav class="main" aria-label="コース"><a href="../index.html">ホーム</a><a href="../book/index.html" aria-current="page">リズム編</a><a href="../pitch/index.html">音程編</a><a href="../play/index.html">楽器</a></nav><button class="theme" type="button" aria-label="明るい表示と暗い表示を切り替える"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></div></div></header><nav class="sub" aria-label="リズム編"><div class="wrap"><span class="lab">リズム編</span><a href="../book/index.html">教本</a><a href="../games/index.html">ゲーム一覧</a><a href="../games/pulse.html">①ノリ道場</a><a href="../games/meter.html">②拍子あて</a><a href="../games/copy.html">③リズムまねっこ</a><a href="../games/build.html" aria-current="page">④小節工場</a></div></nav>
 <main>
 <section class="tab wrap" id="build">
-  <div class="pagehead"><div class="phb" data-buddy="smile" data-say="しょうせつを ぴったり うめたら ごうかく！"></div><p class="crumb"><a href="../index.html">ホーム</a> ／ <a href="index.html">リズム編・ゲーム</a> ／ 小節工場</p><p class="kicker">リズム編・ゲーム④</p><h1>小節工場</h1><p class="lede">拍子と小節の数をえらぶと、その長さの小節が用意されます。音符を並べて小節をうめ、長さの合計が拍子とぴったり合うかをたしかめます。小節線をこえる音は、2つに分けてタイでつなぎます（教本の第4章〜第7章）。</p></div>
-  <details class="howto"><summary>遊び方</summary><ol><li>拍子と小節の数を選び、ブロックを押して埋める</li><li>「直前の音を次とタイでつなぐ」で、2つの音を1つの長い音にできる</li><li>再生して、拍（赤）と音（緑）のずれ方を聞く。音が始まるところでタップもできる</li></ol></details>
-  <div class="row"><span class="small">拍子</span><div class="seg" id="bmeter"></div></div>
-  <div class="row" style="margin-top:10px"><span class="small">小節の数</span><div class="seg" id="bbars"><button data-b="1" aria-pressed="true">1小節</button><button data-b="2" aria-pressed="false">2小節</button></div></div>
-  <div class="measure" id="bbar"></div>
-  <div class="beats" id="bbeats"></div>
-  <div class="err" id="berr"></div>
-  <div class="stat"><p>残り <span class="big" id="brem">3</span></p><p>音が始まる回数 <span class="big" id="bsn">0</span> 回</p><p>拍の数 <span class="big" id="bbn">3</span>（いつも同じ）</p></div>
-  <div class="qa" id="bqa"></div>
-  <div class="bgrid">
-    <div>
-      <h3 style="font-size:18px">音符ブロック（長さは四分音符＝1として表示）</h3>
-      <div class="pal" id="bpal"></div>
-      <div class="row" style="margin-top:12px"><button class="btn alt" id="btie">直前の音を次とタイでつなぐ</button><button class="btn alt" id="bundo">ひとつ戻す</button><button class="btn alt" id="bclr">全部消す</button></div>
-      <h3 style="font-size:18px;margin-top:20px">お手本</h3>
-      <div class="row" id="bpre" style="margin-top:10px"></div>
+  <div class="pagehead"><div class="phb" data-buddy="smile" data-say="小節をぴったり埋めたら合格！"></div><p class="crumb"><a href="../index.html">ホーム</a> ／ <a href="index.html">リズム編・ゲーム</a> ／ 小節工場</p><p class="kicker">リズム編・ゲーム④</p><h1>小節工場</h1>
+  <p class="lede">おとまるが鳴らすリズムを聞いて、<b>音符のブロックを左から順に置いて</b>同じリズムを組み立てるゲームです。小節がぴったり埋まったら答え合わせ。正解すると、そのリズムが出てくるオリジナル曲が流れます（教本の第4章・第5章）。</p></div>
+  <div class="seg bmode" id="bmode"><button data-m="q" aria-pressed="true">お題に挑戦</button><button data-m="f" aria-pressed="false">自由に作る</button></div>
+  <div class="howbox" id="bhow">
+    <h2 class="hb">1問の流れ</h2>
+    <ol class="flow" id="bflow">
+      <li data-i="0"><b>1</b><span><strong>聞く</strong>「▶ お題を聞く」。カウント4つの後に、リズムが2回流れます。</span></li>
+      <li data-i="1"><b>2</b><span><strong>置く</strong>聞こえた音の長さのブロックを、左から順に押します。音がない所は休符です。</span></li>
+      <li data-i="2"><b>3</b><span><strong>確かめる</strong>「▶ 自分のを聞く」で、お題と同じに聞こえるか比べます。</span></li>
+      <li data-i="3"><b>4</b><span><strong>答え合わせ</strong>小節がぴったり埋まったら押します。</span></li>
+    </ol>
+  </div>
+  <div class="bwork">
+    <div class="btop">
+      <div class="bq" id="bqhead">
+        <div class="row" style="gap:10px"><b class="bqno" id="bqno"></b><div class="bqnav"><button class="btn alt sm" id="bprev">◀ 前のお題</button><button class="btn alt sm" id="bnext">次のお題 ▶</button></div></div>
+        <p class="small" id="bqinfo" style="margin:4px 0 0"></p>
+      </div>
+      <div class="bf" id="bfhead" hidden>
+        <div class="row"><span class="small lbl">拍子</span><div class="seg" id="bmeter"></div></div>
+        <div class="row" style="margin-top:8px"><span class="small lbl">小節の数</span><div class="seg" id="bbars"><button data-b="1" aria-pressed="true">1小節</button><button data-b="2" aria-pressed="false">2小節</button></div></div>
+      </div>
+      <div class="mbud" id="bbud"><span class="mbic"></span><p class="bubble" id="bsay"></p></div>
     </div>
-    <div>
-      <div class="row"><button class="btn" id="bplay">▶ 再生</button><label class="chip"><input type="checkbox" id="bclick" checked>拍のクリック</label></div>
-      <label class="tempo" style="margin-top:12px"><span class="small">テンポ</span><input type="range" id="bbpm" min="50" max="130" value="80"><b id="bbpmv">80</b></label>
-      <div class="tapdock"><button class="tap" id="btap" style="margin-top:16px">音が始まるところでタップ</button></div>
-      <div class="card" style="margin-top:12px"><div class="verdict" id="bv">—</div><p class="small" id="bvd" style="margin:0">再生中に、緑の音に合わせてタップ（スペースキー可）</p></div>
-    </div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="blisten">▶ お題を聞く</button><button class="btn alt" id="bplay">▶ 自分のを聞く</button><button class="btn alt" id="bcheck">答え合わせ</button></div>
+    <div class="bmeas" id="bmeas"></div>
+    <p class="bsum" id="bsum"></p>
+    <h3 class="hb" style="margin-top:14px">音符ブロック <span class="small">（押すと、小節の空いている所の左端に入ります）</span></h3>
+    <div class="bpal" id="bpal"></div>
+    <div class="row" style="margin-top:10px"><button class="btn alt" id="bundo">1つ戻す</button><button class="btn alt" id="bclr">全部消す</button><label class="chip"><input type="checkbox" id="bclick" checked>拍のクリック</label><label class="tempo"><span class="small">テンポ</span><input type="range" id="bbpm" min="50" max="130" value="84"><b id="bbpmv">84</b></label></div>
+    <div class="card" id="bres" hidden style="margin-top:14px"><div class="verdict" id="bv"></div><p id="bvd" style="margin:6px 0 0"></p><div class="row" id="bextra" style="margin-top:8px"></div></div>
   </div>
 </section>
 
 </main>
-<footer><div class="wrap">拍がわかる耳トレ｜音は端末のスピーカーから鳴ります。iPhoneはマナーモード中、ブラウザの音が鳴らないことがあります。</div></footer>
-<nav class="tabbar" aria-label="メニュー"><a href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>ホーム</a><a href="../book/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>リズム教本</a><a href="../games/index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>リズムゲーム</a><a href="../pitch/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>音程教本</a><a href="../pitch/games/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8m4 12V4m4 16V10m4 10V6m4 14V12"/></svg>音程ゲーム</a></nav>
-<script src="../assets/js/engine.js"></script><script src="../assets/js/build.js"></script>
+<footer><div class="wrap">拍が分かる耳トレ｜音は端末のスピーカーから鳴ります。iPhoneはマナーモード中、ブラウザの音が鳴らないことがあります。</div></footer>
+<nav class="tabbar" aria-label="メニュー"><a href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>ホーム</a><a href="../book/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>リズム教本</a><a href="../games/index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>リズムゲーム</a><a href="../pitch/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>音程教本</a><a href="../pitch/games/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8m4 12V4m4 16V10m4 10V6m4 14V12"/></svg>音程ゲーム</a><a href="../play/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v8M12 5v8M16 5v8"/></svg>楽器</a></nav>
+<script src="../assets/js/engine.js"></script><script src="../assets/js/songs.js"></script><script src="../assets/js/build.js"></script>
 </body>
 </html>

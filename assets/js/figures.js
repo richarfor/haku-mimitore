@@ -105,13 +105,13 @@ F.timesig=()=>{
 };
 
 F.capacity=()=>{
-  const x0=150,bw=150;let b=tx(x0,22,'3/4 の小節（四分音符3つぶん）',{fs:14,w:700});
+  const x0=150,bw=150;let b=tx(x0,22,'3/4 の小節（四分音符3つ分）',{fs:14,w:700});
   for(let i=0;i<3;i++)b+=tx(x0+i*bw+bw/2,44,`${i+1}拍目`,{a:'middle',fs:12,c:'var(--mut)'});
   const P=[[1,1,1],[2,1],[.5,.5,1,1],[3]];
   P.forEach((p,r)=>{const y=56+r*50;let a=0;b+=rc(x0-4,y-4,3*bw+8,44,'none',{s:'var(--g3)',rx:10})+tx(20,y+23,`音 ${p.length}つ`,{w:700});
     p.forEach(d=>{b+=blk(x0+a*bw,y,d*bw,36,'var(--teal)',NN[d]);a+=d});b+=tx(x0+3*bw+16,y+23,'合計3 合格',{fs:13,c:'var(--teal)',w:700})});
   for(let i=1;i<3;i++)b+=ln(x0+i*bw,50,x0+i*bw,250,'var(--red)',1.2,'4 5');
-  return svg(256,b,'3拍の小節を、音の数がちがう4通りの音符でうめた図');
+  return svg(256,b,'3拍の小節を、音の数が違う4通りの音符で埋めた図');
 };
 
 F.position=()=>{
@@ -128,7 +128,7 @@ F.cross=()=>{
   [[0,.5],[.5,1],[1.5,.5],[2,1],[3,1]].forEach(([a,d],i)=>{b+=blk(x0+a*bw,58,d*bw,36,i===1?'var(--teal)':'var(--tl)',NN[d],i===1?'var(--on)':'var(--ink)',i===1?{s:'var(--play)',sw:3}:{})+ci(x0+a*bw+9,76,3.5,i===1?'var(--on)':'var(--ink)')});
   for(let i=0;i<4;i++)b+=ci(x0+i*bw,138,i?5.5:8,'var(--red)')+tx(x0+i*bw+12,143,i+1,{fs:12,c:'var(--mut)'});
   b+=ar(x0+bw,186,x0+bw,150,'var(--red)',2)+tx(x0+bw+12,196,'2拍目の始まり：拍は進むが、新しい音は鳴らない',{fs:13,c:'var(--red)',w:500});
-  return svg(206,b,'四分音符が2拍目の始まりをこえてのびる図');
+  return svg(206,b,'四分音符が2拍目の始まりを越えてのびる図');
 };
 
 F.tieslur=()=>{
@@ -177,8 +177,8 @@ F.triplet=()=>{
 
 F.freq=()=>{
   const x0=170,L=450;let b='';
-  b+=tx(20,66,'低い音',{w:700})+tx(20,86,'ふるえが遅い',{fs:13,c:'var(--mut)'})+wave(x0,70,L,L/3,28,()=>1);
-  b+=tx(20,156,'高い音',{w:700})+tx(20,176,'ふるえが速い',{fs:13,c:'var(--mut)'})+wave(x0,160,L,L/9,28,()=>1);
+  b+=tx(20,66,'低い音',{w:700})+tx(20,86,'震えが遅い',{fs:13,c:'var(--mut)'})+wave(x0,70,L,L/3,28,()=>1);
+  b+=tx(20,156,'高い音',{w:700})+tx(20,176,'震えが速い',{fs:13,c:'var(--mut)'})+wave(x0,160,L,L/9,28,()=>1);
   b+=br(x0,x0+L,210,'同じ時間の長さ');
   return svg(240,b,'低い音と高い音の振動の速さの違い');
 };
@@ -222,7 +222,7 @@ F.link=()=>{
   b+=ln(x0,40,x0+4*bw+40,40,'var(--g3)',2);
   for(let i=0;i<4;i++)b+=ci(x0+i*bw,40,i===0?8:5.5,'var(--red)')+tx(x0+i*bw,24,i+1+'拍目',{a:'middle',fs:12,c:'var(--mut)'});
   b+=ln(x0+4*bw,32,x0+4*bw,48,'var(--g2)',2);
-  [[86,1,'四分音符＝1拍'],[126,2,'二分音符＝2拍'],[166,4,'全音符＝4拍']].forEach(([y,d,l],i)=>{b+=blk(x0,y,d*bw,30,'var(--teal)',l);if(i===0)b+=tx(20,y+20,'音符',{w:700})+tx(20,y+38,'何拍ぶんか',{fs:12,c:'var(--mut)'})});
+  [[86,1,'四分音符＝1拍'],[126,2,'二分音符＝2拍'],[166,4,'全音符＝4拍']].forEach(([y,d,l],i)=>{b+=blk(x0,y,d*bw,30,'var(--teal)',l);if(i===0)b+=tx(20,y+20,'音符',{w:700})+tx(20,y+38,'何拍分か',{fs:12,c:'var(--mut)'})});
   for(let i=0;i<=4;i++)b+=ln(x0+i*bw,52,x0+i*bw,200,'var(--g3)',1,'3 5');
   b+=tx(20,240,'4/4の小節',{w:700})+tx(20,258,'4拍の小節',{fs:12,c:'var(--mut)'});
   b+=rc(x0-6,222,4*bw+12,44,'none',{s:'var(--ink)',sw:2,rx:10})+blk(x0,229,4*bw,30,'var(--teal)','全音符がちょうど入る');
@@ -266,7 +266,7 @@ F.p_scale=()=>{
   let b='';const x0=50,w=70,base=226,u=13;
   STP.forEach((s,i)=>{const x=x0+i*(w+3),top=base-30-s*u;b+=rc(x,top,w,base-top,i===0||i===7?'var(--teal)':'var(--tl)',{rx:8})+tx(x+w/2,top+24,DRM[i],{a:'middle',fs:16,w:700,c:i===0||i===7?'var(--on)':'var(--ink)'});
     if(i<7){const d=STP[i+1]-s,y2=base-30-STP[i+1]*u;b+=tx(x+w+1.5,y2-8,d===1?'半':'全',{a:'middle',fs:14,w:700,c:d===1?'var(--red)':'var(--mut)'})}});
-  return svg(236,b,'長音階のならび。全・全・半・全・全・全・半');
+  return svg(236,b,'長音階の並び。全・全・半・全・全・全・半');
 };
 F.p_tension=()=>{
   const x=230,yb=226,st=28;let b='';

@@ -645,3 +645,257 @@ ruby rt{font-size:.55em;font-weight:500;color:var(--mut)}
 .ladq{font-weight:700;margin:0 0 8px}
 @media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.flow{grid-template-columns:1fr}.flow li{padding:8px 10px}}
+/* 曲プレーヤー（デモの拡張） */
+.rscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rscroll .rlabels{position:sticky;left:0;z-index:4;background:var(--paper)}
+.rpos{font-weight:700;font-size:15px;min-width:9em;color:var(--ink)}
+.rmark{position:absolute;top:22px;bottom:26px;border:2.5px solid var(--play);background:color-mix(in srgb,var(--play) 13%,transparent);border-radius:8px;pointer-events:none;z-index:2}
+.rmark span{position:absolute;left:-2px;bottom:-24px;font-size:12px;font-weight:700;background:var(--play);color:#2a2516;padding:1px 8px;border-radius:6px;white-space:nowrap}
+.rtracks{padding-bottom:26px}
+.rdesc:empty{display:none}
+.nb.focus{outline:3px solid var(--play);outline-offset:1px;z-index:3}
+.t-lead{background:var(--teal)}.t-pluck{background:var(--teal)}
+.t-pad,.t-keys,.t-gtr{background:var(--yel);color:var(--ink)}
+.t-sub{background:var(--vio)}
+.t-ohat,.t-rim{background:color-mix(in srgb,var(--ink) 45%,var(--bg))}
+.songttl{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:22px 0 -6px}
+.songttl b{font-size:17px}.songttl span{font-size:13px;color:var(--mut)}
+/* ③ リズムまねっこ（流れる音符） */
+.mstages{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.mstages button{position:relative;min-height:84px}
+.mstages .mg{display:block;font-size:12px;color:var(--mut);margin:2px 0}
+.mstages small{color:var(--play)!important}
+.mstages .lvl{position:absolute;right:10px;bottom:8px;font-size:10px;letter-spacing:1px;color:var(--mut)}
+.mgame{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.mtop{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.mtop h3{font-size:20px;margin:0}
+.mtop .small{margin:4px 0 0}
+.mbud{display:flex;align-items:flex-end;gap:8px;max-width:440px;flex:1 1 260px}
+.mbic{flex:none;width:74px;display:block}
+.mbic .otomaru{width:100%;height:auto;display:block}
+.mbud .bubble{flex:1;min-height:3.2em}
+.mstage{position:relative;margin-top:12px}
+#mcv{display:block;width:100%;touch-action:manipulation;cursor:pointer}
+.mphase{display:flex;align-items:baseline;gap:12px;min-height:44px;margin-top:10px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:32px;line-height:1.3;color:var(--ink)}
+.mphase small{font-size:15px;color:var(--mut);padding:2px 12px;border-radius:999px;background:var(--card)}
+.mres{margin-top:14px}
+.mstat{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
+.mstat span{font-size:14px;color:var(--mut)}.mstat b{font-size:24px;color:var(--ink);margin-right:4px}
+@keyframes tapb{0%{transform:translateY(0)}35%{transform:translateY(7px) scale(1.05,.93)}100%{transform:none}}
+.tapb{animation:tapb .22s ease-out}
+.pop{animation:bumpb .35s ease-out}
+@media(max-width:600px){.mphase{font-size:26px}.mbic{width:56px}.mgame{padding:12px}}
+/* ④ 小節工場 */
+.bmode{margin:4px 0 0}
+.bmode button{font-size:16px;padding:10px 18px}
+.bwork{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.btop{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.bqno{font-size:18px}
+.bqnav{display:flex;gap:6px}
+.btn.sm{padding:6px 12px;font-size:13px;min-height:0}
+.bmeas{position:relative;margin-top:16px;height:128px}
+.bbars{position:absolute;inset:18px 0 0 0;display:flex;border:3px solid var(--ink);border-radius:12px;background:var(--card)}
+.bbar{position:relative;flex:1}
+.bbar+.bbar{border-left:3px solid var(--ink)}
+.bbar .bt{position:absolute;top:0;bottom:0;border-left:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.bbar .bt.sm{border-left-style:dotted}
+.bbar .bt:first-child{border-left:0}
+.bbar .bt span{position:absolute;top:-21px;left:4px;font-size:12px;font-weight:700;color:var(--red)}
+.bbar .hb2{position:absolute;top:0;bottom:0;border-left:1px dotted color-mix(in srgb,var(--ink) 16%,transparent)}
+.bblks{position:absolute;inset:26px 3px 8px 3px}
+.bblk{position:absolute;top:0;bottom:0;margin-left:2px;border:0;border-radius:10px;background:var(--teal);color:var(--on);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;padding:2px;overflow:hidden;font:inherit}
+.bblk .g svg{height:46px;width:auto;color:currentColor;margin:-4px 0 -6px}
+.bblk .l{font-size:12px;font-weight:700;line-height:1.2;text-align:center;white-space:nowrap}
+.bblk .l small{display:block;font-weight:500;opacity:.85}
+.bblk.rest{background:transparent;color:var(--ink);border:2px dashed var(--mut)}
+.bblk.tri{background:var(--vio)}
+.bblk.tied{opacity:.65}
+.bblk:hover{filter:brightness(1.08)}
+.tiearc{position:absolute;right:-12px;bottom:6px;width:24px;height:10px;border:2.5px solid var(--play);border-top:0;border-radius:0 0 14px 14px;z-index:2}
+.bempty{position:absolute;top:0;bottom:0;margin-left:3px;border-radius:10px;background:repeating-linear-gradient(135deg,transparent 0 7px,color-mix(in srgb,var(--ink) 7%,transparent) 7px 14px);display:grid;place-items:center}
+.bempty span{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+.bph{position:absolute;top:14px;bottom:0;width:3px;margin-left:-1px;background:var(--play);display:none;z-index:3;border-radius:2px}
+.bsum{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.bsum span{font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;background:var(--card);color:var(--mut)}
+.bsum span.ok{background:color-mix(in srgb,var(--teal) 18%,var(--card));color:var(--ink)}
+.bpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-top:8px}
+.bpal button{min-height:96px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:6px 6px 8px;font:inherit}
+.bpal button .g svg{height:46px;width:auto}
+.bpal button b{font-size:13px;line-height:1.25;text-align:center}
+.bpal button small{font-size:12px;color:var(--mut)}
+.bpal button.rest{border-style:dashed}
+.bpal button.no{opacity:.35}
+.bpal button:not(.no):hover{border-color:var(--btn-b);background:var(--btn)}
+.bcount{font-size:28px;line-height:1.2}
+@keyframes pulsebtn{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--play) 0%,transparent)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--play) 45%,transparent)}}
+.pulse{animation:pulsebtn 1.4s ease-in-out infinite;border-radius:14px}
+@media(max-width:600px){.bwork{padding:12px}.bmeas{height:118px}.bblk .g svg{height:26px}.bblk .l{font-size:11px}.bpal{grid-template-columns:repeat(3,1fr)}.bpal button{min-height:88px}}
+/* 曲プレーヤーで拍に合わせて跳ねるおとまる */
+.rbud{width:46px;height:46px;display:inline-block;flex:none}
+.rbud .otomaru{width:100%;height:100%;display:block}
+@keyframes tapb2{0%{transform:translateY(0)}30%{transform:translateY(-9px) rotate(-6deg)}100%{transform:none}}
+.tapb2{animation:tapb2 .3s ease-out}
+.rbud.tapb{animation:tapb .22s ease-out}
+/* クイズのおとまる */
+.qe:not(:empty){display:flex;gap:10px;align-items:flex-start}
+.qbud{flex:none;width:46px}.qbud .otomaru{width:100%;height:auto;display:block}
+/* 教本の中のおとまるの一言 */
+.otalk{margin:14px 0 18px}
+.otalk .otomaru{width:64px;flex:none}
+@media(max-width:600px){.otalk .otomaru{width:50px}.rbud{width:38px;height:38px}}
+/* ===== 楽器モード ===== */
+.iwork{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.isongs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.isongs button{position:relative;min-height:74px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;padding:8px 12px;font:inherit;line-height:1.35}
+.isongs button b{display:block;font-size:14px}
+.isongs button .mg{display:block;font-size:12px;color:var(--mut);margin:2px 0}
+.isongs button small{color:var(--play);font-size:13px;letter-spacing:1px}
+.isongs button .lvl{position:absolute;right:10px;bottom:8px;font-size:10px;letter-spacing:1px;color:var(--mut)}
+.isongs button[aria-pressed=true]{border:2px solid var(--ink);background:var(--btn)}
+.ibar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-top:14px}
+.sel{font:inherit;font-size:14px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.iscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:6px}
+.istage{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--ink);background:var(--card)}
+.fallcv{display:block;width:100%;height:300px}
+.fallcv.mini{height:0}
+.kb2{position:relative;height:150px;background:var(--ink)}
+.kb2 .k{position:absolute;top:0;border:0;padding:0;cursor:pointer;font:inherit;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.kb2 .wk{height:100%;background:#fbfaf6;border-right:1px solid #b9b4a6;border-radius:0 0 8px 8px;z-index:1;color:#3a3832}
+.kb2 .bk{height:60%;background:#2a2925;border-radius:0 0 6px 6px;z-index:2;color:#e9e7e1;box-shadow:inset 0 -6px 0 #45433d}
+.kb2 .kl{font-size:12px;font-weight:700;margin-bottom:4px;white-space:nowrap}
+.kb2 .kk{font-size:10px;opacity:.55;margin-bottom:6px;display:none}
+@media(hover:hover){.kb2 .kk{display:block}}
+.kb2 .wk.do .kl{background:var(--red);color:#fff;border-radius:999px;padding:1px 6px}
+.kb2 .wk.insc{background:#fff6dc}
+.kb2 .bk.insc{background:#5a5034}
+.kb2 .k.tg{background:color-mix(in srgb,var(--play) 55%,#fbfaf6)}
+.kb2 .bk.tg{background:color-mix(in srgb,var(--play) 70%,#2a2925)}
+.kb2 .k.on{background:var(--play)!important;transform:translateY(2px)}
+.pnow{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-top:12px;padding:10px 14px;border-radius:14px;background:var(--card)}
+.pnow b{font-size:30px;font-family:"Zen Maru Gothic",sans-serif}
+.pnow span{font-size:14px;color:var(--mut)}
+.ihint{margin:8px 0 0}
+@media(hover:none){.ihint{display:none}}
+.fres{margin-top:14px}
+/* ドラム */
+.dpat{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--card);font-size:14px;line-height:1.7}
+.dstage .fallcv{height:320px}
+.pads{display:grid;gap:8px;padding:8px;background:var(--ink)}
+.pad{min-height:96px;border-radius:14px;border:0;cursor:pointer;font:inherit;color:#22211e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.pad b{font-size:15px}.pad .kk{font-size:11px;opacity:.6}
+.p-kick{background:#b9b2e0}.p-snare,.p-clap,.p-rim{background:#9fd0c4}.p-hat,.p-ohat{background:#f2cf86}
+.pad.tg{outline:4px solid var(--play);outline-offset:-4px}
+@keyframes padhit{0%{transform:scale(.94);filter:brightness(1.25)}100%{transform:none;filter:none}}
+.pad.hit{animation:padhit .18s ease-out}
+.drec{margin-top:14px;padding:10px 12px;border-radius:14px;background:var(--card)}
+.rgrid{position:relative;height:140px;padding-left:96px}
+.rgrid .rl{position:absolute;left:0;font-size:12px;color:var(--mut);line-height:22px;margin-top:4px}
+.rin{position:relative;height:100%;border-left:1px solid var(--line)}
+.rin i{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.rin i.gb{border-left:2px solid var(--mut)}
+.rin i span{position:absolute;top:-2px;left:3px;font-size:10px;color:var(--red);font-weight:700}
+.rin b{position:absolute;width:12px;height:12px;margin:4px 0 0 -6px;border-radius:50%;border:1.5px solid var(--ink)}
+.rin .rnow{border-left:2px solid var(--play)}
+@media(max-width:600px){.iwork{padding:12px}.fallcv{height:260px}.dstage .fallcv{height:280px}.kb2{height:130px}.pad{min-height:84px}.pad b{font-size:13px}.rgrid{padding-left:74px}}
+/* 楽器トップ */
+.icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px}
+.icards a{display:block;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none}
+.icards a:hover{border-color:var(--btn-b);background:var(--btn)}
+.icards b{font-size:22px;display:block;margin-bottom:6px}
+.icards span{font-size:14px;color:var(--mut);line-height:1.7}
+.icards svg{width:56px;height:56px;margin-bottom:6px}
+.courses .course.i{grid-column:1/-1}
+@media(max-width:420px){nav.tabbar a{font-size:10px}nav.tabbar svg{width:22px;height:22px}}
+.fallcv[hidden]{display:none}
+.kb2 .bk .kl{font-size:10px}
+@media(max-width:600px){.pads.free{grid-template-columns:repeat(3,1fr)!important}.kb2 .bk .kl{font-size:8px}}
+/* ドラムセットの絵 */
+.kit{height:260px;background:linear-gradient(to bottom,var(--card),color-mix(in srgb,var(--card) 70%,var(--line)));user-select:none;-webkit-user-select:none;touch-action:none}
+.dstage.free .kit{height:400px}
+.kit svg{display:block;width:100%;height:100%}
+.kit .floor{stroke:var(--line);stroke-width:3}
+.kit .stand{stroke:var(--mut);stroke-width:4;fill:none;stroke-linecap:round}
+.kit .pedal{fill:var(--mut)}
+.kit .hz{fill:transparent;cursor:pointer}
+.kit .hl{fill:none;stroke:var(--play);stroke-width:7;opacity:0;transition:opacity .08s}
+.kit .dp.tg .hl{opacity:1}
+.kit .cymb{fill:#e9c15f;stroke:#8a6a1f;stroke-width:2}
+.kit .cymg{fill:none;stroke:#b28a2c;stroke-width:1.5;opacity:.7}
+.kit .bell{fill:#d8ac43;stroke:#8a6a1f;stroke-width:1.5}
+.kit .shell{stroke:var(--ink);stroke-width:3}
+.kit .head{fill:#fbfaf3;stroke:var(--ink);stroke-width:3}
+.kit .hoop{fill:none;stroke:var(--ink);stroke-width:5;opacity:.5}
+.kit .lug{stroke:color-mix(in srgb,var(--ink) 45%,transparent);stroke-width:3;stroke-linecap:round}
+.kit .snare .shell{fill:#a9d5ca}.kit .tom .shell{fill:#e7b9a6}.kit .kick .shell{fill:#b6aee0}
+.kit .kick .head{fill:#fbfaf3}
+.kit .logo ellipse{fill:#f6d06a;stroke:#2b2620;stroke-width:3}.kit .logo path{stroke:#2b2620;stroke-width:4;stroke-linecap:round}.kit .logo .eye{fill:#2b2620}
+.kit .kl{font:700 15px "Zen Maru Gothic",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;pointer-events:none}
+.kit .kl .kk{font-size:11px;fill:var(--mut)}
+@media(hover:none){.kit .kl .kk{display:none}}
+.kit .off{opacity:.28;pointer-events:none}
+.kit .dp{transform-box:fill-box;transform-origin:center}
+@keyframes kithit{0%{transform:scale(.95) translateY(3px);filter:brightness(1.15)}100%{transform:none;filter:none}}
+@keyframes cymhit{0%{transform:rotate(-4deg)}40%{transform:rotate(3deg)}100%{transform:none}}
+.kit .drum.hit,.kit .kick.hit{animation:kithit .16s ease-out}
+.kit .cym.hit{animation:cymhit .3s ease-out}
+.kit .drum.auto,.kit .kick.auto{animation:kithit .16s ease-out}.kit .cym.auto{animation:cymhit .3s ease-out}
+.rin b.r-bd{background:#b6aee0}.rin b.r-sn{background:#a9d5ca}.rin b.r-hh,.rin b.r-cr,.rin b.r-rd{background:#e9c15f}.rin b.r-t1,.rin b.r-t2,.rin b.r-ft{background:#e7b9a6}
+.rgrid{height:156px}
+/* 全画面（スマホ横向き） */
+body.noscroll{overflow:hidden}
+.iplay .rothint{display:none}
+.fbtn{margin-top:10px}
+.iplay.full{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;flex-direction:column;gap:4px;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));height:100dvh}
+.iplay.full .ibar{margin:0;flex-wrap:nowrap;gap:8px;align-items:center}
+.iplay.full .mbud{flex:1 1 auto;min-width:0;max-width:none;align-items:center}
+.iplay.full .mbic{width:38px}
+.iplay.full .bubble{font-size:12px;line-height:1.4;padding:5px 10px;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iplay.full .bubble::before{display:none}
+.iplay.full .mphase{min-height:0;margin:0;font-size:20px;flex:none}
+.iplay.full .ibtn{flex:none;flex-wrap:nowrap;gap:6px}
+.iplay.full .ibtn .btn{min-height:38px;padding:0 14px;font-size:14px}
+.iplay.full .ihint,.iplay.full .drec{display:none}
+.iplay.full .pnow{margin:0;padding:4px 12px}.iplay.full .pnow b{font-size:20px}
+.iplay.full .iscroll{flex:1;min-height:0;margin:0;display:flex}
+.iplay.full .istage{flex:1;display:flex;flex-direction:column;min-height:0}
+.iplay.full .fallcv{flex:1 1 0;height:auto;min-height:0}
+.iplay.full .fallcv.mini{flex:0 0 0}
+.iplay.full .kb2{flex:0 0 44%;height:auto}
+.iplay.full .fallcv.mini+.kb2{flex:1 1 auto}
+.iplay.full .kit{flex:0 0 58%;height:auto}
+.iplay.full .dstage.free .kit{flex:1 1 auto}
+.iplay.full .fres{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:min(440px,92vw);box-shadow:0 12px 40px rgba(0,0,0,.25);margin:0}
+@media(orientation:portrait){.iplay.full .rothint{display:block;text-align:center;font-size:13px;padding:4px 8px;border-radius:10px;background:var(--btn);border:1px solid var(--btn-b)}}
+@media(orientation:landscape) and (max-height:500px){.iplay.full .mphase small{display:none}}
+.pnow[hidden]{display:none}
+.iplay.full .dstage .fallcv{flex:42 1 0}
+.iplay.full .kit{flex:58 1 0;min-height:0;height:auto}
+.iplay.full .dstage.free .kit{flex:1 1 0}
+@media(orientation:portrait){.iplay.full .mbud .bubble{display:none}}
+/* ドラム：上から見下ろしたセット */
+.dstage{position:relative}
+.fallcv.over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kit{height:420px}
+.dstage.free .kit{height:440px}
+.kit .shell{fill:#b6aee0;stroke:var(--ink);stroke-width:3}
+.kit .snare .shell{fill:#c9ccd3}.kit .tom .shell{fill:#e7b9a6}.kit .kick .shell{fill:#b6aee0}
+.kit .rim{fill:#d9dbe0;stroke:#7d8089;stroke-width:3}
+.kit .head{fill:#fbfaf3;stroke:#cfcabb;stroke-width:2}
+.kit .dot{fill:none;stroke:#e3ded0;stroke-width:2}
+.kit .lug{fill:#9da0a8;stroke:#5f626a;stroke-width:1.2}
+.kit .cymb{fill:#ebc462;stroke:#8a6a1f;stroke-width:2.5}
+.kit .cymg{fill:none;stroke:#b8902e;stroke-width:1.6;opacity:.75}
+.kit .bell{fill:#d6a940;stroke:#8a6a1f;stroke-width:2}
+.kit .nut{fill:#5f626a}
+.kit .hhedge{fill:none;stroke:#8a6a1f;stroke-width:5;opacity:.6}
+.kit .hl{fill:none;stroke:var(--play);stroke-width:9;opacity:0}
+.kit .kl{font:700 22px "Zen Maru Gothic",sans-serif}
+.kit .kl.big{font-size:30px}
+.kit .kl .kk{font-size:15px}
+.kit .kl.big .kk{font-size:18px}
+.kit .dp{transform-box:fill-box;transform-origin:center}
+@keyframes cymhit{0%{transform:scale(.95) rotate(-3deg)}50%{transform:scale(1.01) rotate(2deg)}100%{transform:none}}
+@keyframes kithit{0%{transform:scale(.94);filter:brightness(1.12)}100%{transform:none;filter:none}}
+.iplay.full .kit{flex:1 1 0;min-height:0;height:auto}
+.iplay.full .dstage .fallcv.over{flex:none}
+.iplay.full .fallcv.over{height:100%}

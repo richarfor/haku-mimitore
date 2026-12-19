@@ -85,7 +85,7 @@ function Keys(el,cfg={}){
 function DegDemo(el){
   el.classList.add('degdemo');
   let t=60;
-  el.innerHTML=`<div class="row"><button class="btn alt dk">調をランダムに変える</button><span class="small dkey"></span></div><div class="dwrap"><div class="dl"></div><p class="dinfo">ドレミのボタンを押すと、はじめに4つの和音（ドミソ→ファラド→ソシレ→ドミソ）が鳴って、ドの高さが決まります。次に押した音が鳴り、最後にその音からドまで1つずつ鳴ります。</p></div>`;
+  el.innerHTML=`<div class="row"><button class="btn alt dk">調をランダムに変える</button><span class="small dkey"></span></div><div class="dwrap"><div class="dl"></div><p class="dinfo">ドレミのボタンを押すと、初めに4つの和音（ドミソ→ファラド→ソシレ→ドミソ）が鳴って、ドの高さが決まります。次に押した音が鳴り、最後にその音からドまで1つずつ鳴ります。</p></div>`;
   const L=Ladder(el.querySelector('.dl'));
   const show=()=>{el.querySelector('.dkey').textContent=`いまのドの高さ：${KEYN[t%12]}`;L.names(t,true)};
   el.querySelector('.dk').onclick=()=>{t=randKey();show()};
