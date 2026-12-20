@@ -4,7 +4,7 @@ if(!document.getElementById('pdict'))return;
 const SET={2:[0,2,4],3:[0,1,2,3,4],4:[0,1,2,3,4,5,6,7],5:[0,1,2,3,4,5,6,7]};
 const X={n:2,t:60,mel:[],inp:[],wait:false,has:false,tot:0,ok:0,st:0};
 const L=Ladder($('#xlad'));L.allow([0,2,4,7]);
-const FL=Flow($('#xflow'),[['じゅんびの和音（4つ）','毎回同じ形の4つの和音が鳴ります。これで、その問題の「ド」の高さが決まります。'],['メロディ（2〜5音）','和音のあとに、短いメロディが流れます。'],['入力する','聞こえた順に、ドレミのボタンを押します。押した音も鳴ります。'],['答え合わせ','合っていたかを表示して、正しいメロディを光らせながら鳴らします。']]);
+const FL=Flow($('#xflow'),[['基準のド','まず「ド」だけが長く鳴り、続けてドレミファソラシド、最後にもう一度ドが鳴ります。この高さを覚えておきます（小さくハミングすると覚えやすい）。'],['メロディ（2〜5音）','和音のあとに、短いメロディが流れます。'],['入力する','聞こえた順に、ドレミのボタンを押します。押した音も鳴ります。'],['答え合わせ','合っていたかを表示して、正しいメロディを光らせながら鳴らします。']]);
 function gen(){
   const set=SET[X.n],m=[rnd([0,2,4])];
   while(m.length<X.n){const p=m[m.length-1];const c=set.filter(d=>d!==p&&Math.abs(d-p)<=(set.length<=3?4:2));m.push(rnd(c.length?c:set.filter(d=>d!==p)))}
@@ -19,7 +19,7 @@ function newQ(){
   L.clear();L.names(X.t,false);slots(false);
   $('#xagain').disabled=$('#xclr').disabled=false;
   $('#xv').textContent='？';$('#xvd').textContent=`${X.n}つの音を、聞こえた順にドレミのボタンで入力してください。`;
-  const c=cadence(X.t);c[0].cb=()=>FL.set(0);const m=melItems(cadLen()+.4);m[0].cb=()=>FL.set(1);
+  const c=refScale(X.t);c[0].cb=()=>FL.set(0);const m=melItems(refLen()+.4);m[0].cb=()=>FL.set(1);
   playSeq([...c,...m],()=>{if(X.wait)FL.set(2)});
 }
 function pick(d){

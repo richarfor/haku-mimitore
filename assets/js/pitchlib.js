@@ -38,6 +38,9 @@ function cadence(t,at=0,len=.55){
   return C.map((ms,i)=>({t:at+i*(len+.08),ms,d:len,v:i===3?.12:.1}));
 }
 const cadLen=(len=.55)=>4*(len+.08);
+/* 基準の聞かせ方（初心者向け）：ドだけを長く → 音階で上って → もう一度ド */
+function refScale(t,at=0){const it=[{t:at,m:t,d:1,v:.3}];STEPS.forEach((s,i)=>it.push({t:at+1.15+i*.3,m:t+s,d:.28,v:.24}));it.push({t:at+1.15+8*.3+.1,m:t,d:.9,v:.3});return it}
+const refLen=()=>1.15+8*.3+1.1;
 
 /* 移動ドの階段（下がド、上がド） */
 function Ladder(el,o={}){
@@ -81,16 +84,16 @@ function Keys(el,cfg={}){
   draw();
 }
 
-/* 教本：和音で調を聞かせてから1音を鳴らし、ドまでの道のりを鳴らす */
+/* 教本：ドと音階でドの高さを聞かせてから1音を鳴らし、ドまでの道のりを鳴らす */
 function DegDemo(el){
   el.classList.add('degdemo');
   let t=60;
-  el.innerHTML=`<div class="row"><button class="btn alt dk">調をランダムに変える</button><span class="small dkey"></span></div><div class="dwrap"><div class="dl"></div><p class="dinfo">ドレミのボタンを押すと、初めに4つの和音（ドミソ→ファラド→ソシレ→ドミソ）が鳴って、ドの高さが決まります。次に押した音が鳴り、最後にその音からドまで1つずつ鳴ります。</p></div>`;
+  el.innerHTML=`<div class="row"><button class="btn alt dk">調をランダムに変える</button><span class="small dkey"></span></div><div class="dwrap"><div class="dl"></div><p class="dinfo">ドレミのボタンを押すと、初めに「ド」だけが長く鳴り、ドレミファソラシドと上ってもう一度ドが鳴ります（これでドの高さが決まります）。続けて押した音が鳴り、最後にその音からドまで1つずつ鳴ります。</p></div>`;
   const L=Ladder(el.querySelector('.dl'));
   const show=()=>{el.querySelector('.dkey').textContent=`いまのドの高さ：${KEYN[t%12]}`;L.names(t,true)};
   el.querySelector('.dk').onclick=()=>{t=randKey();show()};
   L.onPick(d=>{
-    const at=cadLen()+.4,path=RES[d],items=cadence(t);
+    const at=refLen()+.3,path=RES[d],items=refScale(t);
     path.forEach((x,i)=>items.push({t:at+i*.5+(i?.25:0),m:dm(t,x),d:i?.45:.8,v:.3,cb:()=>L.flash(x)}));
     playSeq(items);
     el.querySelector('.dinfo').innerHTML=`<b>${DEG[d]}</b>：${{0:'ドは、この曲の中心の音です。ここで止まると、落ち着いて「終わった」と感じます。',1:'レは、ドのすぐ上の音です。このまま止まると落ち着かず、次にドが鳴ると落ち着きます。',2:'ミはドの和音の一員。明るく落ち着いていますが、ドほどは終わった感じがしません。',3:'ファは、このまま止まると落ち着きません。すぐ下のミが鳴ると落ち着きます。',4:'ソも、ドミソの和音に入っている音です。落ち着いて聞こえますが、まだ続きそうな感じもします。',5:'ラは、このまま止まると落ち着きません。下のソか、シを通って上のドが鳴ると落ち着きます。',6:'シは、いちばん落ち着かない音です。すぐ上のドが鳴ると、とても落ち着きます。',7:'上のドです。下のドと同じ名前で、同じように落ち着いて聞こえます。'}[d]}`;
@@ -137,3 +140,26 @@ function SameNote(el){
   draw(null);
 }
 document.querySelectorAll('.samenote-slot').forEach(el=>SameNote(el));
+
+/* ドから和音へ：ドだけ → 1つずつ → 同時に → 和音の流れ */
+function ChordDo(el){
+  el.classList.add('chorddo');
+  const KS=[[60,'C'],[67,'G'],[64,'E']];let k=0;
+  el.innerHTML=`<div class="row"><span class="small lbl">ドの高さ</span><div class="seg cd-k">${KS.map(([m,n],i)=>`<button data-i="${i}" aria-pressed="${i===0}">ド＝${n}</button>`).join('')}</div></div>
+   <div class="row cd-b"><button class="btn" data-a="do">① ドだけ</button><button class="btn alt" data-a="arp">② 1つずつ（ド→ミ→ソ）</button><button class="btn alt" data-a="all">③ 3つを同時に（和音）</button><button class="btn alt" data-a="cad">④ 和音の流れ（ドミソに戻る）</button></div>
+   <div class="kb cd-kb"></div><p class="cd-say">①から順に押してください。</p>`;
+  const kb=el.querySelector('.cd-kb'),say=h=>el.querySelector('.cd-say').innerHTML=h;
+  function draw(){const t=KS[k][0],W=[],B=[];for(let m=60;m<60+20;m++){const bl=[1,3,6,8,10].includes(m%12),rel=m-t,lab=rel===0?'ド':rel===4?'ミ':rel===7?'ソ':'';(bl?B:W).push({m,lab,wi:W.length})}
+    const ww=100/W.length;kb.innerHTML=W.map(x=>`<button class="w ${x.lab?'in':''}" data-m="${x.m}" style="left:${x.wi*ww}%;width:${ww}%"><span>${x.lab}</span><small>${pcName(x.m)}</small></button>`).join('')+B.map(x=>`<button class="b ${x.lab?'in':''}" data-m="${x.m}" style="left:${x.wi*ww-ww*.3}%;width:${ww*.6}%"><span>${x.lab}</span></button>`).join('')}
+  const hit=m=>{const b=kb.querySelector(`[data-m="${m}"]`);if(b){b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')}};
+  el.querySelector('.cd-k').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.i;el.querySelectorAll('.cd-k button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();say('ドの高さを変えました。もう一度①から押してください。')});
+  el.querySelector('.cd-b').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=KS[k][0],a=b.dataset.a,tri=[t,t+4,t+7];
+    if(a==='all'){playSeq(tri.map(m=>({t:0,m,d:1.6,v:.24,cb:()=>hit(m)})));say('3つの音が混ざって1つの響きに聞こえます。最初は「どれがドか分からない」で当たり前です。①のドを覚えたまま聞いて、「さっきのドがこの中に入っている」と感じられれば十分です。')}
+    if(a==='arp'){playSeq(tri.map((m,i)=>({t:i*.55,m,d:.5,v:.28,cb:()=>hit(m)})));say(`下から ド（${pcName(t)}）→ ミ（${pcName(t+4)}）→ ソ（${pcName(t+7)}）。いちばん下の音がドです。`)}
+    if(a==='do'){playSeq([{t:0,m:t,d:1.4,v:.32,cb:()=>hit(t)}]);say(`これがド（${pcName(t)}・${mf(t).toFixed(1)}Hz）。この高さを小さくハミングして覚えておきます。`)}
+    if(a==='cad'){const C=[[0,4,7],[5,9,12],[7,11,14],[0,4,7]];playSeq(C.flatMap((c,i)=>c.map(r=>({t:i*.75,m:t+r,d:i===3?1.4:.7,v:.2,cb:()=>hit(t+r)}))));say('ドミソ → ファラド → ソシレ → ドミソ。3つ目で「戻りたい」感じが強まり、4つ目のドミソで落ち着きます。落ち着いた最後の和音のいちばん下がドです。')}
+  });
+  kb.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const m=+b.dataset.m;playSeq([{t:0,m,d:.8,v:.3,cb:()=>hit(m)}])});
+  draw();
+}
+document.querySelectorAll('.chorddo-slot').forEach(el=>ChordDo(el));
